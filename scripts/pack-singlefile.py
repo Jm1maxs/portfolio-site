@@ -6,7 +6,7 @@ import re
 import shutil
 from PIL import Image
 
-ROOT = r"d:\Daihao：Leyuan\portfolio-site-redesign"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TMP_DIR = os.path.join(ROOT, "standalone-tmp")
 ART_DIR = os.path.join(ROOT, "public", "art")
 OUT_DIR = os.path.join(ROOT, "standalone")
@@ -22,7 +22,14 @@ with open(os.path.join(ROOT, "public", "favicon.svg"), "rb") as f:
 # Encode each unique active art asset ONCE as crisp WebP data URI
 art_map = {}
 raw_total = 0
-for fname in sorted(os.listdir(ART_DIR)):
+for fname in sorted(os.path.relpath(os.path.join(folder, name), ART_DIR).replace(os.sep, "/")
+                    for folder, _, names in os.walk(ART_DIR) for name in names):
+    if fname.lower().endswith(".webp"):
+        with open(os.path.join(ART_DIR, fname), "rb") as src:
+            raw = src.read()
+        raw_total += len(raw)
+        art_map[fname] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+        continue
     fpath = os.path.join(ART_DIR, fname)
     if not os.path.isfile(fpath):
         continue

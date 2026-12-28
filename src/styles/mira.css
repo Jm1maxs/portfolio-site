@@ -2330,3 +2330,18 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+.mira-ai-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  color: #7c14a6;
+  font-weight: 600;
+  margin-top: 14px;
+}
+.mira-ai-link:hover { text-decoration: underline; }
+@media (max-width: 380px) {
+  .mira-hero .mira-nav { padding-inline: 12px; gap: 6px; }
+  .mira-hero .mira-nav a { font-size: .74rem; }
+  .mira-float-nav a, .mira-float-nav button { padding-inline: 6px; }
+}

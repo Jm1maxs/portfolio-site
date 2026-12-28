@@ -1,997 +1,374 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
-  ArrowUpRight,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Code2,
-  Columns2,
-  Copy,
-  Cpu,
-  Expand,
-  Eye,
-  Images,
-  Layers,
-  Mail,
-  MoveHorizontal,
-  Sparkles,
-  Terminal,
-  Wand2,
-  X,
+  ArrowDown, ArrowLeft, ArrowUpRight, Box, ChevronLeft, ChevronRight,
+  Expand, Grid2X2, MoveHorizontal, Plus, X,
 } from 'lucide-react'
 import {
-  aiCodeTabs,
-  aigcProfile,
-  flagshipAiGames,
-  leyuanGalleryCategories,
-  leyuanGalleryItems,
-  leyuanHardStats,
-  leyuanHeroScenes,
-  pipelineStages,
-  stylizedRenderLayers,
-  stylizedRenderMetrics,
-  stylizedRenderPairs,
-  supportingProofs,
+  art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies,
 } from './aigcData.js'
-import { ContactButton, FadeIn, LiveProjectButton, ScrollProgressBar } from './components/mira/Primitives.jsx'
+import ContactModal from './components/mira/ContactModal.jsx'
+import { ContactButton, FadeIn, LiveProjectButton, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
 
-/* ==========================================================================
-   FLOATING SCROLL-AWARE NAV
-   ========================================================================== */
-function AigcFloatingNav({ onOpenContact }) {
-  const [visible, setVisible] = useState(false)
-  const [active, setActive] = useState('stylized-render')
+const chapters = [
+  ['illustration', 'AI 插画'], ['stylized-render', '渲染对比'],
+  ['pipeline', '资产优化'], ['ai-coding', 'AI 编程'], ['gallery', '实机画廊'],
+]
 
+function Navigation({ contact }) {
+  const [active, setActive] = useState('')
   useEffect(() => {
-    const sections = ['stylized-render', 'gallery', 'pipeline', 'ai-coding', 'cases']
-    const onScroll = () => {
-      setVisible(window.scrollY > window.innerHeight * 0.55)
-      const marker = window.scrollY + window.innerHeight * 0.35
-      for (const id of sections) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        const top = el.getBoundingClientRect().top + window.scrollY
-        if (top <= marker) setActive(id)
-      }
+    const update = () => {
+      const visible = chapters.filter(([id]) => document.getElementById(id).getBoundingClientRect().top < innerHeight * .38)
+      setActive(visible.at(-1)?.[0] || '')
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
-
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.nav
-          className="mira-float-nav"
-          aria-label="快捷导航"
-          initial={{ opacity: 0, y: -24, x: '-50%' }}
-          animate={{ opacity: 1, y: 0, x: '-50%' }}
-          exit={{ opacity: 0, y: -24, x: '-50%' }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <a href="#top" className="mira-float-nav__brand">
-            计铭一 · AIGC
-          </a>
-          <a href="#stylized-render" className={active === 'stylized-render' ? 'is-active' : ''}>
-            风格化渲染
-          </a>
-          <a href="#gallery" className={active === 'gallery' ? 'is-active' : ''}>
-            实机画廊
-          </a>
-          <a href="#pipeline" className={`aigc-float-hide-sm ${active === 'pipeline' ? 'is-active' : ''}`}>
-            引擎管线
-          </a>
-          <a href="#ai-coding" className={active === 'ai-coding' ? 'is-active' : ''}>
-            AI 编程
-          </a>
-          <a href="#cases" className={`aigc-float-hide-sm ${active === 'cases' ? 'is-active' : ''}`}>
-            案例
-          </a>
-          <button type="button" className="mira-float-nav__cta" onClick={onOpenContact}>
-            联系我
-          </button>
-        </motion.nav>
-      )}
-    </AnimatePresence>
-  )
-}
-
-/* ==========================================================================
-   1. HERO: FLAGSHIP 《代号：乐园》 REAL ENGINE SHOWCASE + HARD STATS
-   ========================================================================== */
-function AigcHero({ onOpenContact }) {
-  const [sceneIdx, setSceneIdx] = useState(0)
-  const activeScene = leyuanHeroScenes[sceneIdx]
-
-  return (
-    <section id="top" className="aigc-hero">
-      <div className="aigc-hero__aura" aria-hidden="true" />
-
-      <FadeIn immediate delay={0} y={-18} className="mira-nav-wrap">
-        <nav className="mira-nav aigc-nav" aria-label="主导航">
-          <a href="#stylized-render">风格化渲染</a>
-          <a href="#gallery">实机画廊</a>
-          <a href="#pipeline">美术与引擎管线</a>
-          <a href="#ai-coding">AI 编程</a>
-          <a href="./index.html" className="aigc-nav__alt">
-            系统策划站 ↗
-          </a>
-        </nav>
-      </FadeIn>
-
-      <div className="aigc-container aigc-hero__body">
-        <FadeIn immediate delay={0.08} y={24} className="aigc-hero__header">
-          <div className="aigc-kicker">
-            <Cpu size={14} />
-            <span>AIGC × AI 游戏制作作品集 · 以《代号：乐园》为核心实战案例</span>
-          </div>
-          <h1 className="hero-heading aigc-hero__h1">计铭一 · AIGC 与 AI 游戏落地</h1>
-          <p className="aigc-hero__lead">
-            懂美术进引擎全链路（原画 → 模型减面 / 材质 / 骨骼 → 灯光 / 地编 / 碰撞体），能够驾驭 Codex、Claude Code 与 AIGC 工具链从 0 到 1 做出高审美、可运行、可回归验证的完整游戏。
-          </p>
-        </FadeIn>
-
-        {/* Interactive 4-Scene Real Godot 4.7 Flagship Showcase */}
-        <FadeIn immediate delay={0.18} y={28} className="aigc-stage">
-          <div className="aigc-stage__viewport">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={activeScene.id}
-                src={activeScene.src}
-                alt={activeScene.caption}
-                className="aigc-stage__img"
-                initial={{ opacity: 0.25, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0.25 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </AnimatePresence>
-            <div className="aigc-stage__vignette" aria-hidden="true" />
-
-            <div className="aigc-stage__top-bar">
-              <span className="aigc-chip">
-                <Sparkles size={13} />
-                <span>旗舰实机案例 · 《代号：乐园》GODOT 4.7</span>
-              </span>
-              <span className="aigc-chip aigc-chip--subtle">{activeScene.tag}</span>
-            </div>
-
-            <div className="aigc-stage__bottom">
-              <p className="aigc-stage__caption">{activeScene.caption}</p>
-              <div className="aigc-stage__thumbs" role="tablist" aria-label="切换《代号：乐园》实机场景">
-                {leyuanHeroScenes.map((scene, idx) => (
-                  <button
-                    key={scene.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={idx === sceneIdx}
-                    className={`aigc-thumb ${idx === sceneIdx ? 'is-active' : ''}`}
-                    onClick={() => setSceneIdx(idx)}
-                  >
-                    <img src={scene.src} alt={scene.label} />
-                    <span>{scene.label.split(' · ')[0]}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="aigc-hero__metrics">
-            {leyuanHardStats.map(item => (
-              <div key={item.label} className="aigc-metric-card">
-                <strong>{item.value}</strong>
-                <span>{item.label}</span>
-                <small>{item.sub}</small>
-              </div>
+    <>
+      <nav className="mira-nav ai-nav" aria-label="专页导航">
+        <a href={home}><ArrowLeft size={19} />计铭一主页</a>
+        {chapters.map(([id, name]) => <a key={id} href={section(id)}>{name}</a>)}
+      </nav>
+      <AnimatePresence>
+        {active && (
+          <motion.nav className="mira-float-nav ai-dock" aria-label="快捷导航"
+            initial={{ opacity: 0, y: -20, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }}
+            exit={{ opacity: 0, y: -20 }} transition={{ duration: .22 }}>
+            <a href={home} aria-label="计铭一主页"><ArrowLeft size={16} /></a>
+            {chapters.map(([id, name]) => (
+              <a href={section(id)} key={id} className={active === id ? 'is-active' : ''}
+                aria-current={active === id ? 'location' : undefined}>{name}</a>
             ))}
-          </div>
-
-          <div className="aigc-hero__actions">
-            <ContactButton label="联系我" onClick={onOpenContact} />
-            <LiveProjectButton label="体验风格化渲染前后对比 ↓" href="#stylized-render" />
-          </div>
-        </FadeIn>
-      </div>
-    </section>
+            <button className="mira-float-nav__cta" onClick={contact}>联系我</button>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
 
-/* ==========================================================================
-   1.5 STYLIZED 2D RENDERING SHOWCASE (RAW PBR BEFORE vs STYLIZED 2D AFTER)
-   ========================================================================== */
-function BeforeAfterSlider({ pair, pos: controlledPos, onPosChange }) {
-  const [innerPos, setInnerPos] = useState(pair.initialPos ?? 50)
-  const pos = controlledPos ?? innerPos
-  const setPos = onPosChange ?? setInnerPos
-  const containerRef = useRef(null)
-  const draggingRef = useRef(false)
-
-  const updateFromClientX = useCallback(
-    clientX => {
-      const el = containerRef.current
-      if (!el) return
-      const rect = el.getBoundingClientRect()
-      const pct = ((clientX - rect.left) / rect.width) * 100
-      setPos(Math.max(2, Math.min(98, pct)))
-    },
-    [setPos],
-  )
-
-  useEffect(() => {
-    setPos(pair.initialPos ?? 50)
-  }, [pair.id, pair.initialPos, setPos])
-
-  const onPointerDown = e => {
-    draggingRef.current = true
-    e.currentTarget.setPointerCapture(e.pointerId)
-    updateFromClientX(e.clientX)
-  }
-
-  const onPointerMove = e => {
-    if (!draggingRef.current) return
-    updateFromClientX(e.clientX)
-  }
-
-  const onPointerUp = () => {
-    draggingRef.current = false
-  }
-
-  const onKeyDown = e => {
-    if (e.key === 'ArrowLeft') setPos(Math.max(2, pos - 5))
-    if (e.key === 'ArrowRight') setPos(Math.min(98, pos + 5))
-  }
-
+function Hero({ contact }) {
+  const [wire, setWire] = useState(false)
+  const reduced = useReducedMotion()
   return (
-    <div
-      ref={containerRef}
-      className="aigc-compare__stage"
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-    >
-      {/* After (Full Base Layer) */}
-      <img
-        src={pair.afterSrc}
-        alt={pair.afterLabel}
-        className="aigc-compare__img"
-        draggable={false}
-      />
-
-      {/* Before (Clipped Left Layer) */}
-      <div
-        className="aigc-compare__before-wrap"
-        style={{ clipPath: `inset(0 ${(100 - pos).toFixed(2)}% 0 0)` }}
-      >
-        <img
-          src={pair.beforeSrc}
-          alt={pair.beforeLabel}
-          className="aigc-compare__img"
-          draggable={false}
-        />
+    <header className="mira-hero ai-hero" id="top">
+      <div className="mira-hero__aura" />
+      <Navigation contact={contact} />
+      <FadeIn immediate y={18} className="ai-headline">
+        <h1 className="hero-heading">AIGC <span>×</span> 技术美术</h1>
+      </FadeIn>
+      <FadeIn immediate y={20} delay={.1} className="ai-theatre">
+        <a href={section('illustration')} className="ai-print ai-print-left">
+          <img src={art.lantern} alt="石桥上的长明灯与云中乐园" fetchPriority="high" />
+          <span>AI 插画 <ArrowUpRight size={16} /></span>
+        </a>
+        <a href={section('stylized-render')} className="ai-print ai-print-right">
+          <img src={art.stage} alt="暮色中的皮影戏楼" fetchPriority="high" />
+          <span>引擎实机 <ArrowUpRight size={16} /></span>
+        </a>
+        <Magnet strength={12} padding={50} className="ai-actor">
+          <motion.button type="button" aria-label="角色线框" aria-pressed={wire}
+            onClick={() => setWire(value => !value)}
+            animate={reduced ? {} : { y: [0, -9, 0] }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}>
+            <img src={art.keeper} alt="《代号：乐园》守园人" fetchPriority="high" />
+            <img className="ai-wire" src={art.wire} alt="" />
+          </motion.button>
+        </Magnet>
+      </FadeIn>
+      <div className="ai-hero-foot">
+        <div><strong>计铭一 · 代号：乐园</strong><span>AI 辅助开发 / Godot 4.7</span></div>
+        <button className="ai-switch" aria-pressed={wire} onClick={() => setWire(!wire)}>
+          {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
+        </button>
+        <ContactButton label={<>制作过程 <ArrowDown size={16} /></>} href={section('illustration')} />
       </div>
+    </header>
+  )
+}
 
-      {/* Labels */}
-      <span className="aigc-compare__label aigc-compare__label--before">{pair.beforeLabel}</span>
-      <span className="aigc-compare__label aigc-compare__label--after">{pair.afterLabel}</span>
+function Chapter({ num, title, tag }) {
+  return (
+    <FadeIn className="ai-chapter" y={18}>
+      <div className="ai-index">{num} <i /> {tag}</div>
+      <h2 className="hero-heading">{title}</h2>
+    </FadeIn>
+  )
+}
 
-      {/* Divider Line & Draggable Handle */}
-      <div
-        className="aigc-compare__divider"
-        style={{ left: `${pos}%` }}
-        role="slider"
-        tabIndex={0}
-        aria-label="左右拖动对比渲染前后效果"
-        aria-valuemin={2}
-        aria-valuemax={98}
-        aria-valuenow={Math.round(pos)}
-        onKeyDown={onKeyDown}
-      >
-        <span className="aigc-compare__handle">
-          <MoveHorizontal size={18} />
-        </span>
-      </div>
+function Options({ options, value, onChange, label }) {
+  return (
+    <div className="ai-options" role="group" aria-label={label}>
+      {options.map((name, i) => (
+        <button type="button" key={name} aria-pressed={value === i} onClick={() => onChange(i)}>{name}</button>
+      ))}
     </div>
   )
 }
 
-function StylizedRenderSection() {
-  const [sceneIdx, setSceneIdx] = useState(0)
-  const [viewMode, setViewMode] = useState('split') // 'split' | 'side' | 'toggle'
-  const [splitPos, setSplitPos] = useState(stylizedRenderPairs[0].initialPos ?? 50)
-  const [shaderOn, setShaderOn] = useState(true)
-
-  const pair = stylizedRenderPairs[sceneIdx]
-
-  const selectScene = idx => {
-    setSceneIdx(idx)
-    setSplitPos(stylizedRenderPairs[idx].initialPos ?? 50)
-    setShaderOn(true)
-  }
-
+function Artwork() {
+  const [step, setStep] = useState(0)
+  const slides = [
+    [art.lantern, '长明灯加载插画原图', '原图 · 16∶9', '玩家每晚都要守住一盏灯。我在生成提示词里指定石桥、暖色灯火和靛蓝夜雾，再按横竖屏裁切效果选图，把地图名和进度条留到引擎里绘制。'],
+    [art.lantern, '构图辅助线示意', '提示词中的构图要求', '把灯、守园人和主要建筑安排在中间 65% 的区域内。底部 22% 尽量留暗，给进度条和地图名留出空间。'],
+    [art.wide, '横屏加载页实机', '横屏 · 1280 × 720', '地图名和进度条在 Godot 中动态绘制。左下角保留暗色，白字在明亮的云雾前也能读清。'],
+    [art.portrait, '竖屏加载页实机', '竖屏 · 390 × 844', '竖屏裁掉了远处的建筑和纸傀，长明灯依然留在画面里。用手机尺寸检查时，我也会看进度条有没有盖住主体。'],
+  ]
+  const [src, alt, title, body] = slides[step]
   return (
-    <section id="stylized-render" className="aigc-section aigc-render">
-      <div className="aigc-container">
-        <FadeIn delay={0} y={30} className="aigc-section__head">
-          <span className="aigc-eyebrow">
-            <Wand2 size={14} />
-            <span>GODOT 4.7 自研双层风格化 2D 渲染管线 · 渲染前 vs 渲染后</span>
-          </span>
-          <h2 className="hero-heading aigc-section__title">风格化渲染对比实验室</h2>
-          <p className="aigc-section__desc">
-            以下 6 组画面均由《代号：乐园》Godot 4.7.2 Forward+ 同机位实机直出（像素级严格对齐）：左侧为关闭风格化管线的标准 3D PBR 原始渲染，右侧为开启双层风格化 2D（体素赛璐璐 + 烘焙暖光 + 1px 墨线 + 武器漫画网点）后的最终实机画面。
-          </p>
-        </FadeIn>
-
-        {/* 4 Verified Real Rendering Telemetry Cards */}
-        <FadeIn delay={0.06} y={20} className="aigc-render__telemetry-grid">
-          {stylizedRenderMetrics.map(m => (
-            <div key={m.label} className="aigc-render__metric">
-              <strong>{m.value}</strong>
-              <span>{m.label}</span>
-              <small>{m.sub}</small>
-            </div>
-          ))}
-        </FadeIn>
-
-        {/* Scene Tabs */}
-        <FadeIn delay={0.1} y={24}>
-          <div className="aigc-compare__tabs" role="tablist" aria-label="选择风格化渲染对比场景">
-            {stylizedRenderPairs.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === sceneIdx}
-                className={`aigc-tab-pill ${idx === sceneIdx ? 'is-active' : ''}`}
-                onClick={() => selectScene(idx)}
-              >
-                {item.tab}
-              </button>
-            ))}
-          </div>
-
-          {/* Interactive Render Inspection Frame */}
-          <div className="aigc-render__card">
-            <div className="aigc-render__toolbar">
-              <div className="aigc-render__modes" role="group" aria-label="切换检视模式">
-                <button
-                  type="button"
-                  className={`aigc-render__mode-btn ${viewMode === 'split' ? 'is-active' : ''}`}
-                  onClick={() => setViewMode('split')}
-                >
-                  <MoveHorizontal size={14} />
-                  <span>拖动切分</span>
-                </button>
-                <button
-                  type="button"
-                  className={`aigc-render__mode-btn ${viewMode === 'side' ? 'is-active' : ''}`}
-                  onClick={() => setViewMode('side')}
-                >
-                  <Columns2 size={14} />
-                  <span>左右并排</span>
-                </button>
-                <button
-                  type="button"
-                  className={`aigc-render__mode-btn ${viewMode === 'toggle' ? 'is-active' : ''}`}
-                  onClick={() => setViewMode('toggle')}
-                >
-                  <Eye size={14} />
-                  <span>总开关切换</span>
-                </button>
-              </div>
-
-              {viewMode === 'split' && (
-                <div className="aigc-render__presets" aria-label="快捷切分位置">
-                  <button
-                    type="button"
-                    className={splitPos >= 92 ? 'is-active' : ''}
-                    onClick={() => setSplitPos(96)}
-                  >
-                    渲染前 PBR
-                  </button>
-                  <button
-                    type="button"
-                    className={splitPos > 40 && splitPos < 60 ? 'is-active' : ''}
-                    onClick={() => setSplitPos(50)}
-                  >
-                    50% 对切
-                  </button>
-                  <button
-                    type="button"
-                    className={splitPos <= 8 ? 'is-active' : ''}
-                    onClick={() => setSplitPos(4)}
-                  >
-                    渲染后 2D
-                  </button>
-                </div>
-              )}
-
-              {viewMode === 'toggle' && (
-                <button
-                  type="button"
-                  className={`aigc-render__switch ${shaderOn ? 'is-on' : ''}`}
-                  onClick={() => setShaderOn(v => !v)}
-                >
-                  <span className="aigc-render__switch-dot" />
-                  <code>Stylized2DRenderer.set_enabled({shaderOn ? 'true' : 'false'})</code>
-                </button>
-              )}
-
-              {viewMode === 'side' && (
-                <span className="aigc-render__hint">同机位双屏对照 · 左：标准 PBR / 右：风格化 2D</span>
-              )}
-            </div>
-
-            {viewMode === 'split' && (
-              <BeforeAfterSlider pair={pair} pos={splitPos} onPosChange={setSplitPos} />
-            )}
-
-            {viewMode === 'side' && (
-              <div className="aigc-render__side-grid">
-                <figure className="aigc-render__side-panel">
-                  <span className="aigc-compare__label aigc-compare__label--before">{pair.beforeLabel}</span>
-                  <img src={pair.beforeSrc} alt={pair.beforeLabel} draggable={false} />
-                </figure>
-                <figure className="aigc-render__side-panel">
-                  <span className="aigc-compare__label aigc-compare__label--after">{pair.afterLabel}</span>
-                  <img src={pair.afterSrc} alt={pair.afterLabel} draggable={false} />
-                </figure>
-              </div>
-            )}
-
-            {viewMode === 'toggle' && (
-              <div
-                className="aigc-render__toggle-stage"
-                role="button"
-                tabIndex={0}
-                onClick={() => setShaderOn(v => !v)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    setShaderOn(v => !v)
-                  }
-                }}
-                aria-label="点击画面一键切换渲染前与渲染后效果"
-              >
-                <img
-                  src={shaderOn ? pair.afterSrc : pair.beforeSrc}
-                  alt={shaderOn ? pair.afterLabel : pair.beforeLabel}
-                  draggable={false}
-                />
-                <span
-                  className={`aigc-compare__label ${
-                    shaderOn ? 'aigc-compare__label--after' : 'aigc-compare__label--before'
-                  }`}
-                >
-                  {shaderOn ? pair.afterLabel : pair.beforeLabel}
-                </span>
-                <span className="aigc-render__tap-tip">点击画面实时切换：渲染前 PBR ↔ 渲染后风格化 2D</span>
-              </div>
-            )}
-
-            {/* Technical Readout Below Viewport */}
-            <div className="aigc-render__meta">
-              <div className="aigc-render__meta-main">
-                <div className="aigc-compare__meta-head">
-                  <span className="aigc-chip">{pair.badge}</span>
-                  <h3>{pair.title}</h3>
-                </div>
-                <p className="aigc-compare__insight">{pair.insight}</p>
-                <div className="aigc-render__passes">
-                  {pair.passes.map(p => (
-                    <span key={p}>{p}</span>
-                  ))}
-                </div>
-              </div>
-
-              <aside className="aigc-render__stats-box" aria-label="本机位引擎性能留档">
-                <span className="aigc-render__stats-title">实机抓帧性能留档</span>
-                <div>
-                  <small>Draw Calls（关 → 开）</small>
-                  <strong>{pair.telemetry.drawCalls}</strong>
-                </div>
-                <div>
-                  <small>资产覆盖</small>
-                  <strong>{pair.telemetry.adapted}</strong>
-                </div>
-                <div>
-                  <small>核心着色器模块</small>
-                  <code>{pair.telemetry.shaders}</code>
-                </div>
-              </aside>
-            </div>
-          </div>
-
-          {/* 3-Layer Pipeline Architecture Strip */}
-          <div className="aigc-render__arch">
-            {stylizedRenderLayers.map(layer => (
-              <article key={layer.step} className="aigc-render__arch-card">
-                <span className="aigc-render__arch-step">{layer.step}</span>
-                <h4>{layer.title}</h4>
-                <code>{layer.file}</code>
-                <p>{layer.desc}</p>
-              </article>
-            ))}
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  )
-}
-
-/* ==========================================================================
-   2.5 《代号：乐园》实机与美术视觉全集画廊（分类筛选 + 全屏灯箱）
-   ========================================================================== */
-function LeyuanGallerySection({ onOpenLightbox }) {
-  const [cat, setCat] = useState('all')
-  const items = cat === 'all' ? leyuanGalleryItems : leyuanGalleryItems.filter(it => it.cat === cat)
-
-  return (
-    <section id="gallery" className="aigc-section aigc-gallery">
-      <div className="aigc-container">
-        <FadeIn delay={0} y={28} className="aigc-section__head">
-          <span className="aigc-eyebrow">
-            <Images size={14} />
-            <span>《代号：乐园》实机光影 · 战斗法术 · 美术包装全集</span>
-          </span>
-          <h2 className="hero-heading aigc-section__title">更多实机与美术视觉展示</h2>
-          <p className="aigc-section__desc">
-            涵盖 4K 引擎场景取景、无 HUD 夜战法术特效实机与兵器谱 / 法术录平面视觉包装——点击任意画面即可全屏高清放大检视细节。
-          </p>
-        </FadeIn>
-
-        <div className="aigc-compare__tabs" role="tablist" aria-label="筛选《代号：乐园》实机与美术图">
-          {leyuanGalleryCategories.map(c => (
-            <button
-              key={c.id}
-              type="button"
-              role="tab"
-              aria-selected={cat === c.id}
-              className={`aigc-tab-pill ${cat === c.id ? 'is-active' : ''}`}
-              onClick={() => setCat(c.id)}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="aigc-gallery__grid">
-          {items.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              className="aigc-gallery__card"
-              onClick={() => onOpenLightbox(items, idx)}
-              aria-label={`放大查看 ${item.title}`}
-            >
-              <div className="aigc-gallery__media">
-                <img src={item.src} alt={item.title} loading="lazy" />
-                <span className="aigc-gallery__zoom" aria-hidden="true">
-                  <Expand size={15} />
-                </span>
-                <span className="aigc-gallery__cat">{item.catLabel}</span>
-              </div>
-              <div className="aigc-gallery__info">
-                <h3>{item.title}</h3>
-                <p>{item.caption}</p>
-              </div>
-            </button>
-          ))}
+    <section className="ai-wrap ai-section" id="illustration">
+      <Chapter num="01" title="一盏灯，两种画幅" tag="AI 插画与界面适配" />
+      <div className="ai-split">
+        <figure className={'ai-canvas' + (step === 3 ? ' is-tall' : '')}>
+          <img src={src} alt={alt} loading="lazy" />
+          {step === 1 && <div className="ai-guides" aria-hidden="true"><span>主体区域 65%</span><span>界面预留 22%</span></div>}
+        </figure>
+        <div className="ai-copy">
+          <Options options={['原图', '构图', '横屏', '竖屏']} label="加载图适配" value={step} onChange={setStep} />
+          <div aria-live="polite"><h3>{title}</h3><p>{body}</p></div>
+          <details className="ai-prompt">
+            <summary>查看生成提示词节选 <Plus size={17} /></summary>
+            <blockquote lang="en">Keep the lantern, keeper and garden architecture within the middle 65% so they survive screen cropping. Reserve the bottom 22% as quiet dark ink-blue stone and mist, with particularly clean low-detail space at lower left for live loading UI.</blockquote>
+          </details>
         </div>
       </div>
     </section>
   )
 }
 
-function LightboxModal({ state, onClose, onStep }) {
-  const active = state ? state.items[state.index] : null
+function Comparison({ pair, mode }) {
+  const [pos, setPos] = useState(pair.initial ?? 50)
+  const [on, setOn] = useState(true)
+  const before = <img src={pair.before} alt={pair.title + ' · 关闭效果'} loading="lazy" draggable={false} />
+  const after = <img src={pair.after} alt={pair.title + ' · 开启效果'} loading="lazy" draggable={false} />
+  if (mode === 1) return (
+    <div className="ai-side">
+      <div>{before}<span>关闭</span></div><div>{after}<span>开启</span></div>
+    </div>
+  )
+  if (mode === 2) return (
+    <button className="ai-toggle" aria-pressed={on} onClick={() => setOn(!on)}>
+      {on ? after : before}<span>{on ? '已开启 · 点击关闭' : '已关闭 · 点击开启'}</span>
+    </button>
+  )
+  return (
+    <div className="ai-compare" style={{ '--split': pos + '%' }}>
+      {after}
+      <div className="ai-cut">{before}</div>
+      {pos > 14 && <span>关闭</span>}{pos < 86 && <span className="ai-after">开启</span>}
+      <div className="ai-handle"><MoveHorizontal size={21} /></div>
+      <input aria-label="拖动查看风格化渲染前后" type="range" min={0} max={100}
+        value={pos} onChange={e => setPos(e.target.valueAsNumber)}
+        aria-valuetext={'关闭 ' + pos + '%，开启 ' + (100 - pos) + '%'} />
+    </div>
+  )
+}
 
+function RenderLab() {
+  const [scene, setScene] = useState(0)
+  const [mode, setMode] = useState(0)
+  const pair = renderPairs[scene]
+  return (
+    <section className="ai-wrap ai-section" id="stylized-render">
+      <Chapter num="02" title="光影前后" tag="Godot 4.7 · 同机位实机对比" />
+      <div className="ai-row">
+        <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
+        <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
+      </div>
+      <Comparison key={pair.title} pair={pair} mode={mode} />
+      <div className="ai-insight" aria-live="polite">
+        <div><h3>{pair.heading}</h3><small>{pair.tech}</small></div>
+        <p>{pair.text}</p>
+      </div>
+    </section>
+  )
+}
+
+function Pipeline() {
+  const [view, setView] = useState(1)
+  const labels = ['原始网格', '减面网格', '贴图预览']
+  return (
+    <section id="pipeline" className="mira-services ai-assets">
+      <div className="ai-wrap">
+        <div className="ai-index">03 <i /> 角色资产优化</div>
+        <h2 className="mira-services__heading">从 50 万面到 4 万面</h2>
+        <div className="ai-split">
+          <figure className="ai-face">
+            <img src={[art.source, art.reduced, art.textured][view]} alt={'交互角色 · ' + labels[view]} loading="lazy" />
+            <figcaption>同机位模型预览</figcaption>
+            <Options options={labels} value={view} onChange={setView} label="角色网格预览" />
+          </figure>
+          <div className="ai-numbers">
+            <h3>减掉 92% 的三角面，保留四组动作</h3>
+            <p>交互角色原文件里有四套骨架。我用 Meshoptimizer 简化网格，将四组动作合到一套 52 根骨骼的骨架上，再逐段采样，检查关节是否发生偏移。</p>
+            <table>
+              <thead><tr><th>交互角色 GLB</th><th>原始</th><th>优化后</th></tr></thead>
+              <tbody>
+                {[['单个网格三角面', '500,000', '40,000'], ['顶点数', '355,074', '32,457'], ['文件体积', '84.62 MB', '8.06 MB'], ['骨架数量', '4 套', '1 套']].map(([name, a, b]) =>
+                  <tr key={name}><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}
+              </tbody>
+            </table>
+            <p className="ai-note">数据来自交互角色优化报告。原始面数按单个角色网格统计，体积按整个 GLB 文件统计。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Engineering() {
+  const [pick, setPick] = useState(0)
+  const [before, setBefore] = useState(false)
+  const [code, setCode] = useState(0)
+  const item = studies[pick]
+  return (
+    <section id="ai-coding" className="ai-wrap ai-section">
+      <Chapter num="04" title="AI 协作开发" tag="Codex · Claude Code" />
+      <p className="ai-lead">我先定义画面要传达什么、哪些条件不能变，再和 AI 一起把需求写成 Shader、批处理脚本和测试。最后回到游戏，用同机位截图和实际操作验收。</p>
+      <div className="ai-split ai-work">
+        <div>
+          <Options options={studies.map(s => s.title)} label="技术案例" value={pick}
+            onChange={idx => { setPick(idx); setBefore(false) }} />
+          <div aria-live="polite"><h3>{item.title}</h3><p>{item.body}</p>{item.result && <p className="ai-result">{item.result}</p>}<code>{item.source}</code></div>
+        </div>
+        <figure>
+          <img loading="lazy" src={before ? item.before : item.image} alt={item.alt} />
+          {item.before && <button className="ai-switch" onClick={() => setBefore(!before)}>{before ? '查看调整后' : '查看调整前'}</button>}
+        </figure>
+      </div>
+      <details className="ai-code">
+        <summary>工程代码节选 <Plus size={22} /></summary>
+        <Options options={snippets.map(s => s.title)} label="工程代码" value={code} onChange={setCode} />
+        <p>{snippets[code].text}</p>
+        <code>{snippets[code].file}</code>
+        <pre tabIndex={0}>{snippets[code].code}</pre>
+      </details>
+    </section>
+  )
+}
+
+function Viewer({ items, start, close }) {
+  const dialog = useRef(null)
+  const [index, setIndex] = useState(start)
+  const move = delta => setIndex(i => (i + delta + items.length) % items.length)
+  const item = items[index]
   useEffect(() => {
-    if (!state) return
-    const onKey = e => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowLeft') onStep(-1)
-      if (e.key === 'ArrowRight') onStep(1)
-    }
+    const el = dialog.current
+    const old = document.body.style.overflow
+    el.showModal()
     document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
     return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
+      el.close()
+      document.body.style.overflow = old
     }
-  }, [state, onClose, onStep])
-
+  }, [])
   return (
-    <AnimatePresence>
-      {state && active && (
-        <motion.div
-          className="aigc-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={active.title}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="aigc-lightbox__backdrop" onClick={onClose} />
-          <motion.div
-            className="aigc-lightbox__dialog"
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ duration: 0.22 }}
-          >
-            <div className="aigc-lightbox__top">
-              <div className="aigc-lightbox__titles">
-                <span className="aigc-chip">{active.catLabel}</span>
-                <strong>{active.title}</strong>
-                <small>
-                  {state.index + 1} / {state.items.length}
-                </small>
-              </div>
-              <button type="button" className="mira-modal__close" onClick={onClose} aria-label="关闭大图">
-                <X size={20} />
-              </button>
-            </div>
-
-            <div className="aigc-lightbox__stage">
-              <button
-                type="button"
-                className="aigc-lightbox__nav aigc-lightbox__nav--prev"
-                onClick={() => onStep(-1)}
-                aria-label="上一张"
-              >
-                <ChevronLeft size={22} />
-              </button>
-              <img src={active.src} alt={active.title} />
-              <button
-                type="button"
-                className="aigc-lightbox__nav aigc-lightbox__nav--next"
-                onClick={() => onStep(1)}
-                aria-label="下一张"
-              >
-                <ChevronRight size={22} />
-              </button>
-            </div>
-
-            <p className="aigc-lightbox__caption">{active.caption}</p>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <dialog className="ai-viewer" ref={dialog} aria-label={item.title} onCancel={close}
+      onClick={e => { if (e.target === e.currentTarget) close() }}
+      onKeyDown={e => {
+        if (items.length < 2) return
+        if (e.key === 'ArrowLeft') move(-1)
+        if (e.key === 'ArrowRight') move(1)
+      }}>
+      <div>
+        <div className="ai-row">
+          <strong>{item.title}</strong>
+          <span>{index + 1} / {items.length}</span>
+          <button onClick={close} aria-label="关闭大图"><X /></button>
+        </div>
+        <figure>
+          <img src={item.src} alt={item.title} />
+          {items.length > 1 && <>
+            <button onClick={() => move(-1)} aria-label="上一张"><ChevronLeft /></button>
+            <button onClick={() => move(1)} aria-label="下一张"><ChevronRight /></button>
+          </>}
+        </figure>
+        <p aria-live="polite">{item.caption}</p>
+      </div>
+    </dialog>
   )
 }
 
-/* ==========================================================================
-   3. WHITE SHEET: 5-STAGE ART & ENGINE PIPELINE
-   ========================================================================== */
-function PipelineSection() {
+function Gallery() {
+  const [filter, setFilter] = useState(0)
+  const [open, setOpen] = useState(null)
+  const cats = ['全部', '场景', '法术与战斗', '海报']
+  const items = filter === 0 ? gallery : gallery.filter(item => cats[filter].includes(item.cat))
   return (
-    <section id="pipeline" className="mira-services aigc-pipeline">
-      <div className="mira-services__inner">
-        <FadeIn delay={0} y={32}>
-          <p className="aigc-pipeline__eyebrow">美术制作流程 × 引擎表现全链路</p>
-          <h2 className="mira-services__heading aigc-pipeline__heading">从原画到引擎实机</h2>
-        </FadeIn>
-
-        <div className="mira-services__list">
-          {pipelineStages.map((item, i) => (
-            <FadeIn key={item.num} delay={i * 0.06} y={24}>
-              <article className="mira-service-row">
-                <span className="mira-service-row__num">{item.num}</span>
-                <div className="mira-service-row__info">
-                  <span className="aigc-pipeline__sub">{item.subtitle}</span>
-                  <h3>{item.stage}</h3>
-                  <p>{item.desc}</p>
-                  <div className="mira-service-row__tools">
-                    {item.proof.map(p => (
-                      <span key={p}>{p}</span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            </FadeIn>
-          ))}
-        </div>
+    <section id="gallery" className="ai-wrap ai-section">
+      <Chapter num="05" title="乐园拾影" tag="实机画廊与视觉海报" />
+      <Options label="筛选画廊" value={filter} options={cats} onChange={setFilter} />
+      <div className="ai-gallery">
+        {items.map((item, i) => (
+          <button key={item.title} onClick={() => setOpen(i)} aria-label={'放大查看' + item.title}>
+            <img src={item.src} alt={item.title} loading="lazy" />
+            <span>{item.title}<Expand size={16} /></span>
+          </button>
+        ))}
       </div>
+      {open !== null && <Viewer items={items} start={open} close={() => setOpen(null)} />}
     </section>
   )
 }
 
-/* ==========================================================================
-   4. AI CODING DECK + TWO END-TO-END AI-BUILT GAME CASES
-   ========================================================================== */
-function AiCodingAndCasesSection({ onOpenContact }) {
-  const [codeIdx, setCodeIdx] = useState(0)
-  const activeCode = aiCodeTabs[codeIdx]
-
+function MoreWork({ contact }) {
   return (
-    <section id="ai-coding" className="mira-projects aigc-dark-sheet">
-      <div className="aigc-container">
-        <FadeIn delay={0} y={32} className="aigc-section__head">
-          <span className="aigc-eyebrow">
-            <Terminal size={14} />
-            <span>驾驭 AI 写代码 · 真实工程脚本与回归护栏</span>
-          </span>
-          <h2 className="hero-heading aigc-section__title">AI 编程不是抽卡，而是管线工程</h2>
-          <p className="aigc-section__desc">
-            以下均摘自《代号：乐园》本地真实工具脚本——通过定义清晰约束、编写资产与渲染自动化脚手架、配合无头引擎探针回归，把 AI 编程稳定推进到可发布成品。
-          </p>
-        </FadeIn>
-
-        {/* Interactive Authentic Code / Workflow Deck */}
-        <FadeIn delay={0.1} y={24} className="aigc-code-deck">
-          <div className="aigc-code-deck__tabs" role="tablist" aria-label="切换真实工程脚本">
-            {aiCodeTabs.map((tab, i) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={i === codeIdx}
-                className={`aigc-tab-pill ${i === codeIdx ? 'is-active' : ''}`}
-                onClick={() => setCodeIdx(i)}
-              >
-                <Code2 size={14} />
-                <span>{tab.label}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="aigc-code-window">
-            <div className="aigc-code-window__bar">
-              <div className="aigc-code-window__dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="aigc-code-window__file">{activeCode.file}</span>
-              <span className="aigc-code-window__tag">{activeCode.tag}</span>
-            </div>
-            <p className="aigc-code-window__summary">{activeCode.summary}</p>
-            <pre className="aigc-code-window__pre">
-              <code>{activeCode.code}</code>
-            </pre>
-          </div>
-        </FadeIn>
-
-        {/* Two End-to-End AI-Built Game Cases */}
-        <div id="cases" className="aigc-cases">
-          <FadeIn delay={0} y={28} className="aigc-section__head">
-            <span className="aigc-eyebrow">
-              <Layers size={14} />
-              <span>双核心案例 · 3D 旗舰落地 × 单人 AI 从头搓游戏</span>
-            </span>
-            <h2 className="hero-heading aigc-section__title">两套完整可玩游戏实证</h2>
-          </FadeIn>
-
-          <div className="aigc-cases__list">
-            {flagshipAiGames.map(game => (
-              <FadeIn key={game.id} delay={0.08} y={28}>
-                <article className="aigc-case-card">
-                  <div className="aigc-case-card__head">
-                    <div className="aigc-case-card__id">
-                      <span className="mira-project-card__num">{game.index}</span>
-                      <div>
-                        <span className="aigc-case-card__badge">{game.badge}</span>
-                        <h3>{game.title}</h3>
-                        <p className="aigc-case-card__sub">{game.subtitle}</p>
-                      </div>
-                    </div>
-                    <LiveProjectButton
-                      label={game.link.label}
-                      href={game.link.href}
-                    />
-                  </div>
-
-                  <div className="aigc-case-card__body">
-                    <div className="aigc-case-card__info">
-                      <ul className="aigc-case-card__points">
-                        {game.highlights.map(pt => (
-                          <li key={pt}>{pt}</li>
-                        ))}
-                      </ul>
-
-                      {game.secondary.length > 0 && (
-                        <div className="aigc-case-card__mini-grid">
-                          {game.secondary.map((imgSrc, idx) => (
-                            <div key={imgSrc} className="aigc-case-card__mini-shot">
-                              <img src={imgSrc} alt={`${game.title} 实机场景 ${idx + 1}`} loading="lazy" />
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      <div className="mira-flow-tags">
-                        {game.tags.map(t => (
-                          <span key={t}>{t}</span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="aigc-case-card__visual">
-                      <img src={game.cover} alt={game.title} loading="lazy" />
-                    </div>
-                  </div>
-                </article>
-              </FadeIn>
-            ))}
+    <section className="ai-wrap" id="cases">
+      <div className="ai-index">06 <i /> 相关作品</div>
+      <div className="ai-more">
+        {moreWork.map(item => (
+          <a key={item.name} href={item.href} target={item.href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">
+            <img src={item.image} alt="" loading="lazy" />
+            <div><h3>{item.name}</h3><small>{item.text}</small></div>
+            <ArrowUpRight />
+          </a>
+        ))}
+      </div>
+      <footer id="contact" className="mira-footer">
+        <div className="mira-footer__cta">
+          <h2 className="hero-heading mira-footer__heading">一起创造下一个世界</h2>
+          <div className="mira-footer__actions">
+            <ContactButton onClick={contact} />
+            <LiveProjectButton label="作品集首页" href={home} />
+            <LiveProjectButton label="游戏经历" href={playlog} />
           </div>
         </div>
-
-        {/* Supporting Proof Strip */}
-        <FadeIn delay={0.1} y={24} className="aigc-support">
-          <div className="aigc-support__head">
-            <span>延伸实战与游戏理解底盘</span>
-          </div>
-          <div className="aigc-support__grid">
-            {supportingProofs.map(item => (
-              <a
-                key={item.title}
-                href={item.href}
-                target={item.external ? '_blank' : undefined}
-                rel={item.external ? 'noreferrer' : undefined}
-                className="aigc-support__card"
-              >
-                <span className="aigc-support__tag">{item.tag}</span>
-                <h4>{item.title}</h4>
-                <strong className="aigc-support__stat">{item.stat}</strong>
-                <p>{item.desc}</p>
-                <span className="aigc-support__cta">
-                  {item.cta} <ArrowUpRight size={14} />
-                </span>
-              </a>
-            ))}
-          </div>
-        </FadeIn>
-
-        {/* Footer */}
-        <footer id="contact" className="mira-footer">
-          <FadeIn delay={0.08} y={24} className="mira-footer__cta">
-            <h2 className="hero-heading mira-footer__heading">一起用 AI 做更好的游戏</h2>
-            <div className="mira-footer__actions">
-              <ContactButton label="联系我" onClick={onOpenContact} />
-              <LiveProjectButton label="系统策划主站" href="./index.html" />
-              <LiveProjectButton label="6,660 小时游戏经历" href="./game-experience.html" />
-            </div>
-          </FadeIn>
-
-          <div className="mira-footer__bar">
-            <span>© 2026 {aigcProfile.name} · {aigcProfile.education}</span>
-            <span>{aigcProfile.email}</span>
-            <a href="#top">返回顶部 ↑</a>
-          </div>
-        </footer>
-      </div>
+        <div className="mira-footer__bar">
+          <span>© 2026 计铭一 · AIGC 与技术美术</span><a href={section('top')}>回到顶部 ↑</a>
+        </div>
+      </footer>
     </section>
-  )
-}
-
-/* ==========================================================================
-   CONTACT MODAL
-   ========================================================================== */
-function AigcContactModal({ open, onClose }) {
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = e => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = ''
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [open, onClose])
-
-  const copyMail = async () => {
-    try {
-      await navigator.clipboard.writeText(aigcProfile.email)
-    } catch {
-      const ta = document.createElement('textarea')
-      ta.value = aigcProfile.email
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      document.body.removeChild(ta)
-    }
-    setCopied(true)
-    window.setTimeout(() => setCopied(false), 2600)
-  }
-
-  return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="mira-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label="联系计铭一"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          <div className="mira-modal__backdrop" onClick={onClose} />
-          <motion.div
-            className="mira-modal__card"
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 14 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-          >
-            <div className="mira-modal__head">
-              <span className="hero-heading mira-modal__title">联系合作</span>
-              <button type="button" className="mira-modal__close" onClick={onClose} aria-label="关闭">
-                <X size={20} />
-              </button>
-            </div>
-            <p className="mira-modal__desc">如需联系面试或查看工程细节，可直接复制邮箱或发送邮件：</p>
-
-            <button type="button" className="mira-modal__email" onClick={copyMail}>
-              <span>{aigcProfile.email}</span>
-              {copied ? <Check size={18} /> : <Copy size={18} />}
-            </button>
-
-            {copied && <div className="mira-modal__toast">✓ 邮箱已复制到剪贴板！</div>}
-
-            <div className="mira-modal__actions">
-              <a
-                href={`mailto:${aigcProfile.email}?subject=${encodeURIComponent('AIGC / AI 游戏岗位面试联系')}`}
-                className="mira-contact-btn"
-              >
-                <Mail size={16} />
-                <span>直接发送邮件</span>
-              </a>
-              <a href="./index.html" className="mira-live-btn">
-                返回系统策划主站 ↗
-              </a>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
   )
 }
 
 export default function AigcPortfolioApp() {
-  const [contactOpen, setContactOpen] = useState(false)
-  const [lightbox, setLightbox] = useState(null)
-
-  const openLightbox = useCallback((items, index) => {
-    setLightbox({ items, index })
+  const [contact, setContact] = useState(false)
+  useEffect(() => {
+    const id = location.hash.slice(1)
+    if (id && !id.startsWith('/')) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
-
-  const stepLightbox = useCallback(delta => {
-    setLightbox(prev => {
-      if (!prev) return null
-      const len = prev.items.length
-      return { ...prev, index: (prev.index + delta + len) % len }
-    })
-  }, [])
-
   return (
-    <div className="mira-shell aigc-shell">
+    <div className="mira-shell ai-page">
       <ScrollProgressBar />
-      <AigcFloatingNav onOpenContact={() => setContactOpen(true)} />
-
-      <AigcHero onOpenContact={() => setContactOpen(true)} />
-      <StylizedRenderSection />
-      <LeyuanGallerySection onOpenLightbox={openLightbox} />
-      <PipelineSection />
-      <AiCodingAndCasesSection onOpenContact={() => setContactOpen(true)} />
-
-      <AigcContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
-      <LightboxModal
-        state={lightbox}
-        onClose={() => setLightbox(null)}
-        onStep={stepLightbox}
-      />
+      <Hero contact={() => setContact(true)} />
+      <main>
+        <Artwork />
+        <RenderLab />
+        <Pipeline />
+        <div className="mira-projects ai-last">
+          <Engineering />
+          <Gallery />
+          <MoreWork contact={() => setContact(true)} />
+        </div>
+      </main>
+      <ContactModal open={contact} onClose={() => setContact(false)} />
     </div>
   )
 }

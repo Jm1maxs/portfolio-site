@@ -1,506 +1,138 @@
 const BASE = import.meta.env.BASE_URL
+const SINGLE = import.meta.env.VITE_SINGLE_FILE === '1'
 
-export const aigcProfile = {
-  name: '计铭一',
-  email: '3267732998@qq.com',
-  education: '中国矿业大学（211）· 环境设计',
+export const home = SINGLE ? '#/' : './index.html'
+export const playlog = SINGLE ? '#/playlog' : './game-experience.html'
+export const section = id => SINGLE ? '#/aigc/' + id : '#' + id
+
+export const art = {
+  keeper: BASE + 'art/aigc/keeper.webp',
+  wire: BASE + 'art/aigc/keeper-wire.webp',
+  lantern: BASE + 'art/aigc/lantern.webp',
+  wide: BASE + 'art/aigc/wide.webp',
+  portrait: BASE + 'art/aigc/portrait.webp',
+  source: BASE + 'art/aigc/mesh-source.webp',
+  reduced: BASE + 'art/aigc/mesh-reduced.webp',
+  textured: BASE + 'art/aigc/mesh-color.webp',
+  icons: BASE + 'art/aigc/icons.webp',
+  crowdBefore: BASE + 'art/aigc/actors-before.webp',
+  crowdAfter: BASE + 'art/aigc/actors-after.webp',
+  stage: BASE + 'art/leyuan-shadowplay.jpg',
 }
 
-export const leyuanHeroScenes = [
+export const renderPairs = [
   {
-    id: 'shadowplay',
-    label: '皮影戏楼 · 暮色实机',
-    tag: '非遗视觉定调 · 暖光戏台与天灯氛围',
-    src: BASE + 'art/leyuan-shadowplay.jpg',
-    caption: '《代号：乐园》Godot 4.7 实机：皮影戏楼立面比例、暖色光源分层与远景重檐阁楼景深控制。',
+    title: '夜游画舫',
+    before: BASE + 'art/aigc/render-night-boat-before.jpg',
+    after: BASE + 'art/aigc/render-night-boat-after.jpg',
+    heading: '让灯光落在船楼和石路上',
+    text: '原先只有灯笼本身发亮，船楼的木构几乎融进夜色。我把建筑周围的暖光烘焙成一张贴图，按世界坐标和高度叠加到场景里。远处保留冷蓝，玩家能沿着光认出河岸。',
+    tech: '暖光烘焙 · 高光保护 · 深度描边',
   },
   {
-    id: 'hall',
-    label: '重檐主殿 · 营造与光影',
-    tag: '传统斗拱结构 · 体积暖光与石阶构图',
-    src: BASE + 'art/leyuan-hall.jpg',
-    caption: '重檐殿宇空间尺度与串灯暖光实机表现，结合环境设计专业背景把控体块节奏与材质反差。',
+    title: '日间园门',
+    before: BASE + 'art/aigc/render-day-gate-before.jpg',
+    after: BASE + 'art/aigc/render-day-gate-after.jpg',
+    heading: '在明暗交界处保留斗拱的层次',
+    text: '斗拱的细小方块容易在背光面连成一片。我把日光分成三阶，再按顶面、侧面和底面的朝向调整颜色。抬头看檐底时，木梁之间仍然有清楚的轮廓。',
+    tech: '三阶赛璐璐 · 世界空间法线 · 细墨线',
   },
   {
-    id: 'bridge',
-    label: '游园拱桥 · 水体与动线',
-    tag: '主园空间动线 · 天灯粒子与河道视线引导',
-    src: BASE + 'art/leyuan-bridge.jpg',
-    caption: '以木石拱桥衔接主园功能区，结合暮色天空盒与水面反射构建清晰可漫游的 3D 地编动线。',
+    title: '河岸商街',
+    before: BASE + 'art/aigc/render-day-boat-before.jpg',
+    after: BASE + 'art/aigc/render-day-boat-after.jpg',
+    heading: '让近处的画舫和远处的宝塔分开',
+    text: '镜头沿河望过去，远处密集的瓦片会挤成深色碎点。我根据深度逐渐合并远景色块，让朝上的屋面接住天光，近处的栏杆和游客仍保持清晰。',
+    tech: '双边平滑 · 屋面提亮 · 空气透视',
   },
   {
-    id: 'pagoda',
-    label: '宝塔摩天轮 · 园门远景',
-    tag: '4K 实机取景 · 蓝调暮色与垂直天际线',
-    src: BASE + 'art/aigc/gallery-pagoda-wheel.jpg',
-    caption: '《代号：乐园》4K 实机取景：以发光摩天轮与重檐宝塔组成园区视觉地标，叠加飘浮天灯强化空间纵深。',
+    title: '云海全景',
+    before: BASE + 'art/aigc/render-day-overview-before.jpg',
+    after: BASE + 'art/aigc/render-day-overview-after.jpg',
+    heading: '从高处看清整座园区',
+    text: '高机位下，屋顶、广场和云海占据了大部分画面。屋面用偏冷的天光拉开层次，石砖保留暖色日照。后处理识别到天空就跳过描边，避免云层出现杂线。',
+    tech: '天空深度判断 · 静态阴影烘焙 · 色调控制',
   },
   {
-    id: 'forest',
-    label: '日间林场 · 体积光地编',
-    tag: '三图资源生态 · 丁达尔光束与地形起伏',
-    src: BASE + 'art/leyuan-forest.jpg',
-    caption: '林场采集场景实时日光表现，通过分层地形、木栅栏引导与程序化树皮/草地贴图增强场景层次。',
+    title: '夜间牌楼',
+    before: BASE + 'art/aigc/render-night-gate-before.jpg',
+    after: BASE + 'art/aigc/render-night-gate-after.jpg',
+    heading: '提亮门廊，留住灯芯的细节',
+    text: '夜里找路需要看清台阶，但整体提亮又会让红灯笼发白。我用暖光贴图抬高门廊暗部，在高亮处逐渐减小增益，让灯芯和周边光晕有不同的亮度。',
+    tech: '夜间二阶光照 · 高光压缩 · 昼夜插值',
   },
   {
-    id: 'shadow-vfx',
-    label: '定影照 · 皮影法术特效',
-    tag: '夜间实战 VFX · 金色戏幕定身与光影对比',
-    src: BASE + 'art/aigc/gallery-vfx-shadow.jpg',
-    caption: '以非遗皮影白幕为视觉原型的「定影照」法术实机：金色幕框在夜色广场中瞬间定格敌群，兼顾辨识度与氛围。',
-  },
-]
-
-export const leyuanGalleryCategories = [
-  { id: 'all', label: '全部实机与美术 (12)' },
-  { id: 'scene', label: '场景光影与地编 (4)' },
-  { id: 'vfx', label: '夜战与法术特效 (5)' },
-  { id: 'poster', label: '兵器谱与美术海报 (3)' },
-]
-
-export const leyuanGalleryItems = [
-  {
-    id: 'pagoda-wheel',
-    cat: 'scene',
-    catLabel: '场景光影 · 4K 实机',
-    title: '园门牌楼与发光宝塔摩天轮',
-    caption: '4K 实机取景，将传统楼阁屋檐与发光摩天轮叠合成中式奇幻园区地标，验证远景轮廓与天空盒融合度。',
-    src: BASE + 'art/aigc/gallery-pagoda-wheel.jpg',
-  },
-  {
-    id: 'avenue',
-    cat: 'scene',
-    catLabel: '地编动线 · 4K 实机',
-    title: '暮色主园商业长街与游人动线',
-    caption: '左侧拱桥水岸衔接右侧木构摊铺，通过暖灯商铺、石阶高差与游客 NPC 密度营造可漫游的游园烟火气。',
-    src: BASE + 'art/aigc/gallery-avenue.jpg',
-  },
-  {
-    id: 'canal',
-    cat: 'scene',
-    catLabel: '空间透视 · 4K 实机',
-    title: '河岸回廊与远景宝塔天际线',
-    caption: '利用近景木栏遮挡、中景商街与远景重檐殿宇建立三层景深透视，检验地编体量比例与暖冷光对比。',
-    src: BASE + 'art/aigc/gallery-canal.jpg',
-  },
-  {
-    id: 'forest-top',
-    cat: 'scene',
-    catLabel: '资源地图 · 4K 实机',
-    title: '日间林场高空俯瞰与地形分区',
-    caption: '林场资源图鸟瞰实机：分层草阶、木栏采集区、林间空地与白桦/橡树群落分布清晰，兼顾辨识与碰撞通行。',
-    src: BASE + 'art/aigc/gallery-forest-top.jpg',
-  },
-  {
-    id: 'vfx-shadow',
-    cat: 'vfx',
-    catLabel: '法术特效 · 无 HUD 实机',
-    title: '法术 · 定影照（皮影幕框定身）',
-    caption: '将皮影戏白幕与竹竿骨架转译为引擎实时控制法术，金色线框与高亮光幕在暗夜场景中形成极强视觉锚点。',
-    src: BASE + 'art/aigc/gallery-vfx-shadow.jpg',
-  },
-  {
-    id: 'vfx-meteor',
-    cat: 'vfx',
-    catLabel: '法术特效 · 无 HUD 实机',
-    title: '法术 · 陨火术（陨火天降落点）',
-    caption: '多段拖尾体素陨火配地面环形预警光圈，实机兼顾高爽感范围爆发视觉与清晰的落点空间提示。',
-    src: BASE + 'art/aigc/gallery-vfx-meteor.jpg',
-  },
-  {
-    id: 'vfx-rift',
-    cat: 'vfx',
-    catLabel: '法术特效 · 无 HUD 实机',
-    title: '法术 · 裂隙坍缩（虚空爆裂与体素碎块）',
-    caption: '青紫撞色虚空爆裂粒子搭配物理抛洒的体素碎块，在暗调广场中打出干脆利落的聚怪与受击反馈。',
-    src: BASE + 'art/aigc/gallery-vfx-rift.jpg',
-  },
-  {
-    id: 'vfx-paper',
-    cat: 'vfx',
-    catLabel: '法术特效 · 无 HUD 实机',
-    title: '法术 · 剪纸成兵（纸兵列阵齐射）',
-    caption: '以非遗剪纸人偶为造型的召唤系法术，暖红灯笼微光与纸兵方阵自然融入园门守灯战场的视觉叙事。',
-    src: BASE + 'art/aigc/gallery-vfx-paper.jpg',
-  },
-  {
-    id: 'combat-musket',
-    cat: 'vfx',
-    catLabel: '第一人称实战 · 含战斗 HUD',
-    title: '火绳枪广场守夜迎敌实机',
-    caption: '第一人称体素火绳枪射击实机，同屏呈现长明灯耐久、第 3 夜波次进度、纸质小地图与快捷道具栏 UI。',
-    src: BASE + 'art/aigc/gallery-combat-musket.jpg',
-  },
-  {
-    id: 'art-weapons',
-    cat: 'poster',
-    catLabel: '美术视觉 · 兵器谱总览',
-    title: '《游园拾影》兵器谱视觉海报（6 款武器）',
-    caption: '桃木剑、火绳枪、弹弓、镐子、烟花筒、鞭炮串 6 款核心武器的统一视觉包装，展现 3D 体素资产与 2D 平面构成结合的审美把控。',
-    src: BASE + 'art/aigc/gallery-art-weapons.jpg',
-  },
-  {
-    id: 'art-featured',
-    cat: 'poster',
-    catLabel: '美术视觉 · 法术与武器精选',
-    title: '武器与法术录精选视觉卡片',
-    caption: '整合陨火术、裂隙坍缩、纸鸢乘风与核心武器的宣传级视觉卡组，统一书法字体层级、动势光环与场景背景氛围。',
-    src: BASE + 'art/aigc/gallery-art-featured.jpg',
-  },
-  {
-    id: 'art-props',
-    cat: 'poster',
-    catLabel: '美术视觉 · 防御装置与道具',
-    title: '防御装置与道具美术视觉总览',
-    caption: '涵盖连弩、木剑、烟花、烟花串、烟花筒与落雷塔 6 组装置道具视觉定调，服务于局内图标辨识与对外演示包装。',
-    src: BASE + 'art/aigc/gallery-art-props.jpg',
+    title: '火绳枪',
+    before: BASE + 'art/aigc/render-weapon-comic-before.jpg',
+    after: BASE + 'art/aigc/render-weapon-comic-after.jpg',
+    heading: '把手里的武器从街景里分离出来',
+    text: '武器和远处的木构会在快速转身时叠在一起。我在手持物上加了 45° 半调网点和青色、品红色的错位轮廓。网点尺寸跟随分辨率变化，界面文字保持清晰。',
+    tech: '手持物遮罩 · 漫画网点 · 双色轮廓',
+    initial: 68,
   },
 ]
 
-export const leyuanHardStats = [
-  { value: '390', label: 'GDScript 逻辑脚本', sub: '七大联动系统与昼夜循环' },
-  { value: '80', label: '自动化工具链脚本', sub: 'Python / Node.js / GDScript' },
-  { value: '711', label: '自动化探针与回归测试', sub: '碰撞体 · 接缝 · 寻路 · 灯光' },
-  { value: '65', label: '引擎落地 3D 模型', sub: 'GLB 优化减面与材质规范' },
-]
+export const gallery = [
+  ['法术', '定影照', BASE + 'art/aigc/gallery-vfx-shadow.jpg', '把皮影戏的幕布变成战斗提示。金色幕框随敌人体型缩放，墨色剪影标记被定身的目标。3.5 秒内的下一击造成双倍伤害，随后剪影破碎。'],
+  ['场景', '宝塔与摩天轮', BASE + 'art/aigc/gallery-pagoda-wheel.jpg', '从园门抬头看，摩天轮的亮圈和宝塔的层檐形成两处地标。天灯沿纵深分布，让人看出两座建筑的距离。'],
+  ['法术', '陨火术', BASE + 'art/aigc/gallery-vfx-meteor.jpg', '地面的环形预警先交代落点，随后用体素拖尾指明陨火的来向。'],
+  ['场景', '皮影戏楼', art.stage, '暖色灯光集中在戏台和门口，二层木构与后方远景逐渐淡下去。'],
+  ['法术', '裂隙坍缩', BASE + 'art/aigc/gallery-vfx-rift.jpg', '用青紫色的聚拢与爆裂区分技能的两个阶段。体素碎块的运动方向跟随力的变化。'],
+  ['法术', '剪纸成兵', BASE + 'art/aigc/gallery-vfx-paper.jpg', '三名纸卒守在灯前，暖红的纸焰和折纸轮廓让它们在暗色敌群中容易辨认。'],
+  ['场景', '暮色长街', BASE + 'art/aigc/gallery-avenue.jpg', '石阶引导游客走向商铺，左侧拱桥和河岸给主路留出了视野。'],
+  ['场景', '河岸回廊', BASE + 'art/aigc/gallery-canal.jpg', '用近处的木栏、中景的商街和远处的屋顶检查河岸的空间层次。'],
+  ['场景', '重檐主殿', BASE + 'art/leyuan-hall.jpg', '沿石阶观察檐底阴影与串灯亮度，检验门廊在背光时是否清晰。'],
+  ['场景', '石拱桥', BASE + 'art/leyuan-bridge.jpg', '桥拱既连接园区两岸，也框住了玩家沿河行进时的视野。'],
+  ['场景', '日间林场', BASE + 'art/leyuan-forest.jpg', '用草阶和木栅栏围出采集区域，地表和木料采用程序化贴图。'],
+  ['场景', '林场俯瞰', BASE + 'art/aigc/gallery-forest-top.jpg', '从高处检查树群密度、林间空地和采集路线之间的关系。'],
+  ['战斗', '火绳枪守夜', BASE + 'art/aigc/gallery-combat-musket.jpg', '保留第一人称界面，观察武器、波次、灯的耐久与小地图在夜战里的视觉层级。'],
+  ['海报', '兵器谱', BASE + 'art/aigc/gallery-art-weapons.jpg', '《游园拾影》武器海报。六款武器沿用相同的版式，通过剪影和配色区分。'],
+  ['海报', '武器与法术录', BASE + 'art/aigc/gallery-art-featured.jpg', '用书法标题、动势和背景明暗区分陨火术、裂隙坍缩与纸鸢乘风。'],
+  ['海报', '防御装置与道具', BASE + 'art/aigc/gallery-art-props.jpg', '道具宣传图，集中展示连弩、烟花和落雷塔等装置的形态。'],
+].map(([cat, title, src, caption]) => ({ cat, title, src, caption }))
 
-export const stylizedRenderMetrics = [
-  { value: '+1', label: '全场景仅增 Draw Call', sub: '单全屏后处理四边面 · 0 反面挤出面' },
-  { value: '841', label: '运行时无损适配网格', sub: '不改源 .glb · 总开关一键回退' },
-  { value: '9 个', label: 'O(1) Global Uniform', sub: '零每帧材质遍历 · 实时昼夜插值' },
-  { value: '双端', label: 'Forward+ & WebGL2 同源', sub: 'Reverse-Z / Standard-Z 跨后端深度重构' },
-]
-
-export const stylizedRenderPairs = [
+export const studies = [
   {
-    id: 'night-boat',
-    tab: '01 · 夜景画舫与暖光贴图',
-    badge: 'Layer 1+2 · 烘焙暖光贴图 × 1px 墨线',
-    initialPos: 48,
-    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
-    afterLabel: '渲染后 · 风格化 2D + 烘焙暖光（Stylized ON）',
-    beforeSrc: BASE + 'art/aigc/render-night-boat-before.jpg',
-    afterSrc: BASE + 'art/aigc/render-night-boat-after.jpg',
-    title: '夜景画舫与河道：暗沉 PBR 死黑木构 → 琥珀暖光溢散 + 冷月靛蓝层次 + 1px 墨线',
-    insight:
-      '未开启风格化前，标准 PBR 下多楼层画舫在夜晚大面积陷入死黑，串灯与地面之间缺乏暖色环境漫反射；开启双层风格化 2D 管线后，通过 2D 烘焙建筑暖光贴图（mainpark_warm_lightmap）在后处理中按世界高度衰减叠加琥珀暖光，零额外实时点光源开销，同时用深海墨蓝 1px 轮廓勾勒桥拱与栏杆，天灯与高光核心通过 highlight_guard 完整保护不发白。',
-    telemetry: {
-      drawCalls: '597 → 598 (+1 DC)',
-      adapted: '841 网格运行时无损适配',
-      shaders: 'stylized_toon_common.gdshaderinc + stylized_2d_post.gdshader',
-    },
-    passes: ['烘焙暖光贴图（0 额外实时光源）', '双阶冷月赛璐璐', '1px 深度外轮廓', '天空深度早退剔除'],
+    title: '像素河面',
+    image: BASE + 'art/aigc/river.webp',
+    alt: '主园石桥与河面实机',
+    body: '原河道由 21 块网格组成，没有可滚动的 UV。我把流速、泡沫宽度与闪光密度做成美术可调的参数。AI 辅助编写着色器和测试，我检查桥下水线与河口动画。默认模式复用原有绘制通道。',
+    result: '在 1000 × 720 的固定机位下，开关水面效果前后，Forward+ 均为 110 次绘制，Compatibility 均为 116 次。',
+    source: 'voxel_rebirth_material.gd',
   },
   {
-    id: 'day-gate',
-    tab: '02 · 白昼园门牌楼木构',
-    badge: 'Layer 1+2 · 三阶赛璐璐 × 体素六面保真',
-    initialPos: 50,
-    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
-    afterLabel: '渲染后 · 风格化 2D 赛璐璐（Stylized ON）',
-    beforeSrc: BASE + 'art/aigc/render-day-gate-before.jpg',
-    afterSrc: BASE + 'art/aigc/render-day-gate-after.jpg',
-    title: '白昼园门牌楼：灰闷 PBR 檐底阴影 → 清透暖琥珀赛璐璐 + 0.03m 斗拱体素棱角保真',
-    insight:
-      '标准 PBR 下背光牌楼与密集斗拱显得灰暗发闷；Layer 1 统一光照内核启用三阶硬边赛璐璐（day_toon_steps = 3.0）+ 世界法线六面体素锁（Voxel Facet Lock：顶面微亮、檐底压冷、X/Z 侧立面微差）+ 暗部清透靛紫染色，配合 Layer 2 抗掠射角 1px 暖墨线，让每根立柱、灯笼与牌匾都呈现动画电影般的明快通透质感。',
-    telemetry: {
-      drawCalls: '672 → 673 (+1 DC)',
-      adapted: '829 网格运行时无损适配',
-      shaders: 'stylized_toon.gdshader + stylized_2d_post.gdshader',
-    },
-    passes: ['三阶二次元赛璐璐', '体素六面朝向保真', '抗掠射角 1px 暖墨线', '近景 90° 折角内线'],
+    title: '道具图标',
+    image: art.icons,
+    alt: '上排为三维道具渲染，下排为像素图标',
+    body: '先在 Godot 的独立视口里逐个渲染武器，再把结果和像素图标放在一起。缩到背包尺寸后，弹弓的弓臂和枪托最容易消失，所以我用深色轮廓保留剪影。新道具可以复用同一组机位和光照。',
+    source: 'render_item_icon_models.gd',
   },
   {
-    id: 'day-boat',
-    tab: '03 · 河道商街与远景宝塔',
-    badge: 'Layer 2 · 远距双边色块 × 空气透视',
-    initialPos: 50,
-    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
-    afterLabel: '渲染后 · 风格化 2D 远距分层（Stylized ON）',
-    beforeSrc: BASE + 'art/aigc/render-day-boat-before.jpg',
-    afterSrc: BASE + 'art/aigc/render-day-boat-after.jpg',
-    title: '河道商街与远景宝塔：远景碎噪黑屋顶 → 双边色块简化 + 屋檐天光提亮 + 三层景深分离',
-    insight:
-      '135m 外的大雄宝殿与 212m 外的五层宝塔在常规渲染中容易糊成死黑块面；后处理管线在 58m–210m 区间自动介入深度/色彩双边平滑色块、屋檐向上法线天光反射提亮（distant_roof_sky_lift）与暗部加权天空青紫空气透视，近景游人/画舫清晰锐利，远景殿宇自动拉开动画背景级景深层次。',
-    telemetry: {
-      drawCalls: '609 → 610 (+1 DC)',
-      adapted: '829 网格运行时无损适配',
-      shaders: 'stylized_2d_post.gdshader（58m–210m 远距通道）',
-    },
-    passes: ['深度/色彩双边简化', '屋檐天光提亮', '暗部加权空气透视', '远景墨线平滑淡出'],
+    title: '游客配色',
+    image: art.crowdAfter,
+    before: art.crowdBefore,
+    alt: '48 名游客服装试色',
+    body: '把 48 名游客排成八列，固定相机和光照，只改服饰色板。这样可以逐排检查相邻角色的撞色，再回到主街观察人群和建筑是否容易区分。',
+    source: 'daytime_crowd.gdshader',
   },
   {
-    id: 'day-overview',
-    tab: '04 · 浮空宋风乐园全景',
-    badge: 'Layer 2 · 天空深度早退 × 全园统调',
-    initialPos: 50,
-    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
-    afterLabel: '渲染后 · 风格化 2D 全园统一（Stylized ON）',
-    beforeSrc: BASE + 'art/aigc/render-day-overview-before.jpg',
-    afterSrc: BASE + 'art/aigc/render-day-overview-after.jpg',
-    title: '宋风浮空乐园高空俯瞰：死黑屋瓦与灰白广场 → 青黛天光屋檐 + 粉白云海零杂边剔除',
-    insight:
-      '全景高空视角下，原版深灰屋顶与粉白云海脱节明显；开启风格化后，深色屋面依据法线朝向承接青黛天光、广场地砖呈现暖象牙日照层次；同时片元着色器对天空深度执行 GPU Early-Out（is_sky_depth），跳过 4 邻域采样与描边计算，既省下大面积屏幕算力，又保证粉白云海 100% 干净零杂边。',
-    telemetry: {
-      drawCalls: '663 → 664 (+1 DC)',
-      adapted: '829 网格运行时无损适配',
-      shaders: 'stylized_2d_post.gdshader + park_island_palette.gdshader',
-    },
-    passes: ['天空深度 GPU 早退剔除', '青黛屋檐天光反射', '16-bit RG8 烘焙正交阴影', '全园色彩清透度收尾'],
-  },
-  {
-    id: 'night-gate',
-    tab: '05 · 夜间牌楼暖灯溢散',
-    badge: 'Layer 2 · 软膝高光保护 × 暖冷中和',
-    initialPos: 50,
-    beforeLabel: '渲染前 · 标准夜间 PBR（Stylized OFF）',
-    afterLabel: '渲染后 · 风格化 2D 暖灯氛围（Stylized ON）',
-    beforeSrc: BASE + 'art/aigc/render-night-gate-before.jpg',
-    afterSrc: BASE + 'art/aigc/render-night-gate-after.jpg',
-    title: '夜间园门牌楼：冷暗死板门廊 → 暖金灯火中和冷影 + 斗拱细墨线清晰可读',
-    insight:
-      '在夜间极低照度下，单靠动态点光源不仅拖垮 WebGL2 帧率，还容易在 8-bit sRGB 帧缓冲里造成高光过曝断层；后处理暖光通道结合暖冷中和（cool_neutralize）与软膝高光压缩（Soft-Knee Roll-Off），让牌楼斗拱、红灯笼与石阶在暖金光池中层次饱满且完全兼顾浏览器端 8-bit 渲染输出。',
-    telemetry: {
-      drawCalls: '646 → 647 (+1 DC)',
-      adapted: '841 网格运行时无损适配',
-      shaders: 'stylized_2d_post.gdshader（Baked Warm Lightmap + Soft-Knee）',
-    },
-    passes: ['暖光池冷影中和', '软膝高光防过曝', '8-bit WebGL2 亮度校准', '斗拱细节 1px 墨线'],
-  },
-  {
-    id: 'weapon-comic',
-    tab: '06 · 武器漫画网点与色差描边',
-    badge: 'Weapon Pass · 45° 半调网点 × 青品色差描边',
-    initialPos: 68,
-    beforeLabel: '渲染前 · 基础体素武器模型（无漫画层）',
-    afterLabel: '渲染后 · 漫画半调网点 + 青品色差轮廓',
-    beforeSrc: BASE + 'art/aigc/render-weapon-comic-before.jpg',
-    afterSrc: BASE + 'art/aigc/render-weapon-comic-after.jpg',
-    title: '第一人称火绳枪专属漫画通道：45° 屏幕空间半调网点 + 蜘蛛宇宙风青/品双色偏移描边',
-    insight:
-      '为拉开第一人称手持武器与背景建筑的视觉层级，在武器专属材质（stylized_weapon_comic.gdshader）与手持掩码后处理（held_comic.gdshaderinc）中实现 1080p 参考像素自适应的 45° 半调印刷网点、硬边高光切块以及低开销双偏移青/品红霓虹描边，既突出动作打击感，又保持 WebGL2 零循环常数 ALU 开销。',
-    telemetry: {
-      drawCalls: '独立 Mask SubViewport 合成',
-      adapted: '6 款第一人称武器专属配色预设',
-      shaders: 'stylized_weapon_comic.gdshader + held_comic.gdshaderinc',
-    },
-    passes: ['45° 屏幕空间半调网点', '硬边漫画高光切块', '青/品双色偏移外描边', 'CanvasLayer 像素 HUD 隔离'],
+    title: '战斗反馈',
+    image: gallery[0].src,
+    alt: '被定影照定身的敌群与戏幕框',
+    body: '先规定哪些敌人能被定住，再让戏幕跟随实际命中结果出现。我用金色幕框标记目标，按敌人体型调节高度和宽度。光束由复用的 MultiMesh 批量绘制，无需为每束光增加动态光源。',
+    source: 'shadow_freeze_beam.gd',
   },
 ]
 
-export const stylizedRenderLayers = [
-  {
-    step: 'LAYER 01',
-    title: '材质级体素赛璐璐内核',
-    file: 'stylized_toon_common.gdshaderinc · stylized_2d_material_adapter.gd',
-    desc: '运行时非侵入适配 800+ 不透明 StandardMaterial3D（按变体缓存 Shader、零修改源 GLB），统一注入 2–3 阶赛璐璐明暗、世界法线体素六面锁与分组边缘光（建筑 0.05 / 角色 0.55 / 武器 0.45），9 个 Global Uniform 实现 O(1) 实时昼夜插值。',
-  },
-  {
-    step: 'LAYER 02',
-    title: '单四边面跨后端后处理（+1 DC）',
-    file: 'stylized_2d_post.gdshader（539 行）',
-    desc: '兼容 Forward+（Reverse-Z）与 WebGL2（Standard-Z）线性深度重建；单次全屏通道同时完成 16-bit RG8 烘焙阴影、烘焙建筑暖光贴图、58m–210m 远距双边色块/屋檐天光/空气透视，以及抗掠射角 1px 墨线与天空深度早退剔除。',
-  },
-  {
-    step: 'LAYER 03',
-    title: '武器漫画通道与像素 UI 隔离',
-    file: 'stylized_weapon_comic.gdshader · held_comic.gdshaderinc',
-    desc: '第一人称手持武器叠加 45° 屏幕空间半调网点与青/品双色偏移描边强化操作焦点；所有 CanvasLayer（layer ≥ 10）在后处理之后渲染，确保宣纸手绘 HUD、小地图与像素字体 100% 原始锐利度零污染。',
-  },
+export const moreWork = [
+  { name: '代号：乐园', text: '昼夜守灯与建造系统', href: SINGLE ? '#project-daihao-leyuan' : './index.html#project-daihao-leyuan', image: BASE + 'art/leyuan-hall.jpg' },
+  { name: 'My Campus L.I.F.E.', text: 'AI 辅助的像素校园叙事 · 实机视频', href: 'https://www.bilibili.com/video/BV1UhbV68EYF/', image: BASE + 'art/campus-world-2d.jpg' },
+  { name: '五行墨灵', text: 'AI 美术协作与交互设计 · 实机视频', href: 'https://www.bilibili.com/video/BV1RPeP6REna/', image: BASE + 'art/wuxing-world-2d.jpg' },
+  { name: '梦的末班车', text: 'Game Jam 原型开发 · TapTap', href: 'https://www.taptap.cn/app/956025', image: BASE + 'art/dream-train-2d.jpg' },
 ]
 
-export const pipelineStages = [
-  {
-    num: '01',
-    stage: '概念原画与审美定调',
-    subtitle: '先立风格锚点，杜绝廉价 AI 塑料感',
-    desc: '依托 211 环境设计空间审美底盘，根据项目题材定制差异化 2D 视觉语言（水墨岩彩、硬边赛璐璐、高精像素、手绘水彩），配合 Gemini Gem 规范提示词与色板边界，保证概念图到实机的视觉统一性。',
-    proof: ['2D 风格化概念原画 5 套', 'Gemini Gem 像素风格规范', '游船 / 游客 48 色同机位试色'],
-  },
-  {
-    num: '02',
-    stage: '高/低模减面、UV 材质与骨骼规范',
-    subtitle: '懂资产进引擎的标准，用脚本自动化清理',
-    desc: '熟悉从原稿高模到游戏低模的网格简化、UV 纹理压缩与骨骼权重限制。在《代号：乐园》中编写 Node.js 优化脚本，调用 @gltf-transform、meshoptimizer 与 sharp 将原稿 GLB 自动减面至 40,000 目标面数、压缩贴图，并把 12 槽蒙皮权重重归一裁剪至 Godot 支持的 8 骨骼上限。',
-    proof: ['tools/optimize_player_model.mjs', 'tools/prepare_interaction_character_model.mjs', '65 个引擎实机 GLB 资产'],
-  },
-  {
-    num: '03',
-    stage: '程序化贴图、天空盒与 3D 离屏图标管线',
-    subtitle: '把重复性美术资产生产变成可复现代码',
-    desc: '围绕林场、采石场与道具系统搭建多组 Python + Godot 无头批处理工具：自动生成木构/矿石体素材质与 Web 轻量化天空盒，并用离屏场景直接把 3D 道具模型按统一机位批量渲染为背包图标，消除人工截图标注的风格偏差。',
-    proof: ['generate_timber_textures.py', 'generate_quarry_textures.py', 'prepare_web_skyboxes.py', 'render_item_icon_models.gd'],
-  },
-  {
-    num: '04',
-    stage: '双层风格化 2D 渲染、Shader 预热与 Web 性能表现',
-    subtitle: '仅 +1 Draw Call 落地二次元赛璐璐 × 墨线 × 烘焙暖光',
-    desc: '主导设计并落地《代号：乐园》双层风格化 2D 渲染管线（stylized_2d_renderer.gd / stylized_2d_post.gdshader / stylized_toon_common.gdshaderinc），实现体素保真三阶赛璐璐、跨后端（Forward+ / WebGL2）1px 深度墨线、烘焙暖光贴图与第一人称武器漫画半调网点；同时编写 WebGL2 着色器抓取与预热缓存脚本消除浏览器冷启动卡顿。',
-    proof: ['stylized_2d_post.gdshader (539行)', 'stylized_toon_common.gdshaderinc', 'stylized_weapon_comic.gdshader', 'tools/update_park_shaders.js'],
-  },
-  {
-    num: '05',
-    stage: '场景地编、承重碰撞体与自动化探针验收',
-    subtitle: '所见即所玩：空间动线与物理碰撞零穿模',
-    desc: '统筹主园、林场、采石场三张 3D 地图的地编动线与装饰层布局，实现四类建筑方块真实承重传导、连锁坍塌与回收；编写桥面接缝、阶梯静力支撑、建造地基与敌人场景障碍寻路等自动化探针，每次改完地编或代码自动跑回归。',
-    proof: ['_verify_bridge_seams_readonly.gd', 'stairs_static_support_probe.gd', 'build-foundation-probe.gd', '711 份自动化测试脚本'],
-  },
-]
-
-export const aiCodeTabs = [
-  {
-    id: 'stylized-post',
-    label: '双层风格化 2D 渲染与墨线 GLSL',
-    file: 'Daihao：Leyuan/script/rendering/stylized_2d_post.gdshader',
-    tag: 'Godot 4.7 GLSL · Forward+ & WebGL2 · +1 DC',
-    summary:
-      '真实项目核心后处理着色器（539 行）：双后端线性深度重构、天空深度 GPU 早退剔除、抗掠射角 1px 外轮廓 + 近距 90° 体素折角细线，并在同一通道内叠加 16-bit 烘焙阴影、建筑暖光贴图与 58m–210m 远距空气透视。',
-    code: `// Daihao：Leyuan/script/rendering/stylized_2d_post.gdshader（真实工程摘录）
-// 1. 天空深度早退（Forward+ Reverse-Z / WebGL2 Standard-Z 双端同源）
-bool is_sky_depth(float raw_depth) {
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-    return raw_depth >= 0.9999;
-#else
-    return raw_depth <= 0.0001;
-#endif
-}
-
-// 2. 抗掠射角宏观外轮廓（避免平视广场地砖产生误线）
-float sil_x = max((d_l - d_c) + (d_r - d_c), 0.0) / max(d_c, 0.5);
-float sil_y = max((d_u - d_c) + (d_d - d_c), 0.0) / max(d_c, 0.5);
-float adaptive_thresh = mix(outline_depth_threshold,
-    max(outline_depth_threshold * 0.56, 0.012), smoothstep(45.0, 175.0, d_c));
-float sil_edge = smoothstep(adaptive_thresh, adaptive_thresh * 2.0, max(sil_x, sil_y)) * sil_fade;`,
-  },
-  {
-    id: 'mesh-opt',
-    label: 'GLB 自动减面与 8 骨骼裁剪',
-    file: 'Daihao：Leyuan/tools/optimize_player_model.mjs',
-    tag: 'Node.js · gltf-transform · meshoptimizer',
-    summary:
-      '真实工程脚手架：以原始未改 GLB 为唯一真源，自动执行焊接、Meshopt 减面（目标 40,000 三角面）、sharp 贴图压缩，并将原始 12 槽骨骼权重按强度排序重归一到 Godot 8 骨骼上限，同时记录 SHA-256 校验。',
-    code: `// Daihao：Leyuan/tools/optimize_player_model.mjs（真实工程摘录）
-const { NodeIO } = require('@gltf-transform/core');
-const { weld, compactPrimitive, dedup, prune, resample, textureCompress }
-  = require('@gltf-transform/functions');
-const { MeshoptSimplifier } = require('meshoptimizer');
-
-const sourcePath = resolve(projectRoot, 'ART/Animation/base_basic_pbr.glb');
-const targetPath = resolve(projectRoot, 'ART/Animation/Optimized/base_basic_pbr.glb');
-const targetTriangles = 40_000;
-
-// Godot 最多支持 8 根骨骼权重影响：
-// 从原始 12 槽中按权重降序保留最强 8 根并重新归一化，避免蒙皮拉扯。
-const sourceTriangles = primitive.getIndices().getCount() / 3;
-const sourceJointNames = root.listSkins()[0].listJoints().map(j => j.getName());`,
-  },
-  {
-    id: 'shader-cache',
-    label: 'WebGL2 Shader 预热缓存裁剪',
-    file: 'Daihao：Leyuan/tools/update_park_shaders.js',
-    tag: 'Node.js · WebGL2 GLSL 300 es · node --test',
-    summary:
-      '真实 Web 端优化脚本：解析菜单与夜战实机抓取的 WebGL2 着色器对，校验顶点/片元完整性，过滤已废弃的聚光灯变体宏组合并生成 gzip 预热缓存包，由单元测试守护二次抓取零新增。',
-    code: `// Daihao：Leyuan/tools/update_park_shaders.js（真实工程摘录）
-const isVertex = source => /\\bgl_Position\\b/.test(source);
-
-function hasObsoleteSpotlights(pair, where) {
-  pair.forEach((source, i) => {
-    const valid = /^#version 300 es\\r?\\n/.test(source)
-      && /\\bvoid\\s+main\\s*\\(/.test(source)
-      && isVertex(source) === (i === 0);
-    assert(valid, where + ' invalid ' + (i ? 'fragment' : 'vertex') + ' source');
-  });
-  // 与 test_web_night_shader_warmup.js 规则同步，剔除废弃聚光灯宏组合
-  return pair.some(src => /^#define DISABLE_LIGHTMAP$/m.test(src)
-    && !/^#define DISABLE_LIGHTING$/m.test(src)
-    && !/^#define DISABLE_LIGHT_SPOT$/m.test(src));
-}`,
-  },
-  {
-    id: 'agent-loop',
-    label: 'AI Agent 工程闭环：写完即探针验证',
-    file: 'Daihao：Leyuan/tools/run_tests.ps1 + tests/',
-    tag: 'Codex / Claude Code · Godot Headless · 711 Tests',
-    summary:
-      '驾驭 AI 写大型游戏代码不失控的关键不是“写更长 Prompt”，而是用机器可执行的验收护栏约束 AI：先立基线探针 → 拆分子模块交由 Agent 编码 → 跑无头引擎探针（接缝/碰撞/承重/寻路/剧情）+ 截图比对 → 全部变绿再合入。',
-    code: `# AI 辅助开发真实回归闭环（《代号：乐园》工程实践）
-1. 问题与约束定义   -> 明确边界条件（如：桥梁接缝误差、8骨骼限制、3夜6/15/20波次）
-2. 探针先行（红）   -> 编写 Godot 无头探针（_verify_bridge_seams_readonly.gd 等）
-3. Agent 协同编码   -> Codex / Claude Code 分模块实现 GDScript 与 Python/Node 工具
-4. 自动回归（绿）   -> run_tests.ps1 批量运行 711 份测试 + 实机同机位截图对比
-5. 双端导出验收     -> Windows Desktop + Web (WASM / WebGL2 Shader Warmup) 实机验证`,
-  },
-]
-
-export const flagshipAiGames = [
-  {
-    id: 'leyuan',
-    badge: '主推旗舰案例 · 审美 × 引擎 × AI 全链路',
-    index: '01',
-    title: '代号：乐园',
-    subtitle: 'Godot 4.7 · 3D 昼夜承重建造 × 动作守灯 × 非遗皮影叙事（PC + Web 双端）',
-    cover: BASE + 'art/leyuan-shadowplay.jpg',
-    secondary: [
-      BASE + 'art/leyuan-hall.jpg',
-      BASE + 'art/aigc/gallery-pagoda-wheel.jpg',
-      BASE + 'art/aigc/gallery-vfx-shadow.jpg',
-      BASE + 'art/aigc/gallery-vfx-meteor.jpg',
-    ],
-    highlights: [
-      'AI Agent 协同落地 390 份 GDScript、80 个资产/渲染工具脚本与 711 份自动化探针测试',
-      '覆盖完整美术进引擎链路：65 个 GLB 模型优化减面、程序化贴图天空盒、WebGL2 Shader 预热',
-      '以环境设计审美持续打磨皮影戏楼、重檐主殿、游船配色、采石场地编与纸质 UI',
-      '实机跑通昼夜 180s 循环、四类方块承重坍塌、五类防御工事与真实操作驱动教学',
-    ],
-    tags: ['Godot 4.7', 'Codex / Claude Code', 'GLB 减面管线', 'WebGL2 Shader', '地编与碰撞体'],
-    link: { label: '在系统策划主站查看完整系统蓝图', href: './index.html#project-daihao-leyuan' },
-  },
-  {
-    id: 'campus',
-    badge: '单人 AI 从头搓游戏案例',
-    index: '02',
-    title: 'My Campus L.I.F.E.',
-    subtitle: 'AI Agent 编程 × Gemini Gem 模块化像素资产 × Godot 2D 校园叙事原型',
-    cover: BASE + 'art/campus-world-2d.jpg',
-    secondary: [],
-    highlights: [
-      '完整验证“单人驾驭 AI 从 0 到 1 搓出一款可玩游戏”的高速原型生产链路',
-      '用 Gemini Gem 固化 2D 像素美术规范与色板，批量生成风格一致的校园建筑与道具素材',
-      '以 Codex / Claude Code 协同编写 Godot 场景切换、日程推进与多分支对话事件系统',
-      '跑通从策划构思、资产产出、程序开发到可演示实机的单人全栈闭环并公开发布演示视频',
-    ],
-    tags: ['AI 从头搓游戏', 'Gemini Gem 资产规范', 'Codex / Claude Code', 'Godot 2D 像素'],
-    link: { label: '观看 Bilibili 实机演示 ↗', href: 'https://www.bilibili.com/video/BV1UhbV68EYF/?', external: true },
-  },
-]
-
-export const supportingProofs = [
-  {
-    tag: 'AI 美术协同 · 实测验证',
-    title: '五行墨灵（腾讯游戏创作大赛 RPG）',
-    stat: '300+ 玩家 · 92% 好评',
-    desc: '引入 AI 工具分担中小团队美术制作压力，同时独立完成快捷轮盘、角色对话与宠物状态栏系统设计及跨职能落地。',
-    href: 'https://www.bilibili.com/video/BV1RPeP6REna/',
-    external: true,
-    cta: '观看演示 ↗',
-  },
-  {
-    tag: '程序 + 策划双栈交付',
-    title: '梦的末班车（TapTap 聚光灯极限开发）',
-    stat: '限时交付 · 上架试玩',
-    desc: '兼任程序与系统策划，在限时赛程内编码落地三色记忆云团“涌现”调度机制并完整上架 TapTap 试玩。',
-    href: 'https://www.taptap.cn/app/956025?utm_medium=share&utm_source=qrcode&share_id=1FF3EDD8BADC',
-    external: true,
-    cta: '前往 TapTap ↗',
-  },
-  {
-    tag: '游戏深度理解底盘',
-    title: '6,660 小时跨平台玩家档案 & 系统拆解',
-    stat: '36 款游戏 · 2 份商业拆解',
-    desc: '长期一线游玩积累的玩法直觉，加上《燕云十六声》商城与《荒野乱斗》养成两份完整系统策划案，确保 AI 产出真正服务于好玩。',
-    href: './game-experience.html',
-    external: false,
-    cta: '查看玩家档案 ↗',
-  },
+export const snippets = [
+  { title: '跨平台描边', file: 'script/rendering/stylized_2d_post.gdshader', text: '先区分渲染后端的天空深度值，天空像素就可以跳过后续的轮廓采样。', code: "bool is_sky_depth(float raw_depth) {\n#if CURRENT_RENDERER == RENDERER_COMPATIBILITY\n\treturn raw_depth >= 0.9999;\n#else\n\treturn raw_depth <= 0.0001;\n#endif\n}" },
+  { title: '动作校验', file: 'tools/prepare_interaction_character_model.mjs', text: '按同一时间采样原始与输出动作。除了模型大小，还要检查关节变换有没有发生偏移。', code: "for (const time of [0, expected.duration * 0.25, expected.duration * 0.5,\n  expected.duration * 0.75, expected.duration]) {\n  const a = sample(track, time), b = sample(actual, time);\n  const sign = track.path === 'rotation' && a.reduce((sum, value, axis) => sum + value * b[axis], 0) < 0 ? -1 : 1;\n  for (let axis = 0; axis < a.length; axis++) {\n    maxAnimationSampleDifference = Math.max(maxAnimationSampleDifference, Math.abs(a[axis] - b[axis] * sign));\n  }\n}" },
+  { title: 'Web 着色器预热', file: 'tools/update_park_shaders.js', text: '整理菜单和夜战采集到的着色器，检查顶点与片元配对，排除已经不用的聚光灯变体。', code: "function hasObsoleteSpotlights(pair, where) {\n    pair.forEach((source, i) => {\n        const valid = typeof source === 'string' && /^#version 300 es\\r?\\n/.test(source)\n            && /\\bvoid\\s+main\\s*\\(/.test(source) && isVertex(source) === (i === 0);\n        assert(valid, where + ' invalid ' + (i ? 'fragment' : 'vertex') + ' source');\n    });\n    // Match the park lighting rules in test_web_night_shader_warmup.js.\n    return pair.some(source => /^#define DISABLE_LIGHTMAP$/m.test(source)\n        && !/^#define DISABLE_LIGHTING$/m.test(source) && !/^#define DISABLE_LIGHT_SPOT$/m.test(source));\n}" },
 ]
