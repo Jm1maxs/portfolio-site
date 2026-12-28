@@ -15,7 +15,6 @@ import {
   Layers,
   Mail,
   MoveHorizontal,
-  SlidersHorizontal,
   Sparkles,
   Terminal,
   Wand2,
@@ -24,7 +23,6 @@ import {
 import {
   aiCodeTabs,
   aigcProfile,
-  beforeAfterPairs,
   flagshipAiGames,
   leyuanGalleryCategories,
   leyuanGalleryItems,
@@ -46,7 +44,7 @@ function AigcFloatingNav({ onOpenContact }) {
   const [active, setActive] = useState('stylized-render')
 
   useEffect(() => {
-    const sections = ['stylized-render', 'compare', 'gallery', 'pipeline', 'ai-coding', 'cases']
+    const sections = ['stylized-render', 'gallery', 'pipeline', 'ai-coding', 'cases']
     const onScroll = () => {
       setVisible(window.scrollY > window.innerHeight * 0.55)
       const marker = window.scrollY + window.innerHeight * 0.35
@@ -78,9 +76,6 @@ function AigcFloatingNav({ onOpenContact }) {
           </a>
           <a href="#stylized-render" className={active === 'stylized-render' ? 'is-active' : ''}>
             风格化渲染
-          </a>
-          <a href="#compare" className={`aigc-float-hide-sm ${active === 'compare' ? 'is-active' : ''}`}>
-            资产对比
           </a>
           <a href="#gallery" className={active === 'gallery' ? 'is-active' : ''}>
             实机画廊
@@ -117,7 +112,6 @@ function AigcHero({ onOpenContact }) {
       <FadeIn immediate delay={0} y={-18} className="mira-nav-wrap">
         <nav className="mira-nav aigc-nav" aria-label="主导航">
           <a href="#stylized-render">风格化渲染</a>
-          <a href="#compare">工程对比</a>
           <a href="#gallery">实机画廊</a>
           <a href="#pipeline">美术与引擎管线</a>
           <a href="#ai-coding">AI 编程</a>
@@ -521,58 +515,6 @@ function StylizedRenderSection() {
                 <p>{layer.desc}</p>
               </article>
             ))}
-          </div>
-        </FadeIn>
-      </div>
-    </section>
-  )
-}
-
-function CompareSection() {
-  const [activeIdx, setActiveIdx] = useState(0)
-  const pair = beforeAfterPairs[activeIdx]
-
-  return (
-    <section id="compare" className="aigc-section aigc-compare">
-      <div className="aigc-container">
-        <FadeIn delay={0} y={30} className="aigc-section__head">
-          <span className="aigc-eyebrow">
-            <SlidersHorizontal size={14} />
-            <span>审美把控 × 资产与地编迭代实证</span>
-          </span>
-          <h2 className="hero-heading aigc-section__title">《代号：乐园》前后演进实验室</h2>
-          <p className="aigc-section__desc">
-            所有对比均为工程同机位真实留档——左右拖动滑块，直观查看实时昼夜全园光影、GLSL 武器描边着色器、远距 LOD 减面保留、画舫材质配色、宣纸 UI 体系与 48 人群像程序化去重。
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.1} y={24}>
-          <div className="aigc-compare__tabs" role="tablist" aria-label="选择前后对比案例">
-            {beforeAfterPairs.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeIdx}
-                className={`aigc-tab-pill ${idx === activeIdx ? 'is-active' : ''}`}
-                onClick={() => setActiveIdx(idx)}
-              >
-                {item.tab}
-              </button>
-            ))}
-          </div>
-
-          <div className="aigc-compare__card">
-            <BeforeAfterSlider pair={pair} />
-
-            <div className="aigc-compare__meta">
-              <div className="aigc-compare__meta-head">
-                <span className="aigc-chip">{pair.badge}</span>
-                <h3>{pair.title}</h3>
-              </div>
-              <p className="aigc-compare__insight">{pair.insight}</p>
-              <div className="aigc-compare__source">{pair.sourceNote}</div>
-            </div>
           </div>
         </FadeIn>
       </div>
@@ -1040,7 +982,6 @@ export default function AigcPortfolioApp() {
 
       <AigcHero onOpenContact={() => setContactOpen(true)} />
       <StylizedRenderSection />
-      <CompareSection />
       <LeyuanGallerySection onOpenLightbox={openLightbox} />
       <PipelineSection />
       <AiCodingAndCasesSection onOpenContact={() => setContactOpen(true)} />
