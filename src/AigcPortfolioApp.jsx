@@ -3,9 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowUpRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Copy,
   Cpu,
+  Expand,
+  Images,
   Layers,
   Mail,
   MoveHorizontal,
@@ -19,6 +23,8 @@ import {
   aigcProfile,
   beforeAfterPairs,
   flagshipAiGames,
+  leyuanGalleryCategories,
+  leyuanGalleryItems,
   leyuanHardStats,
   leyuanHeroScenes,
   pipelineStages,
@@ -34,7 +40,7 @@ function AigcFloatingNav({ onOpenContact }) {
   const [active, setActive] = useState('compare')
 
   useEffect(() => {
-    const sections = ['compare', 'pipeline', 'ai-coding', 'cases']
+    const sections = ['compare', 'gallery', 'pipeline', 'ai-coding', 'cases']
     const onScroll = () => {
       setVisible(window.scrollY > window.innerHeight * 0.55)
       const marker = window.scrollY + window.innerHeight * 0.35
@@ -67,14 +73,17 @@ function AigcFloatingNav({ onOpenContact }) {
           <a href="#compare" className={active === 'compare' ? 'is-active' : ''}>
             审美对比
           </a>
+          <a href="#gallery" className={active === 'gallery' ? 'is-active' : ''}>
+            实机画廊
+          </a>
           <a href="#pipeline" className={active === 'pipeline' ? 'is-active' : ''}>
-            美术与引擎管线
+            引擎管线
           </a>
           <a href="#ai-coding" className={active === 'ai-coding' ? 'is-active' : ''}>
-            AI 编程实践
+            AI 编程
           </a>
           <a href="#cases" className={active === 'cases' ? 'is-active' : ''}>
-            完整案例
+            案例
           </a>
           <button type="button" className="mira-float-nav__cta" onClick={onOpenContact}>
             联系我
@@ -98,10 +107,10 @@ function AigcHero({ onOpenContact }) {
 
       <FadeIn immediate delay={0} y={-18} className="mira-nav-wrap">
         <nav className="mira-nav aigc-nav" aria-label="主导航">
-          <a href="#compare">审美与前后对比</a>
+          <a href="#compare">前后对比</a>
+          <a href="#gallery">实机画廊</a>
           <a href="#pipeline">美术与引擎管线</a>
-          <a href="#ai-coding">AI 编程能力</a>
-          <a href="#cases">核心案例</a>
+          <a href="#ai-coding">AI 编程</a>
           <a href="./index.html" className="aigc-nav__alt">
             系统策划站 ↗
           </a>
@@ -328,6 +337,150 @@ function CompareSection() {
         </FadeIn>
       </div>
     </section>
+  )
+}
+
+/* ==========================================================================
+   2.5 《代号：乐园》实机与美术视觉全集画廊（分类筛选 + 全屏灯箱）
+   ========================================================================== */
+function LeyuanGallerySection({ onOpenLightbox }) {
+  const [cat, setCat] = useState('all')
+  const items = cat === 'all' ? leyuanGalleryItems : leyuanGalleryItems.filter(it => it.cat === cat)
+
+  return (
+    <section id="gallery" className="aigc-section aigc-gallery">
+      <div className="aigc-container">
+        <FadeIn delay={0} y={28} className="aigc-section__head">
+          <span className="aigc-eyebrow">
+            <Images size={14} />
+            <span>《代号：乐园》实机光影 · 战斗法术 · 美术包装全集</span>
+          </span>
+          <h2 className="hero-heading aigc-section__title">更多实机与美术视觉展示</h2>
+          <p className="aigc-section__desc">
+            涵盖 4K 引擎场景取景、无 HUD 夜战法术特效实机与兵器谱 / 法术录平面视觉包装——点击任意画面即可全屏高清放大检视细节。
+          </p>
+        </FadeIn>
+
+        <div className="aigc-compare__tabs" role="tablist" aria-label="筛选《代号：乐园》实机与美术图">
+          {leyuanGalleryCategories.map(c => (
+            <button
+              key={c.id}
+              type="button"
+              role="tab"
+              aria-selected={cat === c.id}
+              className={`aigc-tab-pill ${cat === c.id ? 'is-active' : ''}`}
+              onClick={() => setCat(c.id)}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="aigc-gallery__grid">
+          {items.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              className="aigc-gallery__card"
+              onClick={() => onOpenLightbox(items, idx)}
+              aria-label={`放大查看 ${item.title}`}
+            >
+              <div className="aigc-gallery__media">
+                <img src={item.src} alt={item.title} loading="lazy" />
+                <span className="aigc-gallery__zoom" aria-hidden="true">
+                  <Expand size={15} />
+                </span>
+                <span className="aigc-gallery__cat">{item.catLabel}</span>
+              </div>
+              <div className="aigc-gallery__info">
+                <h3>{item.title}</h3>
+                <p>{item.caption}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function LightboxModal({ state, onClose, onStep }) {
+  const active = state ? state.items[state.index] : null
+
+  useEffect(() => {
+    if (!state) return
+    const onKey = e => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowLeft') onStep(-1)
+      if (e.key === 'ArrowRight') onStep(1)
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [state, onClose, onStep])
+
+  return (
+    <AnimatePresence>
+      {state && active && (
+        <motion.div
+          className="aigc-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={active.title}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          <div className="aigc-lightbox__backdrop" onClick={onClose} />
+          <motion.div
+            className="aigc-lightbox__dialog"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.22 }}
+          >
+            <div className="aigc-lightbox__top">
+              <div className="aigc-lightbox__titles">
+                <span className="aigc-chip">{active.catLabel}</span>
+                <strong>{active.title}</strong>
+                <small>
+                  {state.index + 1} / {state.items.length}
+                </small>
+              </div>
+              <button type="button" className="mira-modal__close" onClick={onClose} aria-label="关闭大图">
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="aigc-lightbox__stage">
+              <button
+                type="button"
+                className="aigc-lightbox__nav aigc-lightbox__nav--prev"
+                onClick={() => onStep(-1)}
+                aria-label="上一张"
+              >
+                <ChevronLeft size={22} />
+              </button>
+              <img src={active.src} alt={active.title} />
+              <button
+                type="button"
+                className="aigc-lightbox__nav aigc-lightbox__nav--next"
+                onClick={() => onStep(1)}
+                aria-label="下一张"
+              >
+                <ChevronRight size={22} />
+              </button>
+            </div>
+
+            <p className="aigc-lightbox__caption">{active.caption}</p>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }
 
@@ -626,6 +779,19 @@ function AigcContactModal({ open, onClose }) {
 
 export default function AigcPortfolioApp() {
   const [contactOpen, setContactOpen] = useState(false)
+  const [lightbox, setLightbox] = useState(null)
+
+  const openLightbox = useCallback((items, index) => {
+    setLightbox({ items, index })
+  }, [])
+
+  const stepLightbox = useCallback(delta => {
+    setLightbox(prev => {
+      if (!prev) return null
+      const len = prev.items.length
+      return { ...prev, index: (prev.index + delta + len) % len }
+    })
+  }, [])
 
   return (
     <div className="mira-shell aigc-shell">
@@ -634,10 +800,16 @@ export default function AigcPortfolioApp() {
 
       <AigcHero onOpenContact={() => setContactOpen(true)} />
       <CompareSection />
+      <LeyuanGallerySection onOpenLightbox={openLightbox} />
       <PipelineSection />
       <AiCodingAndCasesSection onOpenContact={() => setContactOpen(true)} />
 
       <AigcContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+      <LightboxModal
+        state={lightbox}
+        onClose={() => setLightbox(null)}
+        onStep={stepLightbox}
+      />
     </div>
   )
 }
