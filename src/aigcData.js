@@ -7,14 +7,14 @@ export const stylizedLab = SINGLE ? '#/stylized-lab' : './stylized-lab.html'
 export const section = id => SINGLE ? '#/aigc/' + id : '#' + id
 
 export const art = {
-  keeper: BASE + 'art/aigc/keeper.webp',
-  wire: BASE + 'art/aigc/keeper-wire.webp',
+  keeper: BASE + 'art/aigc/keeper.webp?v=quad2',
+  wire: BASE + 'art/aigc/keeper-wire.webp?v=quad2',
   lantern: BASE + 'art/aigc/lantern.webp',
   wide: BASE + 'art/aigc/wide.webp',
   portrait: BASE + 'art/aigc/portrait.webp',
   source: BASE + 'art/aigc/mesh-source.webp',
-  reduced: BASE + 'art/aigc/mesh-reduced.webp',
-  textured: BASE + 'art/aigc/mesh-color.webp',
+  reduced: BASE + 'art/aigc/mesh-reduced.webp?v=quad2',
+  textured: BASE + 'art/aigc/mesh-color.webp?v=quad2',
   icons: BASE + 'art/aigc/icons.webp',
   crowdBefore: BASE + 'art/aigc/actors-before.webp',
   crowdAfter: BASE + 'art/aigc/actors-after.webp',
