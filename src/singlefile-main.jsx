@@ -21,7 +21,7 @@ function SingleFileRouter() {
     const target = id && document.getElementById(id)
     if (target) target.scrollIntoView({ behavior: 'instant' })
     else window.scrollTo({ top: 0, behavior: 'instant' })
-    document.title = '计铭一 · ' + (aigc ? '一帧之间' : hash === '#/playlog' ? '游戏经历' : '游戏系统策划作品集')
+    document.title = '计铭一 · ' + (aigc ? 'Between Frames' : hash === '#/playlog' ? '游戏经历' : '游戏系统策划作品集')
   }, [hash, aigc])
 
   if (aigc) return <AigcPortfolioApp />

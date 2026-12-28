@@ -61,7 +61,7 @@ export default function IconLab() {
   const sheet = [models, edges, sheets[theme], icons][stage]
   return (
     <section className="ai-section ai-wrap" id="workflow">
-      <Chapter num="05" tag="AIGC · Python / OpenCV" title="道具图标批处理" />
+      <Chapter num="06" tag="AIGC × 设计品控 · Python / OpenCV" title="道具图标批处理" />
       <div className="ai-row">
         <Options label="道具制作步骤" options={steps.map(step => step[0])} value={stage} onChange={setStage}/>
         <button className="ta-text" aria-pressed={small} onClick={() => setSmall(!small)}>{small ? '放大查看' : '检查 32 px 剪影'}</button>

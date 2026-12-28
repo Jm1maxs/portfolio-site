@@ -11,6 +11,7 @@ import ContactModal from './components/mira/ContactModal.jsx'
 import { ContactButton, FadeIn, LiveProjectButton, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
 
 import { Chapter, Options } from './ta/UI'
+import AiTaWorkflow from './ta/AiTaWorkflow'
 import IconLab from './ta/IconLab'
 import ModelPreview from './ta/ModelPreview'
 import WaterLab from './ta/WaterLab'
@@ -18,9 +19,9 @@ import { Highlights, Performance } from './ta/Proof'
 import './styles/technical.css'
 
 const chapters = [
-  ['stylized-render', '风格化渲染'], ['performance', 'Web 性能'], ['shader', '水面 Shader'],
-  ['pipeline', '3D 资产'], ['workflow', 'AI 工作流'], ['ai-coding', '工具开发'],
-  ['illustration', '插画适配'], ['gallery', '实机画廊'],
+  ['ai-ta', 'AI × TA'], ['stylized-render', '风格化渲染'], ['performance', 'Web 性能'],
+  ['shader', '水面 Shader'], ['pipeline', '3D 资产'], ['workflow', 'AI 工作流'],
+  ['ai-coding', '工具开发'], ['illustration', '插画适配'], ['gallery', '实机画廊'],
 ]
 
 function ChapterLinks({ active }) {
@@ -121,7 +122,7 @@ function Hero({ contact }) {
       <div className="mira-hero__aura" />
       <Navigation contact={contact} />
       <FadeIn immediate y={18} className="ai-headline">
-        <h1 className="hero-heading">一帧之间</h1>
+        <h1 className="hero-heading" lang="en">Between Frames</h1>
       </FadeIn>
       <FadeIn immediate y={20} delay={.1} className="ai-theatre">
         <a href={section('stylized-render')} className="ai-print ai-print-left">
@@ -141,7 +142,10 @@ function Hero({ contact }) {
         </Magnet>
       </FadeIn>
       <div className="ai-hero-foot">
-        <div><strong>计铭一 · 个人作品集</strong><span>Godot 4.7 / NPR / WebGL 2 / AIGC</span></div>
+        <div>
+          <strong>计铭一 · 中国矿业大学（211）设计类在读</strong>
+          <span>设计审美 × AI 驱动 TA · NPR / WebGL 2 / AIGC</span>
+        </div>
         <span className="ai-actor-controls" role="group" aria-label="角色材质与网格">
           <button type="button" disabled={!ready} onClick={toggleWire}>
             {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
@@ -152,7 +156,7 @@ function Hero({ contact }) {
             {autoplay ? <Pause size={15}/> : <Play size={15}/>}
           </button>
         </span>
-        <ContactButton label={<>探索案例 <ArrowDown size={16} /></>} href={section('highlights')} />
+        <ContactButton label={<>AI × TA 方法论 <ArrowDown size={16} /></>} href={section('ai-ta')} />
       </div>
     </header>
   )
@@ -169,7 +173,7 @@ function Artwork() {
   const [title, body] = slides[step]
   return (
     <section className="ai-wrap ai-section" id="illustration">
-      <Chapter num="07" title="加载插画的多端适配" tag="AI 插画与多端 UI 安全区适配" />
+      <Chapter num="08" title="加载插画的多端适配" tag="AI 插画与多端 UI 安全区适配" />
       <div className="ai-split">
         <figure className={'ai-canvas ta-art-stage' + (step === 0 ? ' is-dual' : step === 3 ? ' is-phone' : '')}>
           {step === 0 && (
@@ -255,8 +259,8 @@ function RenderLab() {
   const pair = renderPairs[scene]
   return (
     <section className="ai-wrap ai-section" id="stylized-render">
-      <Chapter num="01" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）" />
-      <p className="ta-intro">我在材质阶段按世界空间法线和光照强度分阶着色，在屏幕空间合成烘焙暖光、深度描边与空气透视。以下六组同机位对照展示各场景的整体开关效果，展开代码可查看对应的 Shader 实现。</p>
+      <Chapter num="02" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）· AI 协同实现" />
+      <p className="ta-intro">我基于设计专业的光影与色彩判断定出视觉规则——世界空间法线分阶着色、屏幕空间烘焙暖光、深度描边与空气透视——再拆解交由 AI 编写双后端 Shader 与固定机位抓帧脚本，以下六组实机对照均为验收后的落地结果。</p>
       <div className="ai-row">
         <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
         <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
@@ -280,13 +284,13 @@ function Pipeline() {
   return (
     <section id="pipeline" className="mira-services ai-assets">
       <div className="ai-wrap">
-        <div className="ai-index">04 <i /> glTF 2.0 · 蒙皮网格与骨骼动画</div>
+        <div className="ai-index">05 <i /> glTF 2.0 · AI 辅助编写自动化减面与动作校验管线</div>
         <h2 className="mira-services__heading">角色网格与骨架优化</h2>
         <div className="ai-split">
           <ModelPreview />
           <div className="ai-numbers">
             <h3>单网格三角形数降低 92%</h3>
-            <p>我用 meshoptimizer 对蒙皮网格减面，将四条动画片段重映射到一套 52 关节的骨架，逐轨采样验证关节局部变换。</p>
+            <p>我制定 4 万面预算与 52 根骨骼单骨架规范，用 AI 辅助编写基于 meshoptimizer 的 Node.js 批处理脚本，自动合并四条动画片段并逐轨采样验证关节局部变换。</p>
             <table>
               <thead><tr><th>交互角色 GLB</th><th>原始</th><th>优化后</th></tr></thead>
               <tbody>
@@ -314,8 +318,8 @@ function Engineering() {
   const item = studies[pick]
   return (
     <section id="ai-coding" className="ai-wrap ai-section">
-      <Chapter num="06" title="技术美术工具链" tag="AI 辅助开发 · Codex / Claude Code" />
-      <p className="ai-lead">我定义材质参数范围、渲染预算与视觉验收标准，用 Codex 和 Claude Code 辅助编写 Shader、资产批处理脚本和回归测试。通过固定机位 A/B 对照、导出包回读和实机回放验证结果。</p>
+      <Chapter num="07" title="技术美术工具链" tag="AI 辅助开发 · Codex / Claude Code" />
+      <p className="ta-intro">作为设计类在读生，我不盲目让 AI “一把梭”，而是先定义材质参数范围、渲染预算与视觉验收标准，再用 Codex 和 Claude Code 编写 Shader、资产批处理脚本与回归测试，最后用固定机位 A/B 对照和实机回放验收。</p>
       <div className="ai-split ai-work">
         <div>
           <Options options={studies.map(s => s.title)} label="技术案例" value={pick}
@@ -387,7 +391,7 @@ function Gallery() {
   const items = filter === 0 ? gallery : gallery.filter(item => item.cat === cats[filter])
   return (
     <section id="gallery" className="ai-wrap ai-section">
-      <Chapter num="08" title="实机场景与光照" tag="Godot 4.7 · 环境美术" />
+      <Chapter num="09" title="实机场景与光照" tag="Godot 4.7 · 环境设计与实机审美" />
       <Options label="筛选画廊" value={filter} options={cats} onChange={setFilter} />
       <div className="ai-gallery">
         {items.map((item, i) => (
@@ -405,7 +409,7 @@ function Gallery() {
 function MoreWork({ contact }) {
   return (
     <section className="ai-wrap" id="cases">
-      <div className="ai-index">09 <i /> 相关作品</div>
+      <div className="ai-index">10 <i /> 相关作品</div>
       <div className="ai-more">
         {moreWork.map(item => (
           <a key={item.name} href={item.href} target={item.href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">
@@ -425,7 +429,7 @@ function MoreWork({ contact }) {
           </div>
         </div>
         <div className="mira-footer__bar">
-          <span>© 2026 计铭一 · 一帧之间</span><a href={section('top')}>回到顶部 ↑</a>
+          <span>© 2026 计铭一 · 中国矿业大学（211）设计类在读 · Between Frames</span><a href={section('top')}>回到顶部 ↑</a>
         </div>
       </footer>
     </section>
@@ -444,6 +448,7 @@ export default function AigcPortfolioApp() {
       <Hero contact={() => setContact(true)} />
       <main>
         <Highlights />
+        <AiTaWorkflow />
         <RenderLab />
         <Performance />
         <WaterLab />

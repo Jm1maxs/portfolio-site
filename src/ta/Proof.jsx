@@ -23,7 +23,7 @@ export function Highlights() {
   return (
     <section id="highlights" aria-label="技术案例速览" className="ai-wrap ta-highlights">
       {[
-        ['stylized-render', renderPairs.length + ' 组', 'NPR 同机位对照', Layers],
+        ['stylized-render', renderPairs.length + ' 组', 'NPR 同机位对照 · +1 DC', Layers],
         ['performance', phases[0].fps + ' FPS', 'WebGL 2 · 白天均值', Gauge],
         ['warmup', '−97.7%', '粒子首绘 · 隔离测试', Timer],
         ['pipeline', '−92%', '单网格三角形数', Box],
@@ -152,7 +152,8 @@ function Optimizations() {
 export function Performance() {
   return (
     <section className="ai-wrap ai-section" id="performance">
-      <Chapter num="02" title="Web 帧率优化" tag="WebGL 2 · Frame Profiling" />
+      <Chapter num="03" title="Web 帧率优化" tag="WebGL 2 · AI 辅助性能剖析与帧预算验收" />
+      <p className="ta-intro">设计目标与运行流畅必须同时成立：我定出 60/90 FPS 帧预算与卡顿复现场景，让 AI 编写无头 WebGL 2 采帧脚本、粒子预热与 16m 空间合批逻辑，再通过禁用缓存重跑数据逐项验证降幅。</p>
       <FrameProfile />
       <Optimizations />
     </section>

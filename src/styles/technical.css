@@ -17,7 +17,156 @@
 .ta-highlights a > div { display: flex; justify-content: space-between; align-items: center; color: #d6a4ff; margin-bottom: 6px; }
 .ta-highlights a > div svg:last-child { color: #b9b5c4; }
 .ta-highlights a:not(:last-child) { border-right: var(--rule); padding-right: clamp(15px,2vw,30px); }
-.ai-page #warmup, .ai-page .ai-section#workflow { scroll-margin-top: 96px; }
+.ai-page #warmup, .ai-page .ai-section#workflow, .ai-page .ai-section#ai-ta { scroll-margin-top: 96px; }
+
+/* 01 · AI x TA Workflow & 211 Design Student Positioning */
+.ta-edu-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.6vw, 30px) clamp(20px, 3vw, 34px);
+  border-radius: 24px;
+  border: 1px solid #d6a4ff36;
+  background: linear-gradient(125deg, #1b1729 0%, #14151e 55%, #191722 100%);
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.ta-edu-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #d6a4ff1c;
+  border: 1px solid #d6a4ff55;
+  color: #ebd2ff;
+  font-size: .84rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.ta-edu-banner p {
+  margin: 0;
+  color: #e0e3f2;
+  font-size: clamp(.96rem, 1.18vw, 1.08rem);
+  line-height: 1.85;
+}
+.ta-edu-banner strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+.ta-loop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: clamp(28px, 3.6vw, 44px);
+}
+.ta-loop-card {
+  padding: 20px 20px 22px;
+  border-radius: 20px;
+  background: #14151b;
+  border: 1px solid #e3d9ff1c;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ta-loop-card span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  color: #d6a4ff;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.ta-loop-card h3 {
+  font-size: clamp(1.04rem, 1.35vw, 1.2rem);
+  margin: 0;
+  color: #f4f6ff;
+}
+.ta-loop-card p {
+  font-size: .9rem;
+  line-height: 1.7;
+  margin: 0;
+  color: var(--text-2);
+}
+.ta-matrix {
+  border-radius: 26px;
+  border: 1px solid #e3d9ff22;
+  background: linear-gradient(155deg, #16161f, #111218);
+  padding: clamp(20px, 3vw, 34px);
+}
+.ta-matrix-head {
+  margin-bottom: 22px;
+  align-items: flex-end;
+}
+.ta-matrix-head h3 {
+  margin: 0 0 6px;
+}
+.ta-matrix-head small {
+  display: block;
+}
+.ta-matrix-lead {
+  font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+  color: #f1f3ff !important;
+  font-weight: 500;
+  margin: 0 0 20px;
+  line-height: 1.65;
+}
+.ta-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ta-role-card {
+  padding: 18px 20px 20px;
+  border-radius: 18px;
+  background: #1a1b24;
+  border: 1px solid #ffffff16;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ta-role-card.is-mine { border-top: 2px solid #ffd093; }
+.ta-role-card.is-ai { border-top: 2px solid #d6a4ff; }
+.ta-role-card.is-check { border-top: 2px solid #a1e6d9; }
+.ta-role-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .84rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.ta-role-card.is-mine .ta-role-tag { color: #ffd093; }
+.ta-role-card.is-ai .ta-role-tag { color: #dfb6ff; }
+.ta-role-card.is-check .ta-role-tag { color: #a1e6d9; }
+.ta-role-card p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+.ta-matrix-foot {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ta-matrix-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a1e6d9;
+}
+.ta-matrix-foot code {
+  font-size: .84rem;
+  color: var(--accent);
+}
+.ta-matrix-foot .ta-link {
+  margin-top: 0;
+}
 .ai-page #highlights { scroll-margin-top: 52px; }
 .ta-highlights strong { white-space: nowrap; font-size: clamp(34px,4.05vw,54px); font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
 .ta-highlights span { display: flex; align-items: center; gap: .45em; color: var(--accent); font-size: clamp(13px,1.14vw,17px); }
@@ -282,7 +431,7 @@
   padding-top: 2.5%;
 }
 
-@media (max-width: 1150px) {
+@media (max-width: 1280px) {
   .ai-page .ai-nav > a, .ai-page .ai-dock > a { display: none; }
   .ai-page :is(.ai-nav,.ai-dock) > a:is(:first-child,:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(5)) { display: inline-flex; }
   .ta-menu { position: relative; display: block; }
@@ -298,7 +447,8 @@
   .ta-menu a:hover, .ta-menu a.is-active { background-color: #e8d4ff20; }
 }
 @media (max-width: 980px) {
-  .ta-water, .ta-perf { grid-template-columns: 1fr; }
+  .ta-water, .ta-perf, .ta-roles-grid { grid-template-columns: 1fr; }
+  .ta-loop-grid { grid-template-columns: 1fr 1fr; }
   .ta-highlights { grid-template-columns: 1fr 1fr; }
   .ta-highlights a:nth-child(2) { border: 0; padding: 0; }
 }
@@ -308,6 +458,11 @@
   .ta-menu button { font-size: .88rem; }
   .ai-page .ai-nav, .ai-page .ai-dock { gap: 3px; }
   .ai-page .ai-nav > a:nth-child(5), .ai-page .ai-dock > a:nth-child(5) { display: none; }
+  .ta-loop-grid { grid-template-columns: 1fr; gap: 10px; }
+  .ta-edu-banner { padding: 18px 16px; border-radius: 18px; }
+  .ta-matrix { padding: 18px 15px; border-radius: 18px; }
+  .ta-matrix-head { align-items: flex-start; }
+  .ta-role-card { padding: 15px 15px 16px; }
   .ta-dual-device { padding: 4% 3.5%; }
   .ta-desktop-frame { width: 84%; border-radius: 10px; }
   .ta-phone-float { width: 23.5%; right: 3.5%; bottom: 6%; }

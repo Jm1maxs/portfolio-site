@@ -47,7 +47,7 @@ export default function WaterLab() {
   const ready = state === 'ready'
   return (
     <section className="ai-wrap ai-section" id="shader">
-      <Chapter num="03" tag="实时 Shader · Godot / WebGL 2" title="程序化像素水面" />
+      <Chapter num="04" tag="实时 Shader · AI 协同编写 · Godot / WebGL 2" title="程序化像素水面" />
       <div className="ai-split ta-water">
         <div>
           <figure>
