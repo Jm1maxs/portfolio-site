@@ -10,10 +10,47 @@ import {
 import ContactModal from './components/mira/ContactModal.jsx'
 import { ContactButton, FadeIn, LiveProjectButton, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
 
+import { Chapter, Options } from './ta/UI'
+import IconLab from './ta/IconLab'
+import ModelPreview from './ta/ModelPreview'
+import WaterLab from './ta/WaterLab'
+import { Highlights, Performance } from './ta/Proof'
+import './styles/technical.css'
+
 const chapters = [
-  ['illustration', 'AI 插画'], ['stylized-render', '渲染对比'],
-  ['pipeline', '资产优化'], ['ai-coding', 'AI 编程'], ['gallery', '实机画廊'],
+  ['stylized-render', '风格化渲染'], ['performance', 'Web 性能'], ['shader', '水面 Shader'],
+  ['pipeline', '3D 资产'], ['workflow', 'AI 工作流'], ['ai-coding', '工具开发'],
+  ['illustration', '插画适配'], ['gallery', '实机画廊'],
 ]
+
+function ChapterLinks({ active }) {
+  const [open, setOpen] = useState(false)
+  const menu = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    function dismiss(e) {
+      if (e.key === 'Escape') { setOpen(false); menu.current?.querySelector('button').focus() }
+      if (e.type === 'pointerdown' && !menu.current?.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('keydown', dismiss)
+    document.addEventListener('pointerdown', dismiss)
+    return () => {
+      document.removeEventListener('keydown', dismiss)
+      document.removeEventListener('pointerdown', dismiss)
+    }
+  }, [open])
+  function link([id, name]) {
+    return <a key={id} href={section(id)} className={active === id ? 'is-active' : ''}
+      aria-current={active === id ? 'location' : undefined} onClick={() => setOpen(false)}>{name}</a>
+  }
+  return <>
+    {chapters.map(link)}
+    <div className="ta-menu" ref={menu} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
+      <button aria-expanded={open} onClick={() => setOpen(!open)}>目录 <Plus size={15}/></button>
+      {open && <div>{chapters.map(link)}</div>}
+    </div>
+  </>
+}
 
 function Navigation({ contact }) {
   const [active, setActive] = useState('')
@@ -34,7 +71,7 @@ function Navigation({ contact }) {
     <>
       <nav className="mira-nav ai-nav" aria-label="专页导航">
         <a href={home}><ArrowLeft size={19} />计铭一主页</a>
-        {chapters.map(([id, name]) => <a key={id} href={section(id)}>{name}</a>)}
+        <ChapterLinks />
       </nav>
       <AnimatePresence>
         {active && (
@@ -42,10 +79,7 @@ function Navigation({ contact }) {
             initial={{ opacity: 0, y: -20, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, y: -20 }} transition={{ duration: .22 }}>
             <a href={home} aria-label="计铭一主页"><ArrowLeft size={16} /></a>
-            {chapters.map(([id, name]) => (
-              <a href={section(id)} key={id} className={active === id ? 'is-active' : ''}
-                aria-current={active === id ? 'location' : undefined}>{name}</a>
-            ))}
+            <ChapterLinks active={active} />
             <button className="mira-float-nav__cta" onClick={contact}>联系我</button>
           </motion.nav>
         )}
@@ -62,16 +96,16 @@ function Hero({ contact }) {
       <div className="mira-hero__aura" />
       <Navigation contact={contact} />
       <FadeIn immediate y={18} className="ai-headline">
-        <h1 className="hero-heading">AIGC <span>×</span> 技术美术</h1>
+        <h1 className="hero-heading">技术美术 <span>×</span> AIGC</h1>
       </FadeIn>
       <FadeIn immediate y={20} delay={.1} className="ai-theatre">
-        <a href={section('illustration')} className="ai-print ai-print-left">
-          <img src={art.lantern} alt="石桥上的长明灯与云中古园" fetchPriority="high" />
-          <span>AI 插画 <ArrowUpRight size={16} /></span>
+        <a href={section('stylized-render')} className="ai-print ai-print-left">
+          <img src={renderPairs[0].after} alt="夜游画舫的烘焙暖光与深度描边" fetchPriority="high" />
+          <span>风格化渲染 <ArrowUpRight size={16} /></span>
         </a>
-        <a href={section('stylized-render')} className="ai-print ai-print-right">
+        <a href={section('performance')} className="ai-print ai-print-right">
           <img src={art.stage} alt="暮色中的皮影戏楼" fetchPriority="high" />
-          <span>引擎实机 <ArrowUpRight size={16} /></span>
+          <span>Web 帧率优化 <ArrowUpRight size={16} /></span>
         </a>
         <Magnet strength={12} padding={50} className="ai-actor">
           <motion.button type="button" aria-label="角色线框" aria-pressed={wire}
@@ -84,54 +118,68 @@ function Hero({ contact }) {
         </Magnet>
       </FadeIn>
       <div className="ai-hero-foot">
-        <div><strong>计铭一 · AIGC 与技术美术</strong><span>AI 辅助开发 / Godot 4.7</span></div>
+        <div><strong>计铭一 · Technical Artist</strong><span>Godot 4.7 / NPR / WebGL 2 / AIGC</span></div>
         <button className="ai-switch" aria-pressed={wire} onClick={() => setWire(!wire)}>
           {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
         </button>
-        <ContactButton label={<>制作过程 <ArrowDown size={16} /></>} href={section('illustration')} />
+        <ContactButton label={<>探索案例 <ArrowDown size={16} /></>} href={section('highlights')} />
       </div>
     </header>
-  )
-}
-
-function Chapter({ num, title, tag }) {
-  return (
-    <FadeIn className="ai-chapter" y={18}>
-      <div className="ai-index">{num} <i /> {tag}</div>
-      <h2 className="hero-heading">{title}</h2>
-    </FadeIn>
-  )
-}
-
-function Options({ options, value, onChange, label }) {
-  return (
-    <div className="ai-options" role="group" aria-label={label}>
-      {options.map((name, i) => (
-        <button type="button" key={name} aria-pressed={value === i} onClick={() => onChange(i)}>{name}</button>
-      ))}
-    </div>
   )
 }
 
 function Artwork() {
   const [step, setStep] = useState(0)
   const slides = [
-    [art.lantern, '长明灯加载插画原图', '原图 · 16∶9', '玩家每晚都要守住一盏灯。我在生成提示词里指定石桥、暖色灯火和靛蓝夜雾，再按横竖屏裁切效果选图，把地图名和进度条留到引擎里绘制。'],
-    [art.lantern, '构图辅助线示意', '提示词中的构图要求', '把灯、守园人和主要建筑安排在中间 65% 的区域内。底部 22% 尽量留暗，给进度条和地图名留出空间。'],
-    [art.wide, '横屏加载页实机', '横屏 · 1280 × 720', '地图名和进度条在 Godot 中动态绘制。左下角保留暗色，白字在明亮的云雾前也能读清。'],
-    [art.portrait, '竖屏加载页实机', '竖屏 · 390 × 844', '竖屏裁掉了远处的建筑和纸傀，长明灯依然留在画面里。用手机尺寸检查时，我也会看进度条有没有盖住主体。'],
+    ['双端对照 · 16∶9 + 9∶19.5', 'PC 和移动端复用同一张 AI 插画。以长明灯为构图锚点，按视口宽高比居中裁切。对照两端实机截图，检查视觉焦点与加载 UI 的相对位置。'],
+    ['提示词构图约束 · 安全区标尺', '提示词将主体限制在画面中央 65% 的区域，底部 22% 预留给 UI。竖屏实际可见范围更窄，我叠加视口参考线，检查灯火是否落在裁切框内。'],
+    ['桌面实机 · 1280 × 720', '地图名、加载提示与进度条由 Godot 在运行时绘制。左下角使用低明度、低细节背景，控制动态文本与底图的明度对比。'],
+    ['手机实机 · 390 × 844', '在 390 × 844 视口检查中心裁切。两侧远景超出可视区，长明灯与前景石阶仍位于中轴，底部进度条避开主体。'],
   ]
-  const [src, alt, title, body] = slides[step]
+  const [title, body] = slides[step]
   return (
     <section className="ai-wrap ai-section" id="illustration">
-      <Chapter num="01" title="一盏灯，两种画幅" tag="AI 插画与界面适配" />
+      <Chapter num="07" title="加载插画的多端适配" tag="AI 插画与多端 UI 安全区适配" />
       <div className="ai-split">
-        <figure className={'ai-canvas' + (step === 3 ? ' is-tall' : '')}>
-          <img src={src} alt={alt} loading="lazy" />
-          {step === 1 && <div className="ai-guides" aria-hidden="true"><span>主体区域 65%</span><span>界面预留 22%</span></div>}
+        <figure className={'ai-canvas ta-art-stage' + (step === 0 ? ' is-dual' : step === 3 ? ' is-phone' : '')}>
+          {step === 0 && (
+            <div className="ta-dual-device">
+              <div className="ta-desktop-frame">
+                <span className="ta-device-tag">PC · 16∶9</span>
+                <img src={art.wide} alt="横屏加载页实机" loading="lazy" />
+              </div>
+              <div className="ta-phone-float">
+                <div className="ta-phone-shell">
+                  <span className="ta-device-tag">Mobile · 9∶19.5</span>
+                  <img src={art.portrait} alt="竖屏加载页实机" loading="lazy" />
+                </div>
+              </div>
+            </div>
+          )}
+          {step === 1 && (
+            <>
+              <img src={art.lantern} alt="构图安全区标尺示意" loading="lazy" />
+              <div className="ta-guides" aria-hidden="true">
+                <span className="ta-guide-safe">主体安全区 65%</span>
+                <span className="ta-guide-mobile">9∶19.5 竖屏视口</span>
+                <span className="ta-guide-ui">底部动态 UI 留白 22%</span>
+              </div>
+            </>
+          )}
+          {step === 2 && (
+            <img src={art.wide} alt="横屏加载页实机 1280x720" loading="lazy" />
+          )}
+          {step === 3 && (
+            <div className="ta-phone-solo">
+              <img className="ta-phone-bg" src={art.lantern} alt="" aria-hidden="true" loading="lazy" />
+              <div className="ta-phone-shell ta-phone-shell--solo">
+                <img src={art.portrait} alt="竖屏加载页实机 390x844" loading="lazy" />
+              </div>
+            </div>
+          )}
         </figure>
         <div className="ai-copy">
-          <Options options={['原图', '构图', '横屏', '竖屏']} label="加载图适配" value={step} onChange={setStep} />
+          <Options options={['双端对照', '安全区', '桌面', '手机']} label="加载图适配" value={step} onChange={setStep} />
           <div aria-live="polite"><h3>{title}</h3><p>{body}</p></div>
           <details className="ai-prompt">
             <summary>查看生成提示词节选 <Plus size={17} /></summary>
@@ -177,7 +225,8 @@ function RenderLab() {
   const pair = renderPairs[scene]
   return (
     <section className="ai-wrap ai-section" id="stylized-render">
-      <Chapter num="02" title="光影前后" tag="Godot 4.7 · 同机位实机对比" />
+      <Chapter num="01" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）" />
+      <p className="ta-intro">我在材质阶段按世界空间法线和光照强度分阶着色，在屏幕空间合成烘焙暖光、深度描边与空气透视。以下六组同机位对照展示各场景的整体开关效果，展开代码可查看对应的 Shader 实现。</p>
       <div className="ai-row">
         <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
         <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
@@ -187,27 +236,27 @@ function RenderLab() {
         <div><h3>{pair.heading}</h3><small>{pair.tech}</small></div>
         <p>{pair.text}</p>
       </div>
+      <details className="ai-code ta-shader-code">
+        <summary>{pair.shader.question} <Plus size={19}/></summary>
+        <p>{pair.shader.note}</p>
+        <code>{pair.shader.file}</code>
+        <pre tabIndex={0}>{pair.shader.code}</pre>
+      </details>
     </section>
   )
 }
 
 function Pipeline() {
-  const [view, setView] = useState(1)
-  const labels = ['原始网格', '减面网格', '贴图预览']
   return (
     <section id="pipeline" className="mira-services ai-assets">
       <div className="ai-wrap">
-        <div className="ai-index">03 <i /> 角色资产优化</div>
-        <h2 className="mira-services__heading">从 50 万面到 4 万面</h2>
+        <div className="ai-index">04 <i /> glTF 2.0 · 蒙皮网格与骨骼动画</div>
+        <h2 className="mira-services__heading">角色网格与骨架优化</h2>
         <div className="ai-split">
-          <figure className="ai-face">
-            <img src={[art.source, art.reduced, art.textured][view]} alt={'交互角色 · ' + labels[view]} loading="lazy" />
-            <figcaption>同机位模型预览</figcaption>
-            <Options options={labels} value={view} onChange={setView} label="角色网格预览" />
-          </figure>
+          <ModelPreview />
           <div className="ai-numbers">
-            <h3>减掉 92% 的三角面，保留四组动作</h3>
-            <p>交互角色原文件里有四套骨架。我用 Meshoptimizer 简化网格，将四组动作合到一套 52 根骨骼的骨架上，再逐段采样，检查关节是否发生偏移。</p>
+            <h3>单网格三角形数降低 92%</h3>
+            <p>我用 meshoptimizer 对蒙皮网格减面，将四条动画片段重映射到一套 52 关节的骨架，逐轨采样验证关节局部变换。</p>
             <table>
               <thead><tr><th>交互角色 GLB</th><th>原始</th><th>优化后</th></tr></thead>
               <tbody>
@@ -215,7 +264,12 @@ function Pipeline() {
                   <tr key={name}><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}
               </tbody>
             </table>
-            <p className="ai-note">数据来自交互角色优化报告。原始面数按单个角色网格统计，体积按整个 GLB 文件统计。</p>
+            <p className="ai-note">表中体积为游戏 GLB。网页预览采用 Meshopt 压缩和 768 × 768 WebP 贴图，体积为 1.18 MB。预览补偿根骨骼的前后位移，跳跃片段缩小显示比例，保留原始动画轨道。</p>
+            <details className="ta-audit">
+              <summary>动画轨道采样与四元数误差校验 <Plus size={17}/></summary>
+              <p>对每条动画轨道在起点、四分之一、半程、四分之三和终点取样。比较旋转前先统一四元数符号，避免把等价的旋转当成误差。游戏资产报告记录的最大分量差为 0.00000276。采样用于筛查偏移，动作之间的穿插仍需回放检查。</p>
+              <code>interaction_character_report.json</code>
+            </details>
           </div>
         </div>
       </div>
@@ -224,19 +278,19 @@ function Pipeline() {
 }
 
 function Engineering() {
-  const [pick, setPick] = useState(0)
+  const [pick, setPick] = useState(2)
   const [before, setBefore] = useState(false)
   const [code, setCode] = useState(0)
   const item = studies[pick]
   return (
     <section id="ai-coding" className="ai-wrap ai-section">
-      <Chapter num="04" title="AI 协作开发" tag="Codex · Claude Code" />
-      <p className="ai-lead">我先定义画面要传达什么、哪些条件不能变，再和 AI 一起把需求写成 Shader、批处理脚本和测试。最后回到游戏，用同机位截图和实际操作验收。</p>
+      <Chapter num="06" title="技术美术工具链" tag="AI 辅助开发 · Codex / Claude Code" />
+      <p className="ai-lead">我定义材质参数范围、渲染预算与视觉验收标准，用 Codex 和 Claude Code 辅助编写 Shader、资产批处理脚本和回归测试。通过固定机位 A/B 对照、导出包回读和实机回放验证结果。</p>
       <div className="ai-split ai-work">
         <div>
           <Options options={studies.map(s => s.title)} label="技术案例" value={pick}
             onChange={idx => { setPick(idx); setBefore(false) }} />
-          <div aria-live="polite"><h3>{item.title}</h3><p>{item.body}</p>{item.result && <p className="ai-result">{item.result}</p>}<code>{item.source}</code></div>
+          <div aria-live="polite"><h3>{item.heading || item.title}</h3><p>{item.body}</p>{item.result && <p className="ai-result">{item.result}</p>}<code>{item.source}</code></div>
         </div>
         <figure>
           <img loading="lazy" src={before ? item.before : item.image} alt={item.alt} />
@@ -303,7 +357,7 @@ function Gallery() {
   const items = filter === 0 ? gallery : gallery.filter(item => item.cat === cats[filter])
   return (
     <section id="gallery" className="ai-wrap ai-section">
-      <Chapter num="05" title="实机拾影" tag="场景光影与地图实机" />
+      <Chapter num="08" title="实机场景与光照" tag="Godot 4.7 · 环境美术" />
       <Options label="筛选画廊" value={filter} options={cats} onChange={setFilter} />
       <div className="ai-gallery">
         {items.map((item, i) => (
@@ -321,7 +375,7 @@ function Gallery() {
 function MoreWork({ contact }) {
   return (
     <section className="ai-wrap" id="cases">
-      <div className="ai-index">06 <i /> 相关作品</div>
+      <div className="ai-index">09 <i /> 相关作品</div>
       <div className="ai-more">
         {moreWork.map(item => (
           <a key={item.name} href={item.href} target={item.href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">
@@ -359,11 +413,15 @@ export default function AigcPortfolioApp() {
       <ScrollProgressBar />
       <Hero contact={() => setContact(true)} />
       <main>
-        <Artwork />
+        <Highlights />
         <RenderLab />
+        <Performance />
+        <WaterLab />
         <Pipeline />
         <div className="mira-projects ai-last">
+          <IconLab />
           <Engineering />
+          <Artwork />
           <Gallery />
           <MoreWork contact={() => setContact(true)} />
         </div>

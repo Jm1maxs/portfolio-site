@@ -27,12 +27,16 @@ npm run build
 
 ## AIGC 与技术美术
 
-首页导航、核心能力区和《代号：乐园》项目卡均可进入 [AIGC 与技术美术](./aigc.html)。页面组件位于 `src/AigcPortfolioApp.jsx`，文案、对照图和代码节选位于 `src/aigcData.js`，专页样式位于 `src/styles/aigc.css`。
+首页导航、核心能力区和《代号：乐园》项目卡均可进入 [AIGC 与技术美术](./aigc.html)。页面组件位于 `src/AigcPortfolioApp.jsx`，文案、对照图和代码节选位于 `src/aigcData.js`，专页样式位于 `src/styles/aigc.css` 和 `src/styles/technical.css`。
 
-- 加载插画保留了生成提示词节选，构图视图中的虚线说明提示词要求。横屏和竖屏使用实际加载页截图。
-- 首屏人物与网格预览从项目已有的角色 GLB 渲染为 WebP，浏览器无需下载原模型。原始三角面数按一个角色网格计算，体积按完整 GLB 文件计算。数据来自 `ART/Animation/Optimized/interaction_character_report.json`。
+- 前两章为 Godot 风格化渲染和 WebGL 2 帧时间分析。五种负载及 CSV 来自工作区 `output/perf90-20261214/current-reviewed-report.json`，使用 Edge 硬件加速时的 `frame_post_draw` 提交间隔。60 / 90 FPS 按钮切换帧预算参考线。项目历史采样与网页实时演示独立。
+- 粒子预热与资源复用来自项目 `docs/web_first_mining_2026_12_01.md` 和 `docs/web_smoothness_2026_12_01.md` 的独立浏览器对照实验。静态合批取自 `docs/web_performance.md` 中原生 Compatibility 的固定视角绘制数据。
+- 加载插画保留生成提示词节选，安全区视图叠加构图约束与竖屏视口参考线。横屏和竖屏均使用实际加载页截图。
+- 首屏人物与网格特写使用角色 GLB 的 WebP 渲染图。滚动到资产段落后才加载 Three.js 和约 1.18 MB 的网页 GLB。预览使用 Meshopt 和 768 × 768 的 WebP 贴图，保留四组动画、52 个关节和 4 万个三角面。资产表的原始三角面数按一个角色网格计算，体积按完整游戏 GLB 计算。数据来自 `ART/Animation/Optimized/interaction_character_report.json`。
 - 六组渲染对比使用同机位截图。河面绘制调用次数来自 `docs/river_pixel_water.md` 中 1000 × 720 受控视角的单项实验。
-- 线框切换、插画画幅、渲染对照、代码节选和画廊入口均可在本地预览。离线版沿用单文件路由 `#/aigc`。
+- `src/ta/` 包含道具工作流、模型查看器、像素水面和性能数据。水面移植了项目的坐标量化、闪光和泡沫算法，背景是独立的 WebGL 2 示例。无 WebGL 时使用项目截图。
+- `src/media/` 中的资源已随仓库提交。更新图标素材时，在原工作区使用 Pillow、OpenCV 和 NumPy 运行 `python scripts/prepare-icons.py`。它读取道具渲染对照稿和游戏图标，从 AI 插画提取两套色板，生成预览用图、轮廓图与 ComfyUI 实验包。试色在浏览器本地完成。实验包中的请求模板尚未执行模型推理，使用方法见 [实验说明](./scripts/icon-workflow.md)。
+- 线上章节链接使用 `aigc.html#stylized-render`、`#performance`、`#shader`、`#pipeline`、`#workflow` 等锚点，离线版沿用 `#/aigc` 和 `#/aigc/章节名`。
 
 运行以下命令生成离线版，需要可用的 Python 和 Pillow。
 

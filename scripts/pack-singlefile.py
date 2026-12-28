@@ -49,14 +49,16 @@ for fname in sorted(os.path.relpath(os.path.join(folder, name), ART_DIR).replace
 print(f"Total unique WebP binary payload: {raw_total/1024:.1f} KB")
 
 # Replace `<var>+"art/<fname>"` OR `"./art/<fname>"` OR `"art/<fname>"` with `__ART__["<fname>"]`
-replaced_count = 0
-for fname in art_map:
-    esc = re.escape(fname)
-    # 1. Variable concatenation like `e+"art/foo.jpg"` or `e+'art/foo.jpg'`
-    js, n1 = re.subn(rf'[A-Za-z_$][A-Za-z0-9_$]*\s*\+\s*["\']\.?/?art/{esc}["\']', f'__ART__["{fname}"]', js)
-    # 2. Standalone literal like `"./art/foo.jpg"` or `"art/foo.jpg"`
-    js, n2 = re.subn(rf'["\']\.?/?art/{esc}["\']', f'__ART__["{fname}"]', js)
-    replaced_count += n1 + n2
+# Scan just once. Bound the optional identifier so inline base64 content is skipped in linear time.
+asset_ref = re.compile(
+    r'''(?:(?<![\w$])[A-Za-z_$][\w$]*\s*\+\s*)?["']\.?/?art/([^"']+)["']'''
+)
+def embed_art(match):
+    name = match.group(1)
+    return f'__ART__[{json.dumps(name)}]' if name in art_map else match.group(0)
+
+
+js, replaced_count = asset_ref.subn(embed_art, js)
 
 leftover_js = re.findall(r'["\']\.?/?art/[^"\']+["\']', js)
 leftover_css = re.findall(r'url\([^)]*art/[^)]*\)', css)
