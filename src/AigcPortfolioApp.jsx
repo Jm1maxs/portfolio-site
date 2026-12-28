@@ -5,10 +5,10 @@ import {
   Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
-  art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies,
+  art, gallery, home, moreWork, renderPairs, section, snippets, studies,
 } from './aigcData.js'
 import ContactModal from './components/mira/ContactModal.jsx'
-import { ContactButton, FadeIn, LiveProjectButton, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
+import { ContactButton, FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
 
 import { Chapter, Options } from './ta/UI'
 import AiTaWorkflow from './ta/AiTaWorkflow'
@@ -457,13 +457,14 @@ function MoreWork({ contact }) {
         ))}
       </div>
       <footer id="contact" className="mira-footer">
-        <div className="mira-footer__cta">
-          <h2 className="hero-heading mira-footer__heading">欢迎联系交流</h2>
-          <div className="mira-footer__actions">
-            <ContactButton onClick={contact} />
-            <LiveProjectButton label="作品集首页" href={home} />
-            <LiveProjectButton label="游戏经历" href={playlog} />
-          </div>
+        <div className="mira-footer__thanks">
+          <p className="mira-footer__thanks-title">感谢您的宝贵时间</p>
+          <p className="mira-footer__thanks-sub">
+            如需进一步了解项目细节或交流，欢迎邮件联系{' '}
+            <button type="button" className="mira-footer__thanks-link" onClick={contact}>
+              3267732998@qq.com
+            </button>
+          </p>
         </div>
         <div className="mira-footer__bar">
           <span>© 2026 计铭一 · 中国矿业大学（211）设计类在读 · Between Frames</span><a href={section('top')}>回到顶部 ↑</a>

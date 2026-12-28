@@ -1,4 +1,4 @@
-import{e as he,H as Qe,D as Ce,P as Oe,b as O,f as dt,g as F,h as r,i as Ke,V as P,T as qe,B as We,j as _,l as ge,m as vt,c as ht,n as gt,o as Se,p as wt,q as xt,G as yt,M as bt,k as St,A as Ct,r as De,s as Mt,t as Pe,u as Tt,R as nt,v as zt,w as mt,x as He,y as kt,W as Dt,N as Pt,S as rt,z as Lt,a as Gt,O as Rt,E as Nt,F as it,I as Bt,J as At,K as Ft,L as lt,Q as Et,U as It,X as Ut,Y as ct,Z as Wt,_ as je}from"./keeper-preview-DI1qU8wA.js";import{S as ut}from"./aigc-Dft0vzJE.js";import{a as so}from"./aigc-Dft0vzJE.js";import"./Primitives-DPBkSc8Z.js";import"./ContactModal-DMmMTBc_.js";const Ue=`
+import{e as he,H as Qe,D as Ce,P as Oe,b as O,f as dt,g as F,h as r,i as Ke,V as P,T as qe,B as We,j as _,l as ge,m as vt,c as ht,n as gt,o as Se,p as wt,q as xt,G as yt,M as bt,k as St,A as Ct,r as De,s as Mt,t as Pe,u as Tt,R as nt,v as zt,w as mt,x as He,y as kt,W as Dt,N as Pt,S as rt,z as Lt,a as Gt,O as Rt,E as Nt,F as it,I as Bt,J as At,K as Ft,L as lt,Q as Et,U as It,X as Ut,Y as ct,Z as Wt,_ as je}from"./keeper-preview-DI1qU8wA.js";import{S as ut}from"./aigc-Dpj9wNrv.js";import{a as so}from"./aigc-Dpj9wNrv.js";import"./Primitives-iAxdTokP.js";import"./ContactModal-CKZ5h9Zn.js";const Ue=`
 out vec2 vUv;
 void main() {
   vUv = uv;
@@ -300,8 +300,8 @@ vec3 renderKuwahara(vec2 uv) {
   const float sinZeroCross = sin(zeroCross);
   const float eta = (zeta + cos(zeroCross)) / (sinZeroCross * sinZeroCross);
 
-  // 13x13 elliptical lattice with generous broad Gaussian falloff for lush Arcane/Impressionist oil dabs!
-  const int HALF_STEPS = 6;
+  // 11x11 elliptical lattice (81 taps) with broad Gaussian falloff: lush Arcane brushwork + fast 2K export!
+  const int HALF_STEPS = 5;
   float stepA = a / float(HALF_STEPS);
   float stepB = b / float(HALF_STEPS);
 

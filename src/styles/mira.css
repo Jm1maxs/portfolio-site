@@ -1561,6 +1561,50 @@ button {
   margin-top: 8px;
 }
 
+.mira-footer__thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 52px 20px 60px;
+  border-top: 1px solid rgba(227, 232, 247, 0.14);
+}
+
+.mira-footer__thanks-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #eef1fb;
+}
+
+.mira-footer__thanks-sub {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 400;
+  color: rgba(227, 232, 247, 0.68);
+  line-height: 1.75;
+}
+
+.mira-footer__thanks-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #d6c8f5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(214, 200, 245, 0.45);
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.mira-footer__thanks-link:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+
 .mira-footer__bar {
   display: flex;
   flex-wrap: wrap;
