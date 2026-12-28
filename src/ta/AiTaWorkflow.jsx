@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, CheckCircle2, Compass, Cpu } from 'lucide-react'
 import { Chapter, Options } from './UI'
 import { section } from '../aigcData'
@@ -8,7 +9,7 @@ const cases = [
     tab: '风格化 Shader',
     target: 'stylized-render',
     targetLabel: '查看 02 · 风格化渲染',
-    mine: '我先在实机中圈出四个画面问题：斗拱背光面偏灰、夜景暖光泛白、天空边缘出现描边杂线、武器剪影不够突出；定好效果方向后，用 6 组同机位实机截图逐一核对。',
+    mine: '我先在实机中圈出四个画面问题：斗拱背光面偏灰、暮色暖光容易泛白、天空边缘出现描边杂线、远景层次拉不开；定好效果方向后，用 5 组同机位实机截图逐一核对。',
     ai: '按我的拆分写出 539 行跨 Forward+ / WebGL 2 着色器与开关抓帧脚本，完成法线分阶、烘焙暖光合成、深度描边与半调网点（全场景仅新增 +1 Draw Call）。',
     files: 'stylized_2d_post.gdshader · stylized_toon_common.gdshaderinc',
   },
@@ -37,11 +38,11 @@ const cases = [
     files: 'prepare_interaction_character_model.mjs · interaction_character_report.json',
   },
   {
-    tab: '图标与插画',
-    target: 'workflow',
-    targetLabel: '查看 06 · 道具批处理',
-    mine: '我重点把控 32px 背包尺寸下的道具剪影辨识度、整套配色统一，以及同一张加载插画在 PC 16∶9 和手机 9∶19.5 下的主体安全区。',
-    ai: '编写 Godot 离屏正交渲染、OpenCV 轮廓融合、K-means 取色重映射脚本以及 ComfyUI ControlNet 批量实验模板。',
+    tab: '图标与 UI',
+    target: 'ui-compare',
+    targetLabel: '查看 08 · UI 风格迭代对照',
+    mine: '我重点把控 32px 背包尺寸下的道具剪影辨识度、整套配色统一，并将旧版暗黑硬边界面整体重构为动森风暖纸卡片与手剪有机边缘。',
+    ai: '编写 Godot 离屏正交渲染、OpenCV 轮廓融合、K-means 色板重映射脚本，以及暖纸圆角、平滑边缘与多分辨率适配的 Godot Control 界面脚本。',
     files: 'render_item_icon_models.gd · scripts/icon-workflow.py',
   },
 ]
@@ -59,22 +60,32 @@ export default function AiTaWorkflow() {
           <Options label="选择技术模块" options={cases.map(c => c.tab)} value={pick} onChange={setPick} />
         </div>
 
-        <div className="ta-matrix-body" aria-live="polite">
-          <div className="ta-roles-grid">
-            <div className="ta-role-card is-mine">
-              <div className="ta-role-tag"><Compass size={16} /><span>我定方向与验收</span></div>
-              <p>{item.mine}</p>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={item.tab}
+            className="ta-matrix-body"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="ta-roles-grid">
+              <div className="ta-role-card is-mine">
+                <div className="ta-role-tag"><Compass size={16} /><span>我定方向与验收</span></div>
+                <p>{item.mine}</p>
+              </div>
+              <div className="ta-role-card is-ai">
+                <div className="ta-role-tag"><Cpu size={16} /><span>AI 完成的实现</span></div>
+                <p>{item.ai}</p>
+              </div>
             </div>
-            <div className="ta-role-card is-ai">
-              <div className="ta-role-tag"><Cpu size={16} /><span>AI 完成的实现</span></div>
-              <p>{item.ai}</p>
+            <div className="ta-matrix-foot">
+              <span><CheckCircle2 size={15} /> <code>{item.files}</code></span>
+              <a href={section(item.target)} className="ta-link">{item.targetLabel} <ArrowUpRight size={16} /></a>
             </div>
-          </div>
-          <div className="ta-matrix-foot">
-            <span><CheckCircle2 size={15} /> <code>{item.files}</code></span>
-            <a href={section(item.target)} className="ta-link">{item.targetLabel} <ArrowUpRight size={16} /></a>
-          </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   )

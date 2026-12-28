@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { ArrowDownToLine, ArrowUpRight, Box, Gauge, Layers, Plus, Timer } from 'lucide-react'
 import { Chapter, Options } from './UI'
 import { renderPairs, section } from '../aigcData'
@@ -28,8 +29,21 @@ export function Highlights() {
         ['performance', phases[0].fps + ' FPS', 'WebGL 2 · 白天均值', Gauge],
         ['warmup', '−97.7%', '粒子首绘 · 隔离测试', Timer],
         ['pipeline', '−92%', '单网格三角形数', Box],
-      ].map(([id, amount, label, Icon]) =>
-        <a key={label} href={section(id)}><div><Icon size={24} strokeWidth={1.6}/><ArrowUpRight size={18}/></div><strong>{amount}</strong><span>{label}</span></a>)}
+      ].map(([id, amount, label, Icon], i) => (
+        <motion.a
+          key={label}
+          href={section(id)}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ y: -4 }}
+        >
+          <div><Icon size={24} strokeWidth={1.6}/><ArrowUpRight size={18}/></div>
+          <strong>{amount}</strong>
+          <span>{label}</span>
+        </motion.a>
+      ))}
     </section>
   )
 }

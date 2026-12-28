@@ -18,7 +18,11 @@ export async function startKeeper(canvas, signal) {
   const body = hero.getObjectByProperty('isSkinnedMesh', true)
   const skin = body.material
   const hips = hero.getObjectByName('Hips')
-  const originZ = hips.position.z
+  const originZ = hips ? hips.position.z : 0
+  const hasQuadUv = Boolean(body.geometry.getAttribute('uv1'))
+  if (hasQuadUv) {
+    body.geometry.setAttribute('aQuadUv', body.geometry.getAttribute('uv1'))
+  }
   function releaseAsset() {
     skin.map?.source.data?.close?.()
     skin.map?.dispose()
@@ -45,11 +49,39 @@ export async function startKeeper(canvas, signal) {
     light.position.set(x, y, z)
     scene.add(light)
   }
-  const surface = new MeshStandardMaterial({ color: 0x261d3c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+  const surface = new MeshStandardMaterial({
+    color: 0x221936,
+    roughness: 0.68,
+    metalness: 0.08,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  })
+  if (hasQuadUv) {
+    surface.onBeforeCompile = shader => {
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nattribute vec2 aQuadUv;\nvarying vec2 vQuadUv;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvQuadUv = aQuadUv;')
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec2 vQuadUv;')
+        .replace(
+          '#include <dithering_fragment>',
+          `vec2 qDist = min(vQuadUv, 1.0 - vQuadUv);
+          vec2 qFw = max(fwidth(vQuadUv), vec2(0.0001));
+          vec2 qEdge = smoothstep(vec2(0.0), qFw * 1.45, qDist);
+          float qLine = 1.0 - min(qEdge.x, qEdge.y);
+          gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.87, 0.80, 1.0), qLine * 0.92);
+          #include <dithering_fragment>`
+        )
+    }
+    surface.customProgramCacheKey = () => 'keeper-quad-wire-v1'
+  }
   const ghost = new MeshBasicMaterial({ color: 0xc8adf7, transparent: true, opacity: .21, depthWrite: false })
-  const wire = body.clone()
-  wire.material = new MeshBasicMaterial({ color: 0xcebbff, wireframe: true, transparent: true, opacity: .75, depthWrite: false })
-  body.parent.add(wire)
+  const wire = hasQuadUv ? null : body.clone()
+  if (wire) {
+    wire.material = new MeshBasicMaterial({ color: 0xcebbff, wireframe: true, transparent: true, opacity: .75, depthWrite: false })
+    body.parent.add(wire)
+  }
   const bones = new SkeletonHelper(hero)
   bones.material.depthTest = false
   bones.material.transparent = true
@@ -62,7 +94,7 @@ export async function startKeeper(canvas, signal) {
   let active = -1, frame = 0, running = false, inView = false
   function draw() {
     // Follow forward root motion without rewriting the original animation tracks.
-    hero.position.z = (originZ - hips.position.z) * hero.scale.z
+    if (hips) hero.position.z = (originZ - hips.position.z) * hero.scale.z
     renderer.render(scene, camera)
   }
   function tick() {
@@ -121,7 +153,7 @@ export async function startKeeper(canvas, signal) {
     bones.dispose()
     surface.dispose()
     ghost.dispose()
-    wire.material.dispose()
+    wire?.material.dispose()
     releaseAsset()
     renderer.dispose()
   }, { once: true })
@@ -130,7 +162,7 @@ export async function startKeeper(canvas, signal) {
     update({ mode, clip, playing }) {
       body.material = [skin, surface, ghost][mode]
       bones.visible = mode === 2
-      wire.visible = mode === 1
+      if (wire) wire.visible = mode === 1
       if (active !== clip) {
         active = clip
         mixer.stopAllAction()

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
-  ArrowDown, ArrowLeft, ArrowUpRight, Box, ChevronLeft, ChevronRight,
+  ArrowLeft, ArrowUpRight, Box, ChevronLeft, ChevronRight,
   Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
-  art, gallery, home, moreWork, renderPairs, section, snippets, studies, stylizedLab,
+  art, gallery, home, moreWork, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
 } from './aigcData.js'
 import ContactModal from './components/mira/ContactModal.jsx'
-import { ContactButton, FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
+import { FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
 
 import { Chapter, Options } from './ta/UI'
 import AiTaWorkflow from './ta/AiTaWorkflow'
@@ -21,7 +21,7 @@ import './styles/technical.css'
 const chapters = [
   ['ai-ta', 'AI × TA'], ['stylized-render', '风格化渲染'], ['performance', 'Web 性能'],
   ['shader', '水面 Shader'], ['pipeline', '3D 资产'], ['workflow', 'AI 工作流'],
-  ['ai-coding', '工具开发'], ['illustration', '插画适配'], ['gallery', '实机画廊'],
+  ['ai-coding', '工具开发'], ['ui-compare', 'UI 对比'], ['gallery', '实机画廊'],
 ]
 
 function ChapterLinks({ active }) {
@@ -92,10 +92,21 @@ function Navigation({ contact }) {
 function Hero({ contact }) {
   const [wire, setWire] = useState(false)
   const reduced = useReducedMotion()
+  const heroRef = useRef(null)
   const actor = useRef(null)
   const inView = useInView(actor)
   const [autoplay, setAutoplay] = useState(!reduced)
   const [ready, setReady] = useState(false)
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+  const headlineY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, -54])
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.78], reduced ? [1, 1] : [1, 0.25])
+  const leftX = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, -48])
+  const rightX = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 48])
+  const actorY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 32])
+
   function toggleWire() {
     if (!ready) return
     setAutoplay(false)
@@ -118,34 +129,55 @@ function Hero({ contact }) {
   }, [wire, ready, inView, autoplay])
 
   return (
-    <header className="mira-hero ai-hero" id="top">
+    <header ref={heroRef} className="mira-hero ai-hero" id="top">
       <div className="mira-hero__aura" />
       <Navigation contact={contact} />
-      <FadeIn immediate y={18} className="ai-headline">
-        <h1 className="hero-heading" lang="en">Between Frames</h1>
-      </FadeIn>
-      <FadeIn immediate y={20} delay={.1} className="ai-theatre">
-        <a href={section('stylized-render')} className="ai-print ai-print-left">
-          <img src={renderPairs[0].after} alt="夜游画舫的烘焙暖光与深度描边" fetchPriority="high" />
+      <motion.div className="ai-headline" style={{ y: headlineY, opacity: headlineOpacity }}>
+        <FadeIn immediate y={22} duration={0.8}>
+          <h1 className="hero-heading" lang="en">Between Frames</h1>
+        </FadeIn>
+      </motion.div>
+      <div className="ai-theatre">
+        <motion.a
+          href={section('stylized-render')}
+          className="ai-print ai-print-left"
+          style={{ x: leftX }}
+          initial={reduced ? false : { opacity: 0, x: -36, scale: 0.94 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <img src={renderPairs[0].after} alt="重檐主殿的风格化着色与暮色暖光" fetchPriority="high" />
           <span>风格化渲染 <ArrowUpRight size={16} /></span>
-        </a>
-        <a href={section('performance')} className="ai-print ai-print-right">
+        </motion.a>
+        <motion.a
+          href={section('performance')}
+          className="ai-print ai-print-right"
+          style={{ x: rightX }}
+          initial={reduced ? false : { opacity: 0, x: 36, scale: 0.94 }}
+          animate={{ opacity: 1, x: 0, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        >
           <img src={art.stage} alt="暮色中的皮影戏楼" fetchPriority="high" />
           <span>性能与 Web 移植 <ArrowUpRight size={16} /></span>
-        </a>
-        <Magnet strength={12} padding={50} className="ai-actor">
-          <button ref={actor} type="button" aria-label="角色线框" aria-pressed={wire}
-            className={autoplay && inView ? 'is-playing' : undefined} disabled={!ready} onClick={toggleWire}>
-            <img src={art.keeper} alt="3D 守灯角色模型" fetchPriority="high" />
-            <img className="ai-wire" src={art.wire} alt="" onLoad={() => setReady(true)} />
-          </button>
-        </Magnet>
-      </FadeIn>
-      <div className="ai-hero-foot">
-        <div>
-          <strong>计铭一 · 中国矿业大学（211）设计类在读</strong>
-          <span>环境设计 · AI 辅助 TA 实践 · Godot 4.7 / WebGL 2</span>
-        </div>
+        </motion.a>
+        <motion.div
+          className="ai-actor"
+          style={{ y: actorY }}
+          initial={reduced ? false : { opacity: 0, y: 28, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Magnet strength={12} padding={50} className="ai-actor-magnet">
+            <button ref={actor} type="button" aria-label="角色线框" aria-pressed={wire}
+              className={autoplay && inView ? 'is-playing' : undefined} disabled={!ready} onClick={toggleWire}>
+              <img src={art.keeper} alt="3D 守灯角色模型" fetchPriority="high" />
+              <img className="ai-wire" src={art.wire} alt="" onLoad={() => setReady(true)} />
+              <span className="ai-scanline" aria-hidden="true" />
+            </button>
+          </Magnet>
+        </motion.div>
+      </div>
+      <FadeIn immediate y={16} delay={0.28} className="ai-hero-foot">
         <span className="ai-actor-controls" role="group" aria-label="角色材质与网格">
           <button type="button" disabled={!ready} onClick={toggleWire}>
             {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
@@ -156,8 +188,7 @@ function Hero({ contact }) {
             {autoplay ? <Pause size={15}/> : <Play size={15}/>}
           </button>
         </span>
-        <ContactButton label={<>了解工作流 <ArrowDown size={16} /></>} href={section('about')} />
-      </div>
+      </FadeIn>
     </header>
   )
 }
@@ -165,7 +196,7 @@ function Hero({ contact }) {
 function AboutStrip() {
   return (
     <section id="about" aria-label="个人简介" className="ai-wrap ta-about">
-      <div className="ta-about-id">
+      <FadeIn className="ta-about-id" y={20} duration={0.65}>
         <div className="ai-index">ABOUT <i /> 个人简介</div>
         <h2>计铭一</h2>
         <div className="ta-edu-pill">
@@ -178,106 +209,70 @@ function AboutStrip() {
           <span>Godot 4.7 · WebGL 2</span>
           <span>6,660 小时游戏经历</span>
         </div>
-      </div>
-      <div className="ta-about-bio">
+      </FadeIn>
+      <FadeIn className="ta-about-bio" y={24} delay={0.12} duration={0.68}>
         <p>
           我是<strong>计铭一</strong>，<strong>中国矿业大学（211）设计类本科在读</strong>，专业方向为环境设计。平时的空间与视觉训练让我对画面明暗、色彩层次和构图比较敏感；在个人游戏项目中，我结合 <strong>Codex、Claude Code 与 Python 脚本</strong>处理渲染、性能排查和资产管线问题。
         </p>
         <p>
           下面的内容均取自实际运行的游戏工程，包含同机位渲染对照、WebGL 2 实测帧数据，以及可交互的 Shader 与 3D 模型预览，呈现从视觉判断到实机验证的完整过程。
         </p>
-      </div>
+      </FadeIn>
     </section>
   )
 }
 
-function Artwork() {
-  const [step, setStep] = useState(0)
-  const slides = [
-    ['双端对照 · 16∶9 + 9∶19.5', 'PC 和移动端复用同一张 AI 插画。以长明灯为构图锚点，按视口宽高比居中裁切。对照两端实机截图，检查视觉焦点与加载 UI 的相对位置。'],
-    ['提示词构图约束 · 安全区标尺', '提示词将主体限制在画面中央 65% 的区域，底部 22% 预留给 UI。竖屏实际可见范围更窄，我叠加视口参考线，检查灯火是否落在裁切框内。'],
-    ['桌面实机 · 1280 × 720', '地图名、加载提示与进度条由 Godot 在运行时绘制。左下角使用低明度、低细节背景，控制动态文本与底图的明度对比。'],
-    ['手机实机 · 390 × 844', '在 390 × 844 视口检查中心裁切。两侧远景超出可视区，长明灯与前景石阶仍位于中轴，底部进度条避开主体。'],
-  ]
-  const [title, body] = slides[step]
+function UiShowcase() {
+  const [pick, setPick] = useState(0)
+  const [mode, setMode] = useState(0)
+  const pair = uiPairs[pick]
   return (
-    <section className="ai-wrap ai-section" id="illustration">
-      <Chapter num="08" title="加载插画的多端适配" tag="AI 插画与多端 UI 安全区适配" />
-      <div className="ai-split">
-        <figure className={'ai-canvas ta-art-stage' + (step === 0 ? ' is-dual' : step === 3 ? ' is-phone' : '')}>
-          {step === 0 && (
-            <div className="ta-dual-device">
-              <div className="ta-desktop-frame">
-                <span className="ta-device-tag">PC · 16∶9</span>
-                <img src={art.wide} alt="横屏加载页实机" loading="lazy" />
-              </div>
-              <div className="ta-phone-float">
-                <div className="ta-phone-shell">
-                  <span className="ta-device-tag">Mobile · 9∶19.5</span>
-                  <img src={art.portrait} alt="竖屏加载页实机" loading="lazy" />
-                </div>
-              </div>
-            </div>
-          )}
-          {step === 1 && (
-            <>
-              <img src={art.lantern} alt="构图安全区标尺示意" loading="lazy" />
-              <div className="ta-guides" aria-hidden="true">
-                <span className="ta-guide-safe">主体安全区 65%</span>
-                <span className="ta-guide-mobile">9∶19.5 竖屏视口</span>
-                <span className="ta-guide-ui">底部动态 UI 留白 22%</span>
-              </div>
-            </>
-          )}
-          {step === 2 && (
-            <img src={art.wide} alt="横屏加载页实机 1280x720" loading="lazy" />
-          )}
-          {step === 3 && (
-            <div className="ta-phone-solo">
-              <img className="ta-phone-bg" src={art.lantern} alt="" aria-hidden="true" loading="lazy" />
-              <div className="ta-phone-shell ta-phone-shell--solo">
-                <img src={art.portrait} alt="竖屏加载页实机 390x844" loading="lazy" />
-              </div>
-            </div>
-          )}
-        </figure>
-        <div className="ai-copy">
-          <Options options={['双端对照', '安全区', '桌面', '手机']} label="加载图适配" value={step} onChange={setStep} />
-          <div aria-live="polite"><h3>{title}</h3><p>{body}</p></div>
-          <details className="ai-prompt">
-            <summary>查看生成提示词节选 <Plus size={17} /></summary>
-            <blockquote lang="en">Keep the lantern, keeper and garden architecture within the middle 65% so they survive screen cropping. Reserve the bottom 22% as quiet dark ink-blue stone and mist, with particularly clean low-detail space at lower left for live loading UI.</blockquote>
-          </details>
-        </div>
+    <section className="ai-wrap ai-section" id="ui-compare">
+      <Chapter num="08" title="UI 风格迭代对照" tag="老款暗黑硬边 → 新款动森暖纸风" />
+      <div className="ai-row">
+        <Options options={uiPairs.map(item => item.title)} label="选择对比界面" value={pick} onChange={setPick} />
+        <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
+      </div>
+      <Comparison
+        key={pair.title}
+        pair={pair}
+        mode={mode}
+        labels={['老款 UI', '动森风新款']}
+        ariaLabel="拖动查看老款与动森风新款 UI 对比"
+      />
+      <div className="ai-insight" aria-live="polite">
+        <div><h3>{pair.heading}</h3><small>{pair.tech}</small></div>
+        <p>{pair.text}</p>
       </div>
     </section>
   )
 }
 
-function Comparison({ pair, mode }) {
+function Comparison({ pair, mode, labels = ['关闭', '开启'], ariaLabel = '拖动查看风格化渲染前后' }) {
   const [pos, setPos] = useState(pair.initial ?? 50)
   const [on, setOn] = useState(true)
-  const before = <img src={pair.before} alt={pair.title + ' · 关闭效果'} loading="lazy" draggable={false} />
-  const after = <img src={pair.after} alt={pair.title + ' · 开启效果'} loading="lazy" draggable={false} />
+  const [beforeLabel, afterLabel] = labels
+  const before = <img src={pair.before} alt={pair.title + ' · ' + beforeLabel} loading="lazy" draggable={false} />
+  const after = <img src={pair.after} alt={pair.title + ' · ' + afterLabel} loading="lazy" draggable={false} />
   if (mode === 1) return (
     <div className="ai-side">
-      <div>{before}<span>关闭</span></div><div>{after}<span>开启</span></div>
+      <div>{before}<span>{beforeLabel}</span></div><div>{after}<span>{afterLabel}</span></div>
     </div>
   )
   if (mode === 2) return (
     <button className="ai-toggle" aria-pressed={on} onClick={() => setOn(!on)}>
-      {on ? after : before}<span>{on ? '已开启 · 点击关闭' : '已关闭 · 点击开启'}</span>
+      {on ? after : before}<span>{on ? afterLabel + ' · 点击切回' + beforeLabel : beforeLabel + ' · 点击查看' + afterLabel}</span>
     </button>
   )
   return (
     <div className="ai-compare" style={{ '--split': pos + '%' }}>
       {after}
       <div className="ai-cut">{before}</div>
-      {pos > 14 && <span>关闭</span>}{pos < 86 && <span className="ai-after">开启</span>}
+      {pos > 14 && <span>{beforeLabel}</span>}{pos < 86 && <span className="ai-after">{afterLabel}</span>}
       <div className="ai-handle"><MoveHorizontal size={21} /></div>
-      <input aria-label="拖动查看风格化渲染前后" type="range" min={0} max={100}
+      <input aria-label={ariaLabel} type="range" min={0} max={100}
         value={pos} onChange={e => setPos(e.target.valueAsNumber)}
-        aria-valuetext={'关闭 ' + pos + '%，开启 ' + (100 - pos) + '%'} />
+        aria-valuetext={beforeLabel + ' ' + pos + '%，' + afterLabel + ' ' + (100 - pos) + '%'} />
     </div>
   )
 }
@@ -289,16 +284,26 @@ function RenderLab() {
   return (
     <section className="ai-wrap ai-section" id="stylized-render">
       <Chapter num="02" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）" />
-      <p className="ta-intro">在材质阶段按世界空间法线与光照强度分阶着色，在屏幕空间叠加烘焙暖光、深度描边与空气透视。具体方案根据画面问题拆解，着色器与对照抓帧脚本借助 AI 完成编写。以下六组同机位截图展示开关前后的实机效果。</p>
+      <p className="ta-intro">在材质阶段按世界空间法线与光照强度分阶着色，在屏幕空间叠加烘焙暖光、深度描边与空气透视。具体方案根据画面问题拆解，着色器与对照抓帧脚本借助 AI 完成编写。以下五组同机位截图展示开启风格化渲染前后的实机对照。</p>
       <div className="ai-row">
         <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
         <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
       </div>
       <Comparison key={pair.title} pair={pair} mode={mode} />
-      <div className="ai-insight" aria-live="polite">
-        <div><h3>{pair.heading}</h3><small>{pair.tech}</small></div>
-        <p>{pair.text}</p>
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={pair.title}
+          className="ai-insight"
+          aria-live="polite"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div><h3>{pair.heading}</h3><small>{pair.tech}</small></div>
+          <p>{pair.text}</p>
+        </motion.div>
+      </AnimatePresence>
       <details className="ai-code ta-shader-code">
         <summary>{pair.shader.question} <Plus size={19}/></summary>
         <p>{pair.shader.note}</p>
@@ -353,10 +358,35 @@ function Engineering() {
         <div>
           <Options options={studies.map(s => s.title)} label="技术案例" value={pick}
             onChange={idx => { setPick(idx); setBefore(false) }} />
-          <div aria-live="polite"><h3>{item.heading || item.title}</h3><p>{item.body}</p>{item.result && <p className="ai-result">{item.result}</p>}<code>{item.source}</code></div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={item.title}
+              aria-live="polite"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <h3>{item.heading || item.title}</h3>
+              <p>{item.body}</p>
+              {item.result && <p className="ai-result">{item.result}</p>}
+              <code>{item.source}</code>
+            </motion.div>
+          </AnimatePresence>
         </div>
         <figure>
-          <img loading="lazy" src={before ? item.before : item.image} alt={item.alt} />
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={(before ? 'b-' : 'a-') + item.title}
+              loading="lazy"
+              src={before ? item.before : item.image}
+              alt={item.alt}
+              initial={{ opacity: 0.25, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.25 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </AnimatePresence>
           {item.before && <button className="ai-switch" onClick={() => setBefore(!before)}>{before ? '查看调整后' : '查看调整前'}</button>}
         </figure>
       </div>
@@ -422,14 +452,27 @@ function Gallery() {
     <section id="gallery" className="ai-wrap ai-section">
       <Chapter num="09" title="实机场景与光照" tag="Godot 4.7 · 环境设计与实机审美" />
       <Options label="筛选画廊" value={filter} options={cats} onChange={setFilter} />
-      <div className="ai-gallery">
-        {items.map((item, i) => (
-          <button key={item.title} onClick={() => setOpen(i)} aria-label={'放大查看' + item.title}>
-            <img src={item.src} alt={item.title} loading="lazy" />
-            <span>{item.title}<Expand size={16} /></span>
-          </button>
-        ))}
-      </div>
+      <motion.div className="ai-gallery" layout>
+        <AnimatePresence mode="popLayout">
+          {items.map((item, i) => (
+            <motion.button
+              layout
+              key={item.title}
+              onClick={() => setOpen(i)}
+              aria-label={'放大查看' + item.title}
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.36, delay: Math.min(i * 0.04, 0.28), ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+            >
+              <img src={item.src} alt={item.title} loading="lazy" />
+              <span>{item.title}<Expand size={16} /></span>
+            </motion.button>
+          ))}
+        </AnimatePresence>
+      </motion.div>
       {open !== null && <Viewer items={items} start={open} close={() => setOpen(null)} />}
     </section>
   )
@@ -491,7 +534,7 @@ export default function AigcPortfolioApp() {
         <div className="mira-projects ai-last">
           <IconLab />
           <Engineering />
-          <Artwork />
+          <UiShowcase />
           <Gallery />
           <MoreWork contact={() => setContact(true)} />
         </div>
