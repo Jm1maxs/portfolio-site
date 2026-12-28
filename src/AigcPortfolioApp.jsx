@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import {
   ArrowDown, ArrowLeft, ArrowUpRight, Box, ChevronLeft, ChevronRight,
-  Expand, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
+  Expand, GraduationCap, Grid2X2, Mail, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
   art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies,
@@ -159,6 +159,43 @@ function Hero({ contact }) {
         <ContactButton label={<>AI × TA 方法论 <ArrowDown size={16} /></>} href={section('ai-ta')} />
       </div>
     </header>
+  )
+}
+
+function AboutStrip({ contact }) {
+  return (
+    <section id="about" aria-label="个人介绍" className="ai-wrap ta-about">
+      <div className="ta-about-id">
+        <div className="ai-index">ABOUT <i /> 个人介绍</div>
+        <h2>计铭一</h2>
+        <div className="ta-edu-pill">
+          <GraduationCap size={16} />
+          <span>中国矿业大学（211）· 设计类本科在读</span>
+        </div>
+        <div className="ta-about-tags">
+          <span>环境设计专业底盘</span>
+          <span>AI 驱动 TA 工作流</span>
+          <span>Godot 4.7 / WebGL 2</span>
+          <span>6,660h+ 游戏经历</span>
+        </div>
+      </div>
+      <div className="ta-about-bio">
+        <p>
+          我是<strong>计铭一</strong>，<strong>中国矿业大学（211）设计类本科在读</strong>。设计专业的空间尺度、光影层次与色彩秩序训练，让我擅长站在美术与玩家视角定义画面标准；在真实引擎落地里，我把 <strong>Codex / Claude Code / Python / AIGC</strong> 当作工程杠杆，将视觉想法转译为量化约束，独立完成风格化渲染、Web 性能优化、角色减面与自动化美术工具。
+        </p>
+        <p>
+          本页展示的全部案例均来自真实可运行项目——并非“抽卡式”概念图，而是「<strong>设计定规 → AI 编码与写探针 → 同机位实机验收</strong>」的技术美术交付实录。
+        </p>
+        <div className="ta-about-links">
+          <button type="button" className="ta-text" onClick={contact}>
+            <Mail size={16} /> <span>联系与面试交流</span>
+          </button>
+          <a href={playlog} className="ta-text">
+            <span>6,660 小时游戏经历</span> <ArrowUpRight size={16} />
+          </a>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -448,6 +485,7 @@ export default function AigcPortfolioApp() {
       <Hero contact={() => setContact(true)} />
       <main>
         <Highlights />
+        <AboutStrip contact={() => setContact(true)} />
         <AiTaWorkflow />
         <RenderLab />
         <Performance />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, CheckCircle2, Compass, Cpu, GraduationCap, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Compass, Cpu, ShieldCheck } from 'lucide-react'
 import { Chapter, Options } from './UI'
 import { section } from '../aigcData'
 
@@ -68,18 +68,7 @@ export default function AiTaWorkflow() {
   const item = cases[pick]
   return (
     <section className="ai-wrap ai-section" id="ai-ta">
-      <Chapter num="01" tag="中国矿业大学（211）设计类在读 · AI × TA 实战方法论" title="如何用 AI 完成 TA 的活" />
-
-      <div className="ta-edu-banner">
-        <div className="ta-edu-pill">
-          <GraduationCap size={17} />
-          <span>中国矿业大学（211）· 设计类本科在读</span>
-        </div>
-        <p>
-          我的底色不是纯图形学程序员，而是<strong>211 设计类在读生</strong>：强项在于对空间尺度、明暗层次、色彩秩序与玩家视觉可读性的判断。
-          在真实引擎开发里，我把 <strong>Codex / Claude Code / Python / AIGC</strong> 当作执行引擎——<strong>由我把设计直觉转译成量化约束，由 AI 编写 Shader、批处理工具与性能探针，再通过自动化回归与同机位实机截图闭环验收</strong>，把设计想法真正落地成高帧率、可复现的技术美术成果。
-        </p>
-      </div>
+      <Chapter num="01" tag="AI × TA 实战方法论 · Codex / Claude Code / AIGC" title="如何用 AI 完成 TA 的活" />
 
       <div className="ta-loop-grid" aria-label="AI 辅助 TA 四步工作闭环">
         {loopSteps.map(([num, title, desc]) => (
