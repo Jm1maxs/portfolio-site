@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDownToLine, ArrowUpRight, Box, Gauge, Layers, Plus, Timer } from 'lucide-react'
 import { Chapter, Options } from './UI'
 import { renderPairs, section } from '../aigcData'
@@ -7,7 +7,7 @@ import { renderPairs, section } from '../aigcData'
 // Sample interval = time between frame_post_draw callbacks, without a GPU fence.
 const phases = [
   { label: '白天', frames: 423, fps: 105.8, mean: 9.45, p50: 9.105, p95: 13.255, draws: 454.31, cpu: 3.87, physics: 1.52 },
-  { label: '空夜', frames: 409, fps: 102.5, mean: 9.76, p50: 9.595, p95: 13.265, draws: 444.95, cpu: 3.83, physics: 2.33 },
+  { label: '夜间空场', frames: 409, fps: 102.5, mean: 9.76, p50: 9.595, p95: 13.265, draws: 444.95, cpu: 3.83, physics: 2.33 },
   { label: '8 敌追击', frames: 530, fps: 88.6, mean: 11.29, p50: 9.475, p95: 17.775, draws: 452.82, cpu: 4.09, physics: 12.84 },
   { label: '8 敌转向', frames: 588, fps: 97.8, mean: 10.22, p50: 7.835, p95: 19.030, draws: 232.86, cpu: 2.72, physics: 15.37 },
   { label: '8 敌近战', frames: 611, fps: 102.1, mean: 9.79, p50: 8.125, p95: 20.175, draws: 407.56, cpu: 3.49, physics: 19.11 },
@@ -16,7 +16,7 @@ const csv = [
   '场景,采样帧数,平均 FPS,平均提交间隔 ms,P50 ms,P95 ms,平均 Draw Calls,平均渲染 CPU ms,平均物理处理 ms',
   ...phases.map(p => [p.label,p.frames,p.fps,p.mean,p.p50,p.p95,p.draws,p.cpu,p.physics].join(',')),
 ].join('\r\n')
-const ms = n => (Math.round(n * 100) / 100).toFixed(2)
+const ms = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format
 const ratio = n => (100 * n / 22) + '%'
 
 export function Highlights() {
@@ -48,7 +48,7 @@ function FrameProfile() {
         <Options label="目标帧率" options={['90 FPS', '60 FPS']} value={target} onChange={setTarget}/>
       </div>
       <figure className="ta-chart" style={{'--budget': ratio(budget)}}>
-        <div className="ta-stat-line ta-axis"><span>测试负载</span><span>平均 FPS</span><span>P50 / P95 · ms</span><span>预算判定</span></div>
+        <div className="ta-stat-line ta-axis"><span>测试负载</span><span>平均 FPS</span><span>P50 / <b>P95</b> · ms</span><span>预算判定</span></div>
         {phases.map(p =>
           <div key={p.label} className="ta-stat-line">
             <span>{p.label}</span><strong>{p.fps.toFixed(1)}</strong>
@@ -110,6 +110,13 @@ const cases = [
 function Optimizations() {
   const [index, setIndex] = useState(0)
   const [run, setRun] = useState(0)
+  useEffect(() => {
+    const reset = () => {
+      if (location.hash === section('warmup')) { setIndex(0); setRun(0) }
+    }
+    window.addEventListener('hashchange', reset)
+    return () => window.removeEventListener('hashchange', reset)
+  }, [])
   const item = cases[index]
   const pair = item.pairs[run]
   return (
@@ -127,7 +134,7 @@ function Optimizations() {
                 <div className="ai-row"><span>{item.labels[i]}</span><strong>{item.unit ? t.toFixed(3) : '≈ ' + t}{item.unit}</strong></div>
                 <div className="ta-track"><i style={{width: (t / item.scale * 100) + '%'}} /></div>
               </div>)}
-            <figcaption>{item.metric} 降低 {((1 - pair[1]/pair[0])*100).toFixed(1)}%</figcaption>
+            <figcaption><b>−{((1 - pair[1]/pair[0])*100).toFixed(1)}%</b>{item.metric}</figcaption>
           </figure>
         </div>
         <div key={item.title}>
