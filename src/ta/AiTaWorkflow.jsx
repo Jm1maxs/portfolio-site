@@ -9,40 +9,40 @@ const cases = [
     tab: '风格化 Shader',
     target: 'stylized-render',
     targetLabel: '查看 02 · 风格化渲染',
-    mine: '我先在实机中圈出四个画面问题：斗拱背光面偏灰、暮色暖光容易泛白、天空边缘出现描边杂线、远景层次拉不开；定好效果方向后，用 5 组同机位实机截图逐一核对。',
-    ai: '按我的拆分写出 539 行跨 Forward+ / WebGL 2 着色器与开关抓帧脚本，完成法线分阶、烘焙暖光合成、深度描边与半调网点（全场景仅新增 +1 Draw Call）。',
+    mine: '我先在主殿搭出三阶着色原型，固定机位观察斗拱和飞檐。切到暮色后，檐底的木构层次难以分辨，灯笼泛白，屋脊与天空交界处还出现了多余的描边。',
+    ai: '借助 AI，我按世界空间法线调整各朝向的明度，限制暖光增益，并修正了两个渲染后端的天空深度判定。随后用 5 组同机位截图复核画面，实测开启效果只增加 1 次绘制调用。',
     files: 'stylized_2d_post.gdshader · stylized_toon_common.gdshaderinc',
   },
   {
     tab: '性能与 Web 移植',
     target: 'performance',
     targetLabel: '查看 03 · 性能与 Web 移植案例',
-    mine: '我定位到 Web 端首次采矿 7 秒冻结、主场景 8,592 个材质面过载、恢复 100% 清晰度后的入场阻塞和 8 敌近战长帧，定下不降画质的底线并复测每项前后数据。',
-    ai: '按需求写出 2,561 帧 WebGL 2 采帧脚本、粒子材质预热、离线顶点色合批、16m 空间分块、4.5 ms 分帧适配与光场原生查找，首绘降 97.7%，主场景绘制降 86.9%。',
+    mine: '我先把采矿和近战原型跑在浏览器里，以 100% 渲染分辨率测试冷启动和连续战斗。第一次挥镐时画面冻结超过 7 秒，8 敌近战时也会出现长帧。',
+    ai: '我用 AI 辅助编写 WebGL 2 采帧脚本，把粒子材质预热移到加载阶段。隔离复测中，粒子首绘等待缩短了 97.7%。8 敌近战的 P95 帧间隔仍为 20.18 ms，后续优化重点是寻路和物理更新。',
     files: 'mainpark_performance.md · web_first_mining_2026_12_01.md',
   },
   {
     tab: '程序化水面',
     target: 'shader',
     targetLabel: '查看 04 · 程序化像素水面',
-    mine: '针对 21 块缺少连续 UV 的河道网格，我提出水纹必须跨缝连续、支持在 Inspector 直接调参且不增加 Draw Call，并在桥洞与河口实机检查衔接效果。',
-    ai: '基于世界空间 XZ 坐标量化写出像素河面着色器与 Uniform 材质控制器，同时移植到网页实时交互演示，开关效果前后绘制次数保持一致。',
+    mine: '我先在一段河道上验证像素水纹的流速和步进频率。铺到整条河后，21 块网格的 UV 不连续，水纹在桥洞和河口的拼接处明显错位。',
+    ai: '我用 AI 辅助把采样坐标改为世界空间 XZ，并通过 uniform 同步各段材质参数。回到桥洞和河口检查时，水纹已能连续流过接缝，开关效果前后的绘制次数也保持一致。',
     files: 'voxel_rebirth_material.gd · river.frag',
   },
   {
     tab: '3D 资产减面',
     target: 'pipeline',
     targetLabel: '查看 05 · 角色网格与骨架优化',
-    mine: '我定下 4 万面预算、52 根单骨架和 WebP 贴图规格，重点检查减面后的正面剪影、4 组动画姿态衔接以及穿插细节。',
-    ai: '基于 meshoptimizer 编写 Node.js 批处理脚本，自动完成减面（−92%）、合骨架、贴图压缩与五点四元数误差校验（最大关节分量差 0.00000276）。',
+    mine: '我先用原始角色跑通 4 组动作，记录大幅度动作下的剪影和关节姿态，作为减面后的对照。随后把单网格预算定在 4 万个三角形，保留一套 52 关节骨架。',
+    ai: '我用 AI 辅助编写基于 meshoptimizer 的批处理脚本，完成减面、骨架合并和动画重映射。单网格三角形数减少 92% 后，我逐组回放动作，复核关节变形、衣物穿插和动作衔接。',
     files: 'prepare_interaction_character_model.mjs · interaction_character_report.json',
   },
   {
     tab: '图标与 UI',
     target: 'ui-compare',
     targetLabel: '查看 08 · UI 风格迭代对照',
-    mine: '我重点把控 32px 背包尺寸下的道具剪影辨识度、整套配色统一，并将旧版暗黑硬边界面整体重构为动森风暖纸卡片与手剪有机边缘。',
-    ai: '编写 Godot 离屏正交渲染、OpenCV 轮廓融合、K-means 色板重映射脚本，以及暖纸圆角、平滑边缘与多分辨率适配的 Godot Control 界面脚本。',
+    mine: '我先搭出背包原型，把图标缩到实际显示的 32 px，检查道具辨识度和文字层级。弹弓的弓臂和火绳枪的枪托在这个尺寸下容易消失，我就用这两件道具测试轮廓。',
+    ai: '我用 AI 辅助编写批量试色工具，把 Godot 正交渲染、OpenCV 轮廓提取和 K-means 色板重映射串起来。对照试色稿调整构图后，我在不同分辨率下复核图标和文字的可读性。',
     files: 'render_item_icon_models.gd · scripts/icon-workflow.py',
   },
 ]
@@ -53,7 +53,7 @@ export default function AiTaWorkflow() {
   return (
     <section className="ai-wrap ai-section" id="ai-ta">
       <Chapter num="01" tag="AI 协同制作 · Codex / Claude Code / Python" title="我主导的 AI 协作" />
-      <p className="ta-intro">在这个项目里，我负责提出画面问题、定好规格与预算，再指挥 Codex、Claude Code 和 Python 脚本完成具体实现，最后回到实机逐项验收。</p>
+      <p className="ta-intro">我先独立搭出最小可运行原型，尽快在实机里验证核心玩法和画面效果。方向确定后，再用 AI 辅助定位瓶颈、优化代码、修复缺陷。最后由我在相同条件下复测，决定保留哪些改动。</p>
 
       <div className="ta-matrix">
         <div className="ai-row ta-matrix-head">
@@ -72,11 +72,11 @@ export default function AiTaWorkflow() {
           >
             <div className="ta-roles-grid">
               <div className="ta-role-card is-mine">
-                <div className="ta-role-tag"><Compass size={16} /><span>我定方向与验收</span></div>
+                <div className="ta-role-tag"><Compass size={16} /><span>我先做原型验证</span></div>
                 <p>{item.mine}</p>
               </div>
               <div className="ta-role-card is-ai">
-                <div className="ta-role-tag"><Cpu size={16} /><span>AI 完成的实现</span></div>
+                <div className="ta-role-tag"><Cpu size={16} /><span>AI 辅助优化与修复</span></div>
                 <p>{item.ai}</p>
               </div>
             </div>

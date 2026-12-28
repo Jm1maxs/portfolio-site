@@ -1,3 +1,5 @@
+import { duskArt } from './duskArt.js'
+
 const BASE = import.meta.env.BASE_URL
 const SINGLE = import.meta.env.VITE_SINGLE_FILE === '1'
 
@@ -7,8 +9,8 @@ export const stylizedLab = SINGLE ? '#/stylized-lab' : './stylized-lab.html'
 export const section = id => SINGLE ? '#/aigc/' + id : '#' + id
 
 export const art = {
-  keeper: BASE + 'art/aigc/keeper.webp?v=quad2',
-  wire: BASE + 'art/aigc/keeper-wire.webp?v=quad2',
+  keeper: BASE + 'art/aigc/keeper.webp?v=wave3',
+  wire: BASE + 'art/aigc/keeper-wire.webp?v=wave3',
   lantern: BASE + 'art/aigc/lantern.webp',
   wide: BASE + 'art/aigc/wide.webp',
   portrait: BASE + 'art/aigc/portrait.webp',
@@ -18,7 +20,7 @@ export const art = {
   icons: BASE + 'art/aigc/icons.webp',
   crowdBefore: BASE + 'art/aigc/actors-before.webp',
   crowdAfter: BASE + 'art/aigc/actors-after.webp',
-  stage: BASE + 'art/leyuan-shadowplay.jpg',
+  stage: duskArt.shadowplay,
 }
 
 export const renderPairs = [
@@ -26,7 +28,7 @@ export const renderPairs = [
     title: '重檐主殿',
     shader: { question: 'Shader 实现 · 世界空间法线与面向调制', note: '用逆视图矩阵将法线变换到世界空间，沿 Y 轴区分顶面和底面，按 X、Z 分量差调节侧面对比度。最终将亮度系数限制在 0.72 至 1.13。', file: 'stylized_toon_common.gdshaderinc · L53', code: "vec3 wn = mat3(inv_view) * normal;\nfloat up_boost = smoothstep(0.45, 0.85, wn.y) * 0.07;\nfloat down_dim = smoothstep(0.45, 0.85, -wn.y) * 0.16;\nfloat side_contrast = (abs(wn.x) - abs(wn.z)) * 0.05;\nfloat facet_mod = clamp(1.0 + (up_boost - down_dim + side_contrast) * s2d_voxel_facet_strength, 0.72, 1.13);" },
     before: BASE + 'art/aigc/render-hall-before.jpg',
-    after: BASE + 'art/aigc/render-hall-after.jpg',
+    after: duskArt.hall,
     heading: '三阶赛璐璐着色与斗拱面向调制',
     text: '默认光照下，主殿深色木构与檐底斗拱容易糊成一片，台阶冷影偏硬。开启风格化渲染与暮色氛围后，方向光通过 Half-Lambert 分阶着色，配合世界空间法线调制拉开顶面、侧面与檐底明度，让飞檐和殿内金佛轮廓清晰可读。',
     tech: 'Cel Shading · World-Space Normal · Filmic Tone',
@@ -35,7 +37,7 @@ export const renderPairs = [
     title: '皮影戏楼',
     shader: { question: 'Shader 实现 · 辐照度解码与非对称高度衰减', note: 'RGB 以平方根编码辐照度，Alpha 存储归一化光源高度。对光源上方和下方的垂直距离分别施加 1.42 和 0.78 的系数，再计算高斯衰减。', file: 'stylized_2d_post.gdshader · L182', code: "vec3 irr = raw.rgb * raw.rgb * baked_warm_max_irradiance;\nfloat light_y = baked_warm_height_min + raw.a * baked_warm_height_span;\nfloat dy = world_pos.y - light_y;\n// Lanterns illuminate floors/steps below more generously than high roofs above.\nfloat dy_eff = (dy > 0.0 ? dy * 1.42 : dy * 0.78) * baked_warm_inv_vfalloff;\nfloat v_att = exp(-(dy_eff * dy_eff));\nreturn irr * v_att;" },
     before: BASE + 'art/aigc/render-shadowplay-before.jpg',
-    after: BASE + 'art/aigc/render-shadowplay-after.jpg',
+    after: duskArt.shadowplay,
     heading: '烘焙暖光合成与空气透视分离',
     text: '关闭后处理时，远景亭台和前景戏楼对比度相近，牌匾下方阴影偏死。开启后在屏幕空间叠加预烘焙暖光与距离雾，把视觉重心收拢到皮影戏幕和门口摊位，背景建筑柔和退后。',
     tech: 'Irradiance Map · Atmospheric Perspective · Depth Outline',
@@ -53,7 +55,7 @@ export const renderPairs = [
     title: '石拱桥',
     shader: { question: 'Shader 实现 · 高亮区域的增益限制', note: '当最大颜色通道从 0.72 过渡到 1.02，暖光叠加量逐渐减少，最少保留 16%。同一机位同时检查桥身木构的可见性和灯笼的层次。', file: 'stylized_2d_post.gdshader · L261', code: "float highlight_guard = 1.0 - smoothstep(0.72, 1.02, max(perc_w.r, max(perc_w.g, perc_w.b))) * 0.84;" },
     before: BASE + 'art/aigc/render-bridge-before.jpg',
-    after: BASE + 'art/aigc/render-bridge-after.jpg',
+    after: duskArt.bridge,
     heading: '高光保护与桥洞暖色反光',
     text: '原始渲染中，逆光下的木护栏与桥拱阴影发黑，画面层次偏沉。开启风格化渲染与暮色后处理后，桥身栏杆恢复温润木色，高光保护遮罩避免串灯过曝截断，空气透视与深度描边突出前景石桥层次。',
     tech: 'Highlight Mask · Warm Bounce · Sky-Safe Outline',
@@ -117,11 +119,11 @@ export const gallery = [
   ['景观与地图', '宝塔与摩天轮', BASE + 'art/aigc/gallery-pagoda-wheel.jpg', '抬头望向摩天轮亮圈与重檐宝塔两处地标，天灯沿纵深分布拉开空间距离。'],
   ['建筑街景', '皮影戏楼', art.stage, '暖色灯光集中在戏台和门口，二层木构与后方远景逐渐淡下去。'],
   ['景观与地图', '浮岛俯瞰', BASE + 'art/aigc/gallery-overview.jpg', '高空斜视角检视整座浮空岛屿的河道中轴、悬崖瀑布与云海边界。'],
-  ['建筑街景', '重檐主殿', BASE + 'art/leyuan-hall.jpg', '沿石阶观察檐底阴影与串灯亮度，检验门廊在背光时是否清晰。'],
+  ['建筑街景', '重檐主殿', duskArt.hall, '沿石阶观察檐底阴影与串灯亮度，检验门廊在背光时是否清晰。'],
   ['建筑街景', '商铺长廊', BASE + 'art/aigc/gallery-shop.jpg', '贴近街面观察青瓦飞檐、垂幔木架与摊主角色在实机光照下的材质统一性。'],
   ['建筑街景', '暮色长街', BASE + 'art/aigc/gallery-avenue.jpg', '石阶引导游客走向商铺，左侧拱桥和河岸给主路留出了视野。'],
   ['景观与地图', '采石工坊', BASE + 'art/aigc/gallery-quarry.jpg', '矿坑内用加法混合模拟光束，沿铁轨、矿车与晶簇组织画面亮度。'],
-  ['景观与地图', '石拱桥', BASE + 'art/leyuan-bridge.jpg', '桥拱既连接两岸动线，也框住了玩家沿河行进时的视野。'],
+  ['景观与地图', '石拱桥', duskArt.bridge, '桥拱既连接两岸动线，也框住了玩家沿河行进时的视野。'],
   ['景观与地图', '日间林场', BASE + 'art/leyuan-forest.jpg', '用草阶和木栅栏围出采集区域，地表和木料采用程序化贴图。'],
   ['建筑街景', '河岸回廊', BASE + 'art/aigc/gallery-canal.jpg', '用近处的木栏、中景的商街和远处的屋顶检查河岸的空间层次。'],
   ['景观与地图', '林场俯瞰', BASE + 'art/aigc/gallery-forest-top.jpg', '从高处检查树群密度、林间空地和采集路线之间的关系。'],

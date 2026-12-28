@@ -1,3 +1,5 @@
+import { duskArt } from './duskArt.js'
+
 const BASE = import.meta.env.BASE_URL
 
 export const EDITIONS = [
@@ -139,7 +141,7 @@ export const projects = [
     date: '2026 · Godot 4.7',
     tagline: '白天采集建造，夜晚守住长明灯，在三夜波次中完成守园。',
     note: '3D 承重建造 · 五类防御装置 · 七大联动系统',
-    image: BASE + 'art/leyuan-shadowplay.jpg',
+    image: duskArt.shadowplay,
     alt: '《游园拾影》皮影戏楼黄昏实机画面：非遗皮影戏台演出、飘浮天灯与传统木构建筑群',
     palette: {
       accent: '#ff7d36',

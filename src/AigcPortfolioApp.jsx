@@ -284,7 +284,7 @@ function RenderLab() {
   return (
     <section className="ai-wrap ai-section" id="stylized-render">
       <Chapter num="02" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）" />
-      <p className="ta-intro">在材质阶段按世界空间法线与光照强度分阶着色，在屏幕空间叠加烘焙暖光、深度描边与空气透视。具体方案根据画面问题拆解，着色器与对照抓帧脚本借助 AI 完成编写。以下五组同机位截图展示开启风格化渲染前后的实机对照。</p>
+      <p className="ta-intro">我先用主殿验证三阶着色，再借助 AI 优化着色器和对照抓帧脚本。材质阶段按世界空间法线与光照强度分阶着色，屏幕空间叠加烘焙暖光、深度描边与空气透视。以下 5 组同机位截图展示开启风格化渲染前后的实机效果。</p>
       <div className="ai-row">
         <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
         <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
@@ -481,7 +481,7 @@ function Gallery() {
 function MoreWork({ contact }) {
   return (
     <section className="ai-wrap" id="cases">
-      <div className="ai-index">10 <i /> 相关作品</div>
+      <div className="ai-index">10 <i /> 过往其他作品</div>
       <div className="ai-more">
         {moreWork.map(item => (
           <a key={item.name} href={item.href} target={item.href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">

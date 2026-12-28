@@ -412,7 +412,7 @@
   .ai-hero { min-height: max(580px, 96vw + 270px); height: min(94svh, 176vw); }
   .ai-headline { margin-top: 56px; }
   .ai-actor { max-height: 73vw; }
-  .ai-print { width: 42vw; aspect-ratio: .94; top: 43%; }
+  .ai-print { width: 42vw; aspect-ratio: .94; top: 49%; }
   .ai-print-left { right: 51%; }
   .ai-print-right { left: 51%; }
   .ai-theatre { margin-bottom: 14px; }
@@ -425,6 +425,7 @@
   #stylized-render .ai-options:first-child { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; }
 }
 @media (max-width: 365px) {
+  .ai-actor { max-height: 67vw; }
   .ai-dock a { padding-inline: 4px; font-size: .67rem; }
   .ai-options button { font-size: .77rem; padding-inline: 7px; }
   .ai-numbers table { font-size: .79rem; }
