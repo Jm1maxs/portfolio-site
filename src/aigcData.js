@@ -85,10 +85,6 @@ export const gallery = [
   ['场景', '石拱桥', BASE + 'art/leyuan-bridge.jpg', '桥拱既连接园区两岸，也框住了玩家沿河行进时的视野。'],
   ['场景', '日间林场', BASE + 'art/leyuan-forest.jpg', '用草阶和木栅栏围出采集区域，地表和木料采用程序化贴图。'],
   ['场景', '林场俯瞰', BASE + 'art/aigc/gallery-forest-top.jpg', '从高处检查树群密度、林间空地和采集路线之间的关系。'],
-  ['战斗', '火绳枪守夜', BASE + 'art/aigc/gallery-combat-musket.jpg', '保留第一人称界面，观察武器、波次、灯的耐久与小地图在夜战里的视觉层级。'],
-  ['海报', '兵器谱', BASE + 'art/aigc/gallery-art-weapons.jpg', '武器视觉海报。六款武器沿用相同的版式，通过剪影和配色区分。'],
-  ['海报', '武器与法术录', BASE + 'art/aigc/gallery-art-featured.jpg', '用书法标题、动势和背景明暗区分陨火术、裂隙坍缩与纸鸢乘风。'],
-  ['海报', '防御装置与道具', BASE + 'art/aigc/gallery-art-props.jpg', '道具宣传图，集中展示连弩、烟花和落雷塔等装置的形态。'],
 ].map(([cat, title, src, caption]) => ({ cat, title, src, caption }))
 
 export const studies = [
