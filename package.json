@@ -9,6 +9,9 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
+    "animejs": "^5.1.0",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },

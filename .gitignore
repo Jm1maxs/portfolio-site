@@ -3,3 +3,6 @@ node_modules/
 .env.*
 *.log
 .DS_Store
+portfolio-site-upload.zip
+standalone/
+standalone-tmp/

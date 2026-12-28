@@ -1,12 +1,10 @@
-import React from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import './styles/mira.css'
 import App from './App.jsx'
-import './styles.css'
-import './site-motion.css'
-import './world-effects.css'
 
 createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
+  <StrictMode>
     <App />
-  </React.StrictMode>
+  </StrictMode>
 )

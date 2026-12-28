@@ -1,22 +1,102 @@
-export const HERO_VIDEO =
-  'https://videos.pexels.com/video-files/3129957/3129957-hd_1920_1080_25fps.mp4'
+const BASE = import.meta.env.BASE_URL
+
+export const EDITIONS = [
+  {
+    id: 'animejs',
+    key: '1',
+    shortLabel: 'Anime.js 版',
+    name: 'Anime.js 官网高定引擎版',
+    badge: '新主推',
+    tagline: '暖炭黑 #1d1c1b + 光学红点镜头 + macOS 系统工作台 + 暖灰纸极性反转，由真实 animejs v5 引擎驱动',
+    themeColor: '#151514',
+    mode: 'dark',
+  },
+  {
+    id: 'hybrid',
+    key: '2',
+    shortLabel: 'A+C 混搭',
+    name: '方案 A+C · 空间蓝图 × 五世界联动',
+    badge: '推荐',
+    tagline: '精密工程标尺骨架 + 随作品流转的世界光场与轻度游戏手感',
+    themeColor: '#080b10',
+    mode: 'dark',
+  },
+  {
+    id: 'precision',
+    key: '3',
+    shortLabel: '纯 A 蓝图',
+    name: '纯方案 A · 空间蓝图与精密游艺机',
+    badge: '极克制',
+    tagline: '曜石黑灰 + 荧光草绿 + 1px 建筑标尺，最高效的主策审阅体验',
+    themeColor: '#090b0e',
+    mode: 'dark',
+  },
+  {
+    id: 'editorial',
+    key: '4',
+    shortLabel: 'B 建筑策展',
+    name: '方案 B · 建筑策展与白纸手账',
+    badge: '浅色破圈',
+    tagline: '暖宣纸浅色画册 + 宋体人文大标题 + 60/40 交替跨页版画装裱',
+    themeColor: '#f5f2eb',
+    mode: 'light',
+  },
+  {
+    id: 'cartridge',
+    key: '5',
+    shortLabel: 'C 可玩卡带',
+    name: '方案 C · 沉浸式可玩世界控制台',
+    badge: '游戏感拉满',
+    tagline: '游戏主菜单卡带切屏 + 弹性过冲动效 + 卡内交互页签与轻音效',
+    themeColor: '#090c16',
+    mode: 'dark',
+  },
+]
+
+export const EDITION_MAP = Object.fromEntries(EDITIONS.map(item => [item.id, item]))
 
 export const profile = {
   name: '计铭一',
-  role: '游戏设计师 · 系统策划',
-  location: '中国',
+  enName: 'JI MINGYI',
+  role: '游戏设计师 × 系统策划',
+  shortRole: 'SYSTEM & GAME DESIGNER',
+  location: '中国 · 徐州 / 远程协作',
+  status: '2026–2027 寻找游戏系统策划实习与创意合作',
   email: '3267732998@qq.com',
   education: '中国矿业大学（211） · 环境设计 · 2025.09—2029.06',
-  intro:
-    '我是一名游戏设计师 / 系统策划，擅长把模糊的玩法想法拆成清晰的系统框架、功能流程与可落地配置。关注叙事与战斗的融合、数值平衡与商业化闭环，也持续用 AI Agent 加速原型验证和团队协作。',
+  schoolShort: '中国矿业大学（211）',
+  majorShort: '环境设计 · 2025—2029',
+  tools: 'Unity / Godot · Axure / XMind · Codex / Claude Code',
+  headlineLead: '从一个想法，',
+  headlineAccent: '到一个可玩的世界。',
+  manifestoLead: '把想法拆成系统，',
+  manifestoAccent: '把系统做成体验。',
+  heroSummary:
+    '用系统构建体验，用原型验证想法。结合空间设计的秩序感与 6,660 小时玩家直觉，探索叙事、玩法与 AI Agent 辅助创作的更多可能。',
   bio: [
     '主修环境设计原理、空间设计与数字化媒体表达，具备调研分析、设计报告撰写和方案汇报能力，习惯用“问题—结构—验证”的方式推进游戏设计。',
-    '累计游戏时长突破 6000 小时，长期保持对玩法、品类与行业趋势的敏感度，并能把体验判断转译成系统策划语言。'
+    '累计游戏时长达 6,660 小时（涵盖 36 款 PC/主机与移动端核心作品），长期保持对玩法、品类与行业趋势的敏感度，并能把体验判断转译成清晰可落地的系统策划语言。',
   ],
   stats: [
-    { value: '6000h+', label: '累计游戏时长', href: './game-experience.html' },
-    { value: '5+', label: '系统策划 / 独立项目' },
-    { value: 'AI', label: 'Agent 辅助开发工作流' }
+    {
+      value: 6660,
+      suffix: 'h',
+      label: '累计深度游戏时长',
+      sub: '36 款跨平台记录',
+      href: 'game-experience.html',
+    },
+    {
+      value: 6,
+      suffix: '+',
+      label: '可玩原型与系统策划案',
+      sub: '3D 建造 / 独立游戏 / 商业拆解',
+    },
+    {
+      value: 92,
+      suffix: '%',
+      label: '实测玩家好评率',
+      sub: '《五行墨灵》300+ 玩家调研',
+    },
   ],
   tags: [
     '系统框架',
@@ -24,138 +104,477 @@ export const profile = {
     '功能拆解',
     'Unity / Godot',
     'Codex / Claude Code',
-    'Axure / XMind'
-  ]
+    'Axure / XMind',
+  ],
+  rpgStats: [
+    { label: '系统架构与文档', value: 94 },
+    { label: '引擎原型落地', value: 92 },
+    { label: 'AI Agent 工作流', value: 96 },
+    { label: '跨品类玩家直觉', value: 98 },
+  ],
 }
 
 export const navLinks = [
-  { href: '#projects', label: '精选项目', index: '01' },
-  { href: '#about', label: '个人经历', index: '02' },
-  { href: '#strengths', label: '个人优势', index: '03' },
-  { href: '#contact', label: '联系方式', index: '04' }
+  { href: '#projects', id: 'projects', label: '精选作品', code: '01' },
+  { href: '#about', id: 'about', label: '设计者档案', code: '02' },
+  { href: '#strengths', id: 'strengths', label: '核心能力', code: '03' },
+  { href: '#contact', id: 'contact', label: '联系合作', code: '04' },
 ]
 
 export const projects = [
   {
-    id: 'campus-life',
+    id: 'daihao-leyuan',
     index: '01',
-    title: 'My Campus L.I.F.E.',
-    subtitle: 'AI 辅助 2D 像素校园生活叙事游戏',
-    role: '独立开发 / 策划',
-    date: '2026.04 — 至今',
-    theme: 'mint',
-    coverCode: 'MCL',
+    roman: 'PLATE I',
+    tier: 'world',
+    tierLabel: '可玩实机原型',
+    worldCode: '作品 01 · 3D 建造与守园防卫 · Godot 4.7',
+    slotLabel: '存档 01',
+    title: '代号：乐园',
+    shortTitle: '代号：乐园',
+    subtitle: 'Godot 4.7 · 3D 昼夜守园建造 × 动作射击 × 非遗皮影叙事原型',
+    category: '3D 游戏原型',
+    eyebrow: '3D 承重建造 / 昼夜守灯 / 非遗叙事 / Godot 4.7',
+    role: '策划 / 原型开发',
+    date: '2026 · Godot 4.7',
+    tagline: '白天建造整备，夜战守住长明灯，在守园与传艺中活到天明。',
+    note: '3D 承重建造 · 五类防御装置 · 七大系统闭环',
+    image: BASE + 'art/leyuan-shadowplay.jpg',
+    alt: '《代号：乐园》皮影戏楼黄昏实机画面：非遗皮影戏台演出、飘浮天灯与传统木构建筑群',
+    palette: {
+      accent: '#ff7d36',
+      soft: 'rgba(255, 125, 54, 0.15)',
+      border: 'rgba(255, 125, 54, 0.45)',
+      glow: '#ff7d36',
+      ink: '#8a3912',
+      bgTint: '#251712',
+    },
+    metrics: [
+      { value: '7 大', label: '完整联动系统' },
+      { value: '5 类', label: '差异化防御装置' },
+      { value: 'PC + Web', label: '双端实机导出' },
+    ],
     summary:
-      '一款由 AI 辅助制作的 2D 像素风校园生活叙事游戏。探索将大模型融入游戏策划、美术资源与程序开发流程，用 Agent 快速完成玩法与功能验证。',
-    points: ['AI Agent 游戏开发流程', 'Gemini Gem 模块化资源生成', 'Godot 玩法原型验证'],
-    tags: ['AI Agent', 'Godot', '2D 像素', '叙事'],
+      '融合动作射击、真实承重建造、资源经营与三夜剧情叙事的 3D 游戏原型。以乡村振兴与非遗（皮影戏台、传统营造与游园节俗记忆）为创作初衷，将文化从静态展示转译为「白天整备采集、夜间守灯作战、三夜递进叙事」的亲手参与体验。',
+    points: [
+      '昼夜 180s 循环 + 三夜波次守灯（6 / 15 / 20 递进压力）',
+      '四类建筑方块真实承重传播、连锁坍塌与材料回收',
+      '五类防御装置（桃木桩/糯米线/落雷塔/纸傀卫/镇魂铃）+ 真实事件驱动教学',
+    ],
+    tags: ['Godot 4.7', '3D 承重建造', '昼夜守灯', '非遗叙事'],
+    codeSpec: `createWorld('daihao-leyuan', {\n  engine: 'Godot 4.7 (PC + Web)',\n  loop: 'Day(180s) -> Night(180s)',\n  systems: ['LoadBearing', '5Defenses', '12Quests'],\n  waves: [6, 15, 20]\n});`,
     link: {
-      label: '观看演示',
-      href: 'https://www.bilibili.com/video/BV1UhbV68EYF/?'
-    }
-  },
-  {
-    id: 'last-train-of-dreams',
-    index: '02',
-    title: '梦的末班车',
-    subtitle: 'TapTap 聚光灯 Game Jam · 2.5D 策略模拟经营',
-    role: '程序 / 策划',
-    date: 'GAME JAM',
-    theme: 'dream',
-    coverCode: 'DREAM',
-    summary:
-      '以“涌现”为主题的团队参赛作品。玩家化身梦境管理局新人，通过分配行动点与布置路标，引导红、黄、蓝三色记忆云团抵达对应站台，在规则交织的梦境铁路中探索记忆与自我。',
-    points: ['AP 分配与路标引导', '简单规则交织出的连锁反应', '记忆碎片与梦境叙事'],
-    tags: ['Game Jam', 'TapTap', '策略模拟', '涌现'],
-    link: {
-      label: '前往 TapTap',
-      href: 'https://www.taptap.cn/app/956025?utm_medium=share&utm_source=qrcode&share_id=1FF3EDD8BADC'
-    }
-  },
-  {
-    id: 'wuxing-moling',
-    index: '03',
-    title: '五行墨灵',
-    subtitle: '腾讯游戏创作大赛 · 回合捕捉 RPG',
-    role: '策划',
-    date: '2026.07 — 2026.09',
-    theme: 'violet',
-    coverCode: 'WXM',
-    summary:
-      '讲述被天命选中的少年在收集灵宠的过程中拯救世界的故事。独立设计快捷轮盘、角色对话、宠物状态栏等多个系统，并统筹策划、美术与程序的落地对接。',
-    feedback: '在项目调研中，超过 300 名玩家深入体验了游戏。92% 的玩家给予好评，约 87% 的玩家期待后续新内容。',
-    points: ['快捷轮盘 / 对话 / 宠物状态系统', '跨职能沟通与方案推动', 'AI 工具分担美术制作'],
-    tags: ['系统策划', 'RPG', '腾讯大赛', 'AI 辅助'],
-    link: {
-      label: '观看演示',
-      href: 'https://www.bilibili.com/video/BV1RPeP6REna/'
-    }
+      label: '查看站内完整系统蓝图',
+      shortLabel: '系统蓝图',
+      href: null,
+    },
+    caseStudy: {
+      problem:
+        '传统非遗与乡村文化数字作品往往流于静态展示或知识问答，如何通过硬核可玩的 3D 核心循环，让年轻玩家在“亲手建造、布防、守灯”的过程中自然走近皮影与游园记忆？',
+      structure:
+        '在 Godot 4.7 中构建七大联动系统：真实事件驱动的新手教学与五设施运镜导览、主园/林场/采石场三图资源经济（梦髓与 32 格背包）、四类方块承重传导与坍塌回收、五类差异化防御装置与三夜波次夜战。',
+      verification:
+        '完整跑通 Windows 与 Web 双端可玩 Demo，首夜实操教学与完整昼夜守灯循环通过自动化探针与实机流程验证；严格区分设计初衷与实测范围，以可玩实机验证核心体验闭环。',
+      diagramTitle: '昼夜循环 × 七大系统联动架构',
+      diagramNodes: [
+        { step: '01', title: '日间采集经营', detail: '码头补给/三图采矿/梦髓交易' },
+        { step: '02', title: '承重建造布防', detail: '4类方块承重 + 5类防御工事' },
+        { step: '03', title: '三夜波次守灯', detail: '6/15/20 敌群递进与动作射击' },
+        { step: '04', title: '守园传艺叙事', detail: '事件驱动教学 + 12 心愿任务' },
+      ],
+      tabs: {
+        loop: '白天领取码头补给、跨图采集并搭建承重工事 → 夜间协同武器与五类装置守住长明灯 → 推进三夜剧情。',
+        system: '实现真实承重传导与连锁坍塌回收、32格背包与梦髓经济、12个心愿任务及真实操作推进的非模态新手教学。',
+        outcome: '完成 Godot 4.7 双端（PC / Web）可玩 3D 原型 Demo 及完整系统架构与评审演示方案。',
+      },
+    },
   },
   {
     id: 'yanyun-shop',
-    index: '04',
+    index: '02',
+    roman: 'PLATE II',
+    tier: 'blueprint',
+    tierLabel: '系统策划蓝图',
+    worldCode: '策划案 02 · 商业化商城系统架构',
+    slotLabel: '蓝图 02',
     title: '燕云十六声 · 商城系统策划案',
+    shortTitle: '燕云十六声商城',
     subtitle: '商城结构 / 商品交互 / 付费功能拆解',
+    category: '系统策划练习',
+    eyebrow: '系统框架 / 商业化商城 / 交互体验',
     role: '系统策划',
     date: '2026.05',
-    theme: 'cyan',
-    coverCode: 'YY16',
+    tagline: '从一间江湖商铺，拆解完整的交易体验。',
+    note: '系统框架 · 交互流程 · 商业化',
+    image: BASE + 'art/yanyun-world-2d.jpg',
+    alt: '《燕云十六声》商城系统 2D 新国风岩彩水墨概念画：江南暮色水岸楼阁、发光玉色华服橱窗与暖灯拱桥',
+    palette: {
+      accent: '#26f2d5',
+      soft: 'rgba(38, 242, 213, 0.14)',
+      border: 'rgba(38, 242, 213, 0.42)',
+      glow: '#5eead4',
+      ink: '#15544d',
+      bgTint: '#0f2524',
+    },
     summary:
       '独立完成《燕云十六声》商城系统策划案练习，对商城整体结构、外观售卖、商品交互及付费功能进行系统拆解与设计，并输出可落地的完整策划文档与配置表。',
     points: ['商城解锁入口 + 8 大 Tab 框架', '3D 外观预览交互复刻', '商品卡片 / 限时标签 / 详情弹窗'],
     tags: ['商城系统', '交互拆解', '配置表', '商业化'],
+    codeSpec: `createShopSpec('yanyun-16', {\n  tabs: 8,\n  preview3D: { rotate: true, tryOn: true },\n  tags: ['Limited', 'Discount', 'Owned'],\n  output: 'GDD + Excel Config'\n});`,
     link: {
-      label: '查看文档',
-      href: 'https://docs.qq.com/doc/DVVpXR0ZvSEpzUVJX'
-    }
+      label: '阅读完整策划文档',
+      shortLabel: '查看文档',
+      href: 'https://docs.qq.com/doc/DVVpXR0ZvSEpzUVJX',
+    },
+    caseStudy: {
+      problem:
+        '大型武侠开放世界的外观商业化商城包含海量 SKU、3D 试穿状态与复杂折扣/限时规则，如何确保高转化同时兼顾程序配置可维护性？',
+      structure:
+        '自顶向下拆解解锁入口、8 大主 Tab 信息层级、3D 外观预览旋转/试穿交互流、商品卡片状态机（限时/折扣/已拥有）与详情弹窗规则。',
+      verification:
+        '输出达到团队可落地标准的完整系统策划案及字段级数据配置表，覆盖正常购买流与库存/货币不足等边界异常。',
+      diagramTitle: '商城信息架构与交易转化流',
+      diagramNodes: [
+        { step: '01', title: '解锁入口控制', detail: '等级/任务条件触发显示' },
+        { step: '02', title: '8 大 Tab 架构', detail: '外观/推荐/限购清晰分流' },
+        { step: '03', title: '3D 外观试穿', detail: '镜头/部位/动作即时预览' },
+        { step: '04', title: '配置表与转化', detail: '标签优先级与弹窗购买闭环' },
+      ],
+      tabs: {
+        loop: '主界面入口解锁 → 8 大 Tab 分层浏览 → 3D 实时试穿外观 → 商品详情与限时促转化结算。',
+        system: '完整定义商品卡片字段、限时标签权重逻辑、3D 镜头交互规范与可直接导入引擎的 Excel 配置表。',
+        outcome: '独立产出面向大厂工业标准的《燕云十六声》商城完整系统策划案（腾讯文档公开审阅）。',
+      },
+    },
   },
   {
     id: 'brawl-stars',
-    index: '05',
+    index: '03',
+    roman: 'PLATE III',
+    tier: 'blueprint',
+    tierLabel: '系统策划蓝图',
+    worldCode: '策划案 03 · 角色养成与资源经济',
+    slotLabel: '蓝图 03',
     title: '荒野乱斗 · 角色养成系统拆解案',
+    shortTitle: '荒野乱斗养成',
     subtitle: '养成循环 / 资源消耗 / 付费转化分析',
+    category: '系统拆解研究',
+    eyebrow: '养成循环 / 资源经济 / 数值平衡',
     role: '系统策划',
     date: '2026.06',
-    theme: 'amber',
-    coverCode: 'BS',
+    tagline: '把每一次成长，拆解为清晰的系统逻辑。',
+    note: '养成循环 · 数值分析 · 资源效率',
+    image: BASE + 'art/arena-world-2d.jpg',
+    alt: '《荒野乱斗》角色养成 2D 美式漫画赛璐璐概念画：暮色峡谷阶梯竞技场、能量翡翠宝石与木箱仙人掌',
+    palette: {
+      accent: '#ffe22a',
+      soft: 'rgba(255, 226, 42, 0.14)',
+      border: 'rgba(255, 226, 42, 0.44)',
+      glow: '#fcd34d',
+      ink: '#7a5210',
+      bgTint: '#261d10',
+    },
     summary:
       '针对《荒野乱斗》角色养成体系进行系统拆解，从养成循环、资源消耗、角色强度及付费转化等角度分析设计，并提出可执行的优化方案。',
     points: ['角色等级与多线养成关系', '分层养成结构与强度曲线', '资源效率与付费转化逻辑'],
     tags: ['系统拆解', '数值分析', '付费转化'],
+    codeSpec: `analyzeEconomy('brawl-stars', {\n  playtimeBasis: '150h (All Maxed)',\n  layers: ['Level', 'Gadget', 'StarPower', 'Hyper'],\n  focus: ['PowerCurve', 'Monetization']\n});`,
     link: {
-      label: '查看文档',
-      href: 'https://docs.qq.com/doc/DVUJqZ05vWU1VZ1B5'
-    }
-  }
+      label: '阅读完整拆解报告',
+      shortLabel: '查看文档',
+      href: 'https://docs.qq.com/doc/DVUJqZ05vWU1VZ1B5',
+    },
+    caseStudy: {
+      problem:
+        '轻竞技高留存产品如何在保证新玩家轻快上手的同时，利用横向多角色与纵向多线养成持续提供长期追求与合理付费动力？',
+      structure:
+        '结合自身 150h 全角色满级实操经验，拆解角色等级线与多线衍生技能解锁节奏，量化单位金币/能量的边际强度曲线与关键卡点。',
+      verification:
+        '梳理出前期正反馈—中期资源分流—后期深度追求的养成模型，并针对中后期资源效率痛点提出可执行优化方案。',
+      diagramTitle: '养成循环与付费转化模型',
+      diagramNodes: [
+        { step: '01', title: '对局资源产出', detail: '金币/战力能量双轨投放' },
+        { step: '02', title: '分层等级突破', detail: '阶段解锁多线构筑维度' },
+        { step: '03', title: '边际强度曲线', detail: '量化各阶段资源战力效率' },
+        { step: '04', title: '转化与优化案', detail: '定位卡点提出可执行调优' },
+      ],
+      tabs: {
+        loop: '轻竞技快节奏对局获取资源 → 分层升级角色并解锁多线能力 → 战力与策略维度拓展反哺竞技。',
+        system: '以 150h 全满级玩家视角拆解养成结构、资源消耗效率曲线与各阶段付费转化切入点。',
+        outcome: '形成逻辑闭环的《荒野乱斗》角色养成拆解研究与可执行调优提案（腾讯文档公开审阅）。',
+      },
+    },
+  },
+  {
+    id: 'campus-life',
+    index: '04',
+    roman: 'PLATE IV',
+    tier: 'world',
+    tierLabel: '可玩实机原型',
+    worldCode: '作品 04 · Godot 像素校园叙事',
+    slotLabel: '存档 04',
+    title: 'My Campus L.I.F.E.',
+    shortTitle: '校园像素物语',
+    subtitle: 'AI 辅助 2D 像素校园生活叙事游戏',
+    category: '独立游戏开发',
+    eyebrow: '2D 像素 / 校园生活叙事 / Godot 引擎',
+    role: '独立开发 / 系统策划',
+    date: '2026.04 — 至今',
+    tagline: '在像素校园里，探索生活的另一种可能。',
+    note: '独立开发 · 玩法原型 · AI 辅助创作',
+    image: BASE + 'art/campus-world-2d.jpg',
+    alt: '《My Campus L.I.F.E.》2D 独立游戏像素原画：暮色红砖翡翠瓦钟楼教学楼、暖光路灯、银杏步道与学生背影',
+    palette: {
+      accent: '#8dff55',
+      soft: 'rgba(141, 255, 85, 0.14)',
+      border: 'rgba(141, 255, 85, 0.42)',
+      glow: '#7ef2b5',
+      ink: '#1e523a',
+      bgTint: '#11221c',
+    },
+    summary:
+      '一款由 AI 辅助制作的 2D 像素风校园生活叙事游戏。探索将大模型融入游戏策划、美术资源与程序开发流程，用 Agent 快速完成玩法与功能验证。',
+    points: ['AI Agent 游戏开发流程', 'Gemini Gem 模块化资源生成', 'Godot 玩法原型验证'],
+    tags: ['AI Agent', 'Godot', '2D 像素', '叙事'],
+    codeSpec: `createPipeline('campus-life', {\n  engine: 'Godot 2D Pixel',\n  assets: 'Gemini Gem Modular',\n  workflow: 'AI Agent Prototype',\n  genre: ['LifeSim', 'Narrative']\n});`,
+    link: {
+      label: '观看 Bilibili 演示',
+      shortLabel: '观看演示',
+      href: 'https://www.bilibili.com/video/BV1UhbV68EYF/?',
+    },
+    caseStudy: {
+      problem:
+        '独立开发者在校园叙事类游戏中常面临“资产量庞大、脚本与美术协作链路长、玩法想法难以及时可玩验证”的效率瓶颈。',
+      structure:
+        '构建 AI Agent 驱动的模块化开发管线：以 Gemini Gem 规范像素美术风格与资源输出，将日程、对话与事件触发拆分为可配置 Godot 场景节点。',
+      verification:
+        '跑通从概念设定、像素资产生产到 Godot 实机交互演示的完整单人原型闭环，并输出可直观检验节奏与氛围的实机视频。',
+      diagramTitle: 'AI 辅助单人开发闭环',
+      diagramNodes: [
+        { step: '01', title: '策划结构化', detail: '日程/对话/事件节点' },
+        { step: '02', title: 'Gemini Gem 管线', detail: '风格统一的像素资产' },
+        { step: '03', title: 'Agent 协同编码', detail: 'Godot 逻辑快速迭代' },
+        { step: '04', title: '可玩原型验证', detail: '实机手感与叙事闭环' },
+      ],
+      tabs: {
+        loop: '日程推进 × 像素校园自由探索 × 多分支生活事件抉择，构建轻松而有温度的成长叙事循环。',
+        system: '建立 Gemini Gem 模块化资源规范与 AI Agent 开发管线，让策划意图低损耗转化为可运行原型。',
+        outcome: '独立完成核心场景、角色交互与叙事原型实机落地，已发布 Bilibili 演示视频并持续迭代。',
+      },
+    },
+  },
+  {
+    id: 'last-train-of-dreams',
+    index: '05',
+    roman: 'PLATE V',
+    tier: 'world',
+    tierLabel: '可玩实机原型',
+    worldCode: '作品 05 · TapTap 聚光灯极限开发',
+    slotLabel: '存档 05',
+    title: '梦的末班车',
+    shortTitle: '梦的末班车',
+    subtitle: 'TapTap 聚光灯极限开发 · 2.5D 策略模拟经营',
+    category: 'TapTap 聚光灯极限开发',
+    eyebrow: '梦境铁路 / 策略调度 / 涌现机制',
+    role: '程序 / 系统策划',
+    date: '极限开发赛',
+    tagline: '让散落的记忆，在梦境的站台重逢。',
+    note: '团队作品 · 策略模拟 · 梦境叙事',
+    image: BASE + 'art/dream-train-2d.jpg',
+    alt: '《梦的末班车》2D 手绘水彩概念画：云端交错高架铁轨、复古星夜列车、三色水彩记忆云团与站台钟楼',
+    palette: {
+      accent: '#7c85ff',
+      soft: 'rgba(124, 133, 255, 0.15)',
+      border: 'rgba(124, 133, 255, 0.45)',
+      glow: '#a5b4fc',
+      ink: '#313d7a',
+      bgTint: '#151b32',
+    },
+    summary:
+      '以“涌现”为主题的团队参赛作品。玩家化身梦境管理局新人，通过分配行动点与布置路标，引导红、黄、蓝三色记忆云团抵达对应站台，在规则交织的梦境铁路中探索记忆与自我。',
+    points: ['AP 分配与路标引导', '简单规则交织出的连锁反应', '记忆碎片与梦境叙事'],
+    tags: ['Game Jam', 'TapTap', '策略模拟', '涌现'],
+    codeSpec: `createEmergence('dream-train', {\n  theme: 'Emergence (涌现)',\n  mechanics: ['AP_Budget', 'Signposts'],\n  streams: ['Red', 'Yellow', 'Blue'],\n  platform: 'TapTap Spotlight'\n});`,
+    link: {
+      label: '前往 TapTap 体验',
+      shortLabel: '前往 TapTap',
+      href: 'https://www.taptap.cn/app/956025?utm_medium=share&utm_source=qrcode&share_id=1FF3EDD8BADC',
+    },
+    caseStudy: {
+      problem:
+        '在限时 Game Jam 周期内，如何仅用极少规则就让玩家体验到紧扣主题“涌现（Emergence）”的策略深度与情感叙事？',
+      structure:
+        '围绕“有限 AP 行动点 × 轨道转向路标 × 红黄蓝三色记忆云团”构建最小可行规则集，让不同颜色流的时序交汇自然生出连锁决策空间。',
+      verification:
+        '兼任程序与系统策划，完成核心调度规则编码与关卡体验打磨，作品完整上架 TapTap 供玩家直接试玩。',
+      diagramTitle: '“涌现”规则交织模型',
+      diagramNodes: [
+        { step: '01', title: 'AP 经济约束', detail: '限定回合行动点分配' },
+        { step: '02', title: '路标节点布设', detail: '改变轨道流向与汇合' },
+        { step: '03', title: '三色云团交织', detail: '红/黄/蓝路线连锁涌现' },
+        { step: '04', title: '站台记忆重逢', detail: '关卡结算推进梦境叙事' },
+      ],
+      tabs: {
+        loop: '观察三色记忆云团流向 → 分配有限 AP 布置路标 → 触发连锁路径调度 → 记忆抵达站台解锁剧情。',
+        system: '以极简路标规则替代复杂 UI，通过时空交错产生“牵一发而动全身”的涌现式策略解法。',
+        outcome: '限时 Game Jam 团队完整交付并上线 TapTap 专题页，独立承担核心机制策划与程序落地。',
+      },
+    },
+  },
+  {
+    id: 'wuxing-moling',
+    index: '06',
+    roman: 'PLATE VI',
+    tier: 'world',
+    tierLabel: '可玩实机原型',
+    worldCode: '作品 06 · 腾讯游戏创作大赛 RPG',
+    slotLabel: '存档 06',
+    title: '五行墨灵',
+    shortTitle: '五行墨灵',
+    subtitle: '腾讯游戏创作大赛 · 回合捕捉 RPG',
+    category: '腾讯游戏创作大赛',
+    eyebrow: '东方幻想 / 回合捕捉 / 角色扮演',
+    role: '系统策划 / 跨职能统筹',
+    date: '2026.07 — 2026.09',
+    tagline: '在山水与灵兽之间，构建一场五行冒险。',
+    note: '系统策划 · 团队协作 · RPG',
+    image: BASE + 'art/wuxing-world-2d.jpg',
+    alt: '《五行墨灵》2D 东方水墨丹青原画：宣纸泼墨云山、悬崖暖灯亭阁、玉色墨灵兽与五行流光笔意',
+    palette: {
+      accent: '#a369ff',
+      soft: 'rgba(163, 105, 255, 0.15)',
+      border: 'rgba(163, 105, 255, 0.45)',
+      glow: '#d8b4fe',
+      ink: '#55327a',
+      bgTint: '#1f172e',
+    },
+    feedback:
+      '在项目调研中，超过 300 名玩家深入体验了游戏。92% 的玩家给予好评，约 87% 的玩家期待后续新内容。',
+    metrics: [
+      { value: '300+', label: '深入体验玩家' },
+      { value: '92%', label: '调研好评率' },
+      { value: '87%', label: '期待后续内容' },
+    ],
+    summary:
+      '讲述被天命选中的少年在收集灵宠的过程中拯救世界的故事。独立设计快捷轮盘、角色对话、宠物状态栏等多个系统，并统筹策划、美术与程序的落地对接。',
+    points: ['快捷轮盘 / 对话 / 宠物状态系统', '跨职能沟通与方案推动', 'AI 工具分担美术制作'],
+    tags: ['系统策划', 'RPG', '腾讯大赛', 'AI 辅助'],
+    codeSpec: `createRPGSystems('wuxing-moling', {\n  modules: ['QuickWheel', 'Dialogue', 'PetHUD'],\n  testers: 300,\n  positiveRate: '92%',\n  expectSequel: '87%'\n});`,
+    link: {
+      label: '观看 Bilibili 演示',
+      shortLabel: '观看演示',
+      href: 'https://www.bilibili.com/video/BV1RPeP6REna/',
+    },
+    caseStudy: {
+      problem:
+        '回合制捕捉 RPG 同时存在探索指令、剧情对话与多宠状态监控三类高频信息，既要保证战斗与探索流畅操作，又要协调中小团队按期落地。',
+      structure:
+        '独立产出快捷轮盘、角色对话系统与宠物状态栏完整交互及功能规范，引入 AI 美术工具分担资产制作，并主导策划/美术/程序三方需求对齐。',
+      verification:
+        '面向 300+ 名玩家完成实机试玩调研，斩获 92% 好评率与约 87% 的续作内容期待度，验证了系统易用性与整体题材吸引力。',
+      diagramTitle: '核心交互系统与团队落地链路',
+      diagramNodes: [
+        { step: '01', title: '快捷轮盘交互', detail: '低操作成本指令切换' },
+        { step: '02', title: '角色对话系统', detail: '世界观叙事与任务引导' },
+        { step: '03', title: '宠物状态面板', detail: '五行属性与战备一览' },
+        { step: '04', title: '300+ 玩家验证', detail: '92% 好评 · 87% 期待续作' },
+      ],
+      tabs: {
+        loop: '东方幻想山水探索 → 五行属性回合捕捉灵宠 → 快捷轮盘切宠协同作战与养成推进。',
+        system: '独立负责快捷轮盘、角色对话与宠物状态栏三套系统文档，统筹三职能按期开发并引入 AI 助力美术。',
+        outcome: '腾讯游戏创作大赛完整 Demo，300+ 玩家实测 92% 好评，87% 玩家表示期待后续更新。',
+      },
+    },
+  },
 ]
 
 export const strengths = [
   {
     index: '01',
+    code: 'CAP_SYS',
+    color: '#ffe22a',
     title: '系统策划能力',
     icon: 'sys',
+    tools: ['系统框架', '功能拆解', '数值配置', '商业化闭环'],
     description:
-      '具备系统策划案撰写经验，能完成系统框架梳理、功能拆解、流程设计、数值配置与策划文档输出；了解叙事战斗融合与数值平衡。'
+      '具备系统策划案撰写经验，能完成系统框架梳理、功能拆解、流程设计、数值配置与策划文档输出；了解叙事战斗融合与数值平衡。',
   },
   {
     index: '02',
+    code: 'CAP_ENG',
+    color: '#26f2d5',
     title: '引擎验证能力',
     icon: 'engine',
+    tools: ['Unity', 'Godot 4.7', '场景交互', '玩法原型'],
     description:
-      '掌握 Unity、Godot 引擎使用能力，了解场景搭建、交互、动画与资源配置，能够把策划方案快速落地为可验证的玩法原型。'
+      '掌握 Unity、Godot 引擎使用能力，了解场景搭建、交互、动画与资源配置，能够把策划方案快速落地为可验证的玩法原型。',
   },
   {
     index: '03',
+    code: 'CAP_AI',
+    color: '#a369ff',
     title: 'AI 工作流',
     icon: 'ai',
+    tools: ['Codex', 'Claude Code', 'Gemini Gem', '效率工具'],
     description:
-      '熟练运用 Codex、Claude Code 等 AI Agent 辅助游戏制作，覆盖代码生成与修改、功能原型开发、策划工具制作与开发流程辅助。'
+      '熟练运用 Codex、Claude Code 等 AI Agent 辅助游戏制作，覆盖代码生成与修改、功能原型开发、策划工具制作与开发流程辅助。',
   },
   {
     index: '04',
+    code: 'CAP_EXP',
+    color: '#ff7d36',
     title: '设计表达',
     icon: 'tools',
+    tools: ['XMind', 'Axure', 'Excel', 'Blender / SketchUp'],
     description:
-      '熟练使用 XMind、Axure、Excel、Word 进行系统需求分析与原型设计；用 PS、Blender、SketchUp 完成三维辅助设计。'
-  }
+      '熟练使用 XMind、Axure、Excel、Word 进行系统需求分析与原型设计；用 PS、Blender、SketchUp 完成三维辅助设计。',
+  },
+]
+
+export const gameExperienceList = [
+  { name: '炉石传说', platform: 'pc', genres: ['策略卡牌'], hours: 400, achievement: '自行构筑并持续改进术士卡组，冲上传说段位。', highlight: true },
+  { name: '黑神话：悟空', platform: 'pc', genres: ['ARPG'], hours: 150, achievement: '通关全部主线关卡' },
+  { name: '艾尔登法环', platform: 'pc', genres: ['ARPG'], hours: 200, achievement: '通关全部主线关卡，尝试了多种流派' },
+  { name: 'Nobody Saves the World', platform: 'pc', genres: ['ARPG'], hours: 100, achievement: '通关全部主线关卡' },
+  { name: '赛博朋克', platform: 'pc', genres: ['ARPG'], hours: 80, achievement: '—' },
+  { name: '燕云十六声', platform: 'pc', genres: ['MMORPG'], hours: 50, achievement: '—' },
+  { name: '魔兽世界', platform: 'pc', genres: ['MMORPG'], hours: 100, achievement: '—' },
+  { name: '无尽冬日', platform: 'pc', genres: ['SLG'], hours: 100, achievement: '营地熔炉达到 25 级' },
+  { name: '杀手系列', platform: 'pc', genres: ['模拟沙盒'], hours: 100, achievement: '尝试用不同方式完成关卡' },
+  { name: 'CS2', platform: 'pc', genres: ['FPS'], hours: 1000, achievement: '完美平台达到黄金 A+', highlight: true },
+  { name: 'APEX', platform: 'pc', genres: ['FPS'], hours: 500, achievement: '达到大师段位', highlight: true },
+  { name: '三角洲行动', platform: 'pc', genres: ['FPS'], hours: 300, achievement: '—' },
+  { name: '战地系列', platform: 'pc', genres: ['FPS'], hours: 200, achievement: '通关《战地 1》和《战地 5》的剧情' },
+  { name: 'Deadlock', platform: 'pc', genres: ['FPS'], hours: 100, achievement: '—' },
+  { name: '暗区突围', platform: 'pc', genres: ['FPS'], hours: 100, achievement: '—' },
+  { name: 'PEAK', platform: 'pc', genres: ['合作'], hours: 100, achievement: '多次通关全部主线关卡' },
+  { name: '逃生：试炼', platform: 'pc', genres: ['合作'], hours: 80, achievement: '—' },
+  { name: '双人成行', platform: 'pc', genres: ['合作'], hours: 80, achievement: '多次通关全部主线关卡' },
+  { name: '我的世界', platform: 'pc', genres: ['沙盒'], hours: 300, achievement: '—' },
+  { name: '最后生还者', platform: 'pc', genres: ['叙事'], hours: 20, achievement: '—' },
+  { name: '荒野大镖客 2', platform: 'pc', genres: ['叙事'], hours: 50, achievement: '—' },
+  { name: 'GTA 5', platform: 'pc', genres: ['叙事'], hours: 200, achievement: '线上等级达到 1000 级', highlight: true },
+  { name: 'Dota 2', platform: 'pc', genres: ['MOBA'], hours: 100, achievement: '—' },
+  { name: '盛世天下', platform: 'pc', genres: ['影音'], hours: 50, achievement: '—' },
+  { name: 'Slay the Spire 2', platform: 'pc', genres: ['策略卡牌', '肉鸽'], hours: 200, achievement: '—' },
+  { name: '原神', platform: 'mobile', genres: ['ARPG'], hours: 500, achievement: '冒险等级达到 60 级，培养了多个高练度角色', highlight: true },
+  { name: '元气骑士', platform: 'mobile', genres: ['肉鸽'], hours: 100, achievement: '使用全角色闯关通关' },
+  { name: '洛克王国手游', platform: 'mobile', genres: ['回合策略 RPG'], hours: 100, achievement: '解锁全部地图' },
+  { name: '迷失岛系列', platform: 'mobile', genres: ['解谜'], hours: 100, achievement: '通关并达成全结局成就' },
+  { name: '皇室战争', platform: 'mobile', genres: ['轻竞技'], hours: 100, achievement: '达到 11000 杯' },
+  { name: '荒野乱斗', platform: 'mobile', genres: ['轻竞技'], hours: 150, achievement: '全角色满级养成', highlight: true },
+  { name: '第五人格', platform: 'mobile', genres: ['战术竞技'], hours: 200, achievement: '练习 4 个主力求生者' },
+  { name: '王者荣耀', platform: 'mobile', genres: ['MOBA'], hours: 500, achievement: '多个赛季达到王者段位', highlight: true },
+  { name: '塔塔冒险队', platform: 'mobile', genres: ['休闲'], hours: 150, achievement: '达到 180 级' },
+  { name: '假日消消乐', platform: 'mobile', genres: ['休闲'], hours: 50, achievement: '推进至 200 关' },
+  { name: '开心消消乐', platform: 'mobile', genres: ['休闲'], hours: 50, achievement: '—' },
+]
+
+export const topMilestones = [
+  { game: 'CS2', hours: '1,000 小时', badge: '完美平台黄金 A+', genre: '射击竞技' },
+  { game: 'APEX', hours: '500 小时', badge: '大师段位', genre: '射击竞技' },
+  { game: '炉石传说', hours: '400 小时', badge: '原创术士传说', genre: '策略卡牌' },
+  { game: '王者荣耀', hours: '500 小时', badge: '多赛季王者', genre: '多人竞技' },
+  { game: '原神', hours: '500 小时', badge: '冒险等级 60 级', genre: '动作角色扮演' },
+  { game: '荒野乱斗', hours: '150 小时', badge: '全角色满级养成', genre: '轻竞技' },
 ]
