@@ -66,7 +66,7 @@ function Hero({ contact }) {
       </FadeIn>
       <FadeIn immediate y={20} delay={.1} className="ai-theatre">
         <a href={section('illustration')} className="ai-print ai-print-left">
-          <img src={art.lantern} alt="石桥上的长明灯与云中乐园" fetchPriority="high" />
+          <img src={art.lantern} alt="石桥上的长明灯与云中古园" fetchPriority="high" />
           <span>AI 插画 <ArrowUpRight size={16} /></span>
         </a>
         <a href={section('stylized-render')} className="ai-print ai-print-right">
@@ -78,13 +78,13 @@ function Hero({ contact }) {
             onClick={() => setWire(value => !value)}
             animate={reduced ? {} : { y: [0, -9, 0] }}
             transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}>
-            <img src={art.keeper} alt="《代号：乐园》守园人" fetchPriority="high" />
+            <img src={art.keeper} alt="3D 守灯角色模型" fetchPriority="high" />
             <img className="ai-wire" src={art.wire} alt="" />
           </motion.button>
         </Magnet>
       </FadeIn>
       <div className="ai-hero-foot">
-        <div><strong>计铭一 · 代号：乐园</strong><span>AI 辅助开发 / Godot 4.7</span></div>
+        <div><strong>计铭一 · AIGC 与技术美术</strong><span>AI 辅助开发 / Godot 4.7</span></div>
         <button className="ai-switch" aria-pressed={wire} onClick={() => setWire(!wire)}>
           {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
         </button>
@@ -303,7 +303,7 @@ function Gallery() {
   const items = filter === 0 ? gallery : gallery.filter(item => cats[filter].includes(item.cat))
   return (
     <section id="gallery" className="ai-wrap ai-section">
-      <Chapter num="05" title="乐园拾影" tag="实机画廊与视觉海报" />
+      <Chapter num="05" title="实机拾影" tag="场景、法术与视觉海报" />
       <Options label="筛选画廊" value={filter} options={cats} onChange={setFilter} />
       <div className="ai-gallery">
         {items.map((item, i) => (

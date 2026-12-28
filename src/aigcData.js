@@ -30,11 +30,11 @@ export const renderPairs = [
     tech: '暖光烘焙 · 高光保护 · 深度描边',
   },
   {
-    title: '日间园门',
-    before: BASE + 'art/aigc/render-day-gate-before.jpg',
-    after: BASE + 'art/aigc/render-day-gate-after.jpg',
-    heading: '在明暗交界处保留斗拱的层次',
-    text: '斗拱的细小方块容易在背光面连成一片。我把日光分成三阶，再按顶面、侧面和底面的朝向调整颜色。抬头看檐底时，木梁之间仍然有清楚的轮廓。',
+    title: '日间主殿',
+    before: BASE + 'art/aigc/render-day-temple-before.jpg',
+    after: BASE + 'art/aigc/render-day-temple-after.jpg',
+    heading: '在明暗交界处保留斗拱与广场的层次',
+    text: '重檐斗拱与高耸宝塔在常规光照下容易发暗发闷。我把日光分成三阶，再按顶面、侧面和底面的朝向调整颜色，同时让远景屋面承接天光，从广场望向大殿时轮廓清楚、层次分明。',
     tech: '三阶赛璐璐 · 世界空间法线 · 细墨线',
   },
   {
@@ -54,11 +54,11 @@ export const renderPairs = [
     tech: '天空深度判断 · 静态阴影烘焙 · 色调控制',
   },
   {
-    title: '夜间牌楼',
-    before: BASE + 'art/aigc/render-night-gate-before.jpg',
-    after: BASE + 'art/aigc/render-night-gate-after.jpg',
-    heading: '提亮门廊，留住灯芯的细节',
-    text: '夜里找路需要看清台阶，但整体提亮又会让红灯笼发白。我用暖光贴图抬高门廊暗部，在高亮处逐渐减小增益，让灯芯和周边光晕有不同的亮度。',
+    title: '夜色码头',
+    before: BASE + 'art/aigc/render-night-temple-before.jpg',
+    after: BASE + 'art/aigc/render-night-temple-after.jpg',
+    heading: '提亮岸边画舫，留住灯芯的细节',
+    text: '夜里找路需要看清台阶与码头，但整体提亮又会让红灯笼发白。我用暖光贴图抬高船楼与驳岸暗部，在高亮处逐渐减小增益，让灯芯和周边暖光晕有不同的亮度层次。',
     tech: '夜间二阶光照 · 高光压缩 · 昼夜插值',
   },
   {
@@ -86,7 +86,7 @@ export const gallery = [
   ['场景', '日间林场', BASE + 'art/leyuan-forest.jpg', '用草阶和木栅栏围出采集区域，地表和木料采用程序化贴图。'],
   ['场景', '林场俯瞰', BASE + 'art/aigc/gallery-forest-top.jpg', '从高处检查树群密度、林间空地和采集路线之间的关系。'],
   ['战斗', '火绳枪守夜', BASE + 'art/aigc/gallery-combat-musket.jpg', '保留第一人称界面，观察武器、波次、灯的耐久与小地图在夜战里的视觉层级。'],
-  ['海报', '兵器谱', BASE + 'art/aigc/gallery-art-weapons.jpg', '《游园拾影》武器海报。六款武器沿用相同的版式，通过剪影和配色区分。'],
+  ['海报', '兵器谱', BASE + 'art/aigc/gallery-art-weapons.jpg', '武器视觉海报。六款武器沿用相同的版式，通过剪影和配色区分。'],
   ['海报', '武器与法术录', BASE + 'art/aigc/gallery-art-featured.jpg', '用书法标题、动势和背景明暗区分陨火术、裂隙坍缩与纸鸢乘风。'],
   ['海报', '防御装置与道具', BASE + 'art/aigc/gallery-art-props.jpg', '道具宣传图，集中展示连弩、烟花和落雷塔等装置的形态。'],
 ].map(([cat, title, src, caption]) => ({ cat, title, src, caption }))
@@ -125,7 +125,6 @@ export const studies = [
 ]
 
 export const moreWork = [
-  { name: '代号：乐园', text: '昼夜守灯与建造系统', href: SINGLE ? '#project-daihao-leyuan' : './index.html#project-daihao-leyuan', image: BASE + 'art/leyuan-hall.jpg' },
   { name: 'My Campus L.I.F.E.', text: 'AI 辅助的像素校园叙事 · 实机视频', href: 'https://www.bilibili.com/video/BV1UhbV68EYF/', image: BASE + 'art/campus-world-2d.jpg' },
   { name: '五行墨灵', text: 'AI 美术协作与交互设计 · 实机视频', href: 'https://www.bilibili.com/video/BV1RPeP6REna/', image: BASE + 'art/wuxing-world-2d.jpg' },
   { name: '梦的末班车', text: 'Game Jam 原型开发 · TapTap', href: 'https://www.taptap.cn/app/956025', image: BASE + 'art/dream-train-2d.jpg' },
