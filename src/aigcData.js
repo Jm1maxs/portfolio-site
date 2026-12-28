@@ -3,6 +3,7 @@ const SINGLE = import.meta.env.VITE_SINGLE_FILE === '1'
 
 export const home = SINGLE ? '#/' : './index.html'
 export const playlog = SINGLE ? '#/playlog' : './game-experience.html'
+export const stylizedLab = SINGLE ? '#/stylized-lab' : './stylized-lab.html'
 export const section = id => SINGLE ? '#/aigc/' + id : '#' + id
 
 export const art = {

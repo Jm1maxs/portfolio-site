@@ -13,12 +13,12 @@ const cases = [
     files: 'stylized_2d_post.gdshader · stylized_toon_common.gdshaderinc',
   },
   {
-    tab: 'Web 帧率排查',
+    tab: '性能与 Web 移植',
     target: 'performance',
-    targetLabel: '查看 03 · Web 帧率优化',
-    mine: '我定位到 Web 端首次采矿停顿和 8 敌近战偶发长帧，要求在不改画面和原碰撞逻辑的前提下压低长帧，并在禁用磁盘缓存的条件下复测前后数据。',
-    ai: '按需求写出 2,561 帧无头 WebGL 2 采帧脚本、粒子材质预热、32 组网格缓存复用与 16m 空间静态合批，首绘耗时降 97.7%，主视角 Draw Calls 降 40.6%。',
-    files: 'web_first_mining_2026_12_01.md · web_performance.md',
+    targetLabel: '查看 03 · 性能与 Web 移植案例',
+    mine: '我定位到 Web 端首次采矿 7 秒冻结、主场景 8,592 个材质面过载、恢复 100% 清晰度后的入场阻塞和 8 敌近战长帧，定下不降画质的底线并复测每项前后数据。',
+    ai: '按需求写出 2,561 帧 WebGL 2 采帧脚本、粒子材质预热、离线顶点色合批、16m 空间分块、4.5 ms 分帧适配与光场原生查找，首绘降 97.7%，主场景绘制降 86.9%。',
+    files: 'mainpark_performance.md · web_first_mining_2026_12_01.md',
   },
   {
     tab: '程序化水面',

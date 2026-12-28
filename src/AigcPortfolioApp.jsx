@@ -5,7 +5,7 @@ import {
   Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
-  art, gallery, home, moreWork, renderPairs, section, snippets, studies,
+  art, gallery, home, moreWork, renderPairs, section, snippets, studies, stylizedLab,
 } from './aigcData.js'
 import ContactModal from './components/mira/ContactModal.jsx'
 import { ContactButton, FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
@@ -14,7 +14,6 @@ import { Chapter, Options } from './ta/UI'
 import AiTaWorkflow from './ta/AiTaWorkflow'
 import IconLab from './ta/IconLab'
 import ModelPreview from './ta/ModelPreview'
-import StylizedLab from './ta/StylizedLab'
 import WaterLab from './ta/WaterLab'
 import { Highlights, Performance } from './ta/Proof'
 import './styles/technical.css'
@@ -132,7 +131,7 @@ function Hero({ contact }) {
         </a>
         <a href={section('performance')} className="ai-print ai-print-right">
           <img src={art.stage} alt="暮色中的皮影戏楼" fetchPriority="high" />
-          <span>Web 帧率优化 <ArrowUpRight size={16} /></span>
+          <span>性能与 Web 移植 <ArrowUpRight size={16} /></span>
         </a>
         <Magnet strength={12} padding={50} className="ai-actor">
           <button ref={actor} type="button" aria-label="角色线框" aria-pressed={wire}
@@ -289,15 +288,8 @@ function RenderLab() {
   const pair = renderPairs[scene]
   return (
     <section className="ai-wrap ai-section" id="stylized-render">
-      <Chapter num="02" title="风格化渲染" tag="WebGL 2 多 Pass 实时 NPR 实验室 · Godot 4.7 项目实机对照" />
-      <p className="ta-intro">上方是浏览器实时运行的 <strong>4 套多 Pass 高阶风格化渲染实验室</strong>——基于 G-Buffer 视图法线/深度与结构张量流场，支持 360° 交互旋转、实时 A/B 分屏对比、5 路 Pass 诊断与一键导出 2K PNG；下方为 <strong>Godot 4.7</strong> 真实游戏项目内的六组同机位实机对照。</p>
-      <StylizedLab />
-      <div className="ta-subhead">
-        <div>
-          <h3>Godot 4.7 项目实机渲染对照</h3>
-          <small>世界空间法线分阶 · 屏幕空间烘焙暖光 · 深度描边与空气透视 · 固定机位 A/B 验收</small>
-        </div>
-      </div>
+      <Chapter num="02" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）" />
+      <p className="ta-intro">在材质阶段按世界空间法线与光照强度分阶着色，在屏幕空间叠加烘焙暖光、深度描边与空气透视。具体方案根据画面问题拆解，着色器与对照抓帧脚本借助 AI 完成编写。以下六组同机位截图展示开关前后的实机效果。</p>
       <div className="ai-row">
         <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
         <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
@@ -467,7 +459,11 @@ function MoreWork({ contact }) {
           </p>
         </div>
         <div className="mira-footer__bar">
-          <span>© 2026 计铭一 · 中国矿业大学（211）设计类在读 · Between Frames</span><a href={section('top')}>回到顶部 ↑</a>
+          <span>© 2026 计铭一 · 中国矿业大学（211）设计类在读 · Between Frames</span>
+          <div className="ta-footer-links">
+            <a href={stylizedLab} className="ta-lab-entry">独立渲染实验室 ↗</a>
+            <a href={section('top')}>回到顶部 ↑</a>
+          </div>
         </div>
       </footer>
     </section>

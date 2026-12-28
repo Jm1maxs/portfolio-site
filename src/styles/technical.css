@@ -345,6 +345,54 @@
 .ta-track { background: #26242d; height: 13px; border-radius: 14px; }
 .ta-track i { height: 100%; border-radius: 14px; background: linear-gradient(90deg,#59627e,#acb6d2); display: block; transition: width 300ms; }
 .ta-perf figure > div:nth-child(2) i { background: #d18cfe; }
+.ta-case-detail h3 { margin: 0 0 14px; line-height: 1.4; }
+.ta-case-line { margin: 0 0 12px; color: var(--text-2); line-height: 1.78; font-size: .95rem; }
+.ta-case-line strong { color: #f3f5ff; font-weight: 600; }
+.ta-porting { margin-top: clamp(44px, 5.5vw, 76px); }
+.ta-port-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.ta-port-card {
+  padding: 20px 22px 22px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #161720, #121219);
+  border: 1px solid #e3d9ff1c;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ta-port-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.ta-port-head span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem;
+  color: #d6a4ff;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.ta-port-head h4 {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  color: #f4f6ff;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ta-port-card p {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+.ta-port-card strong {
+  color: #e9ecf8;
+  font-weight: 600;
+}
 /* Upgraded Dual-Device Illustration & Safe-Zone Stage */
 .ta-art-stage {
   background: radial-gradient(ellipse at 30% 20%, #24213a, #0e1019 85%);
@@ -818,7 +866,7 @@
   .ta-menu a:hover, .ta-menu a.is-active { background-color: #e8d4ff20; }
 }
 @media (max-width: 980px) {
-  .ta-water, .ta-perf, .ta-roles-grid, .ta-about, .ta-slab-deck { grid-template-columns: 1fr; }
+  .ta-water, .ta-perf, .ta-roles-grid, .ta-about, .ta-slab-deck, .ta-port-grid { grid-template-columns: 1fr; }
   .ta-loop-grid { grid-template-columns: 1fr 1fr; }
   .ta-highlights { grid-template-columns: 1fr 1fr; }
   .ta-highlights a:nth-child(2) { border: 0; padding: 0; }
