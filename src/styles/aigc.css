@@ -10,14 +10,14 @@
 .ai-nav { z-index: 2; }
 .ai-headline { position: relative; text-align: center; }
 .ai-headline h1 {
-  font-size: min(11.35vw, 18svh, 196px);
+  font-size: min(12.5vw, 18svh, 196px);
   font-weight: 900;
   line-height: 1.18;
-  letter-spacing: -.015em;
+  letter-spacing: .02em;
   padding: .1em 0;
   white-space: nowrap;
 }
-.ai-headline h1 span { font-weight: 400; }
+.ai-headline h1 span { font-size: .82em; font-weight: 400; margin-inline: .15em; vertical-align: .08em; }
 .ai-theatre {
   flex: 1;
   position: relative;
@@ -317,7 +317,7 @@
   .ai-nav a:first-child { gap: 2px; }
   .ai-dock .mira-float-nav__cta { display: none; }
   .ai-headline { margin-top: 36px; }
-  .ai-headline h1 { font-size: 11.85vw; }
+  .ai-headline h1 { font-size: 15.4vw; line-height: 1.06; padding-block: .04em; }
   .ai-actor { max-height: 60vw; }
   .ai-print { width: 41vw; aspect-ratio: 1.12; }
   .ai-print span { font-size: .73rem; }
