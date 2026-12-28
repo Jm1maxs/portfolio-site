@@ -25,7 +25,7 @@ export function Highlights() {
       {[
         ['stylized-render', renderPairs.length + ' 组', 'NPR 同机位对照', Layers],
         ['performance', phases[0].fps + ' FPS', 'WebGL 2 · 白天均值', Gauge],
-        ['warmup', '−97.7%', '粒子首绘耗时 · 隔离测试', Timer],
+        ['warmup', '−97.7%', '粒子首绘 · 隔离测试', Timer],
         ['pipeline', '−92%', '单网格三角形数', Box],
       ].map(([id, amount, label, Icon]) =>
         <a key={label} href={section(id)}><div><Icon size={24} strokeWidth={1.6}/><ArrowUpRight size={18}/></div><strong>{amount}</strong><span>{label}</span></a>)}
@@ -48,7 +48,7 @@ function FrameProfile() {
         <Options label="目标帧率" options={['90 FPS', '60 FPS']} value={target} onChange={setTarget}/>
       </div>
       <figure className="ta-chart" style={{'--budget': ratio(budget)}}>
-        <div className="ta-stat-line ta-axis"><span>测试负载</span><span>平均 FPS</span><span>P50 / <b>P95</b> · ms</span><span>预算判定</span></div>
+        <div className="ta-stat-line ta-axis"><span>测试负载</span><span>平均 FPS</span><span>P50 / <b>P95</b> · ms</span><span>P95 判定</span></div>
         {phases.map(p =>
           <div key={p.label} className="ta-stat-line">
             <span>{p.label}</span><strong>{p.fps.toFixed(1)}</strong>
@@ -61,13 +61,13 @@ function FrameProfile() {
             <span className={p.p95 > budget ? 'ta-over' : 'ta-within'}>{p.p95 > budget ? '超出' : '达标'}</span>
           </div>)}
         <figcaption aria-live="polite">
-          <span>目标帧预算 {ms(budget)} ms</span>
-          <span>{over} / 5 组 P95 超出预算</span>
+          <span>{fps} FPS 预算 {ms(budget)} ms</span>
+          <span>{over} / {phases.length} 组 P95 超出预算</span>
         </figcaption>
       </figure>
       <div className="ai-insight ta-reading">
         <div><h3>8 敌近战的长帧分析</h3><small>611 帧 · 14 次攻击 · 4 次受击</small></div>
-        <p>近战平均 102.1 FPS，P95 帧时间仍达到 20.18 ms。与无敌人的夜景相比，物理处理均值从 2.33 ms 升至 19.11 ms，渲染 CPU 均值从 3.83 ms 降至 3.49 ms。我优先排查敌人寻路与物理更新，进一步归因需要逐函数采样。</p>
+        <p>近战平均 102.1 FPS，但约 5% 的帧提交间隔超过 20.18 ms。对比夜间空场，物理处理均值从 2.33 ms 升至 19.11 ms，渲染 CPU 均值从 3.83 ms 降至 3.49 ms。下一步用逐函数采样排查寻路与物理更新。</p>
       </div>
       <details className="ai-prompt ta-method">
         <summary>采样方法、硬件环境与分项数据 <Plus size={17}/></summary>

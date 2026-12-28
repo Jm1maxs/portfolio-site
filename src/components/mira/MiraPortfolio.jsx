@@ -440,7 +440,7 @@ function ServicesSection() {
                   <h3>{item.name}</h3>
                   <p>{item.desc}</p>
                   {item.num === '03' && (
-                    <a className="mira-ai-link" href={AIGC_HREF}>查看 AIGC 与技术美术作品 <ArrowUpRight size={16} /></a>
+                    <a className="mira-ai-link" href={AIGC_HREF}>查看实时渲染与 AIGC 作品 <ArrowUpRight size={16} /></a>
                   )}
                   <div className="mira-service-row__tools">
                     {item.tools.map(t => (
@@ -509,7 +509,7 @@ function StickyProjectCard({ project, index, total, onInspect }) {
               className="mira-live-btn--subtle"
             />
             {project.id === 'daihao-leyuan' ? (
-              <LiveProjectButton label="AIGC 与技术美术" href={AIGC_HREF} />
+              <LiveProjectButton label="实时渲染与 AIGC" href={AIGC_HREF} />
             ) : project.link?.href ? (
               <LiveProjectButton label={project.link.shortLabel} href={project.link.href} />
             ) : (

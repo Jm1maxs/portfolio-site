@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import {
   ArrowDown, ArrowLeft, ArrowUpRight, Box, ChevronLeft, ChevronRight,
-  Expand, Grid2X2, MoveHorizontal, Plus, X,
+  Expand, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
   art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies,
@@ -91,12 +91,37 @@ function Navigation({ contact }) {
 function Hero({ contact }) {
   const [wire, setWire] = useState(false)
   const reduced = useReducedMotion()
+  const actor = useRef(null)
+  const inView = useInView(actor)
+  const [autoplay, setAutoplay] = useState(!reduced)
+  const [ready, setReady] = useState(false)
+  function toggleWire() {
+    if (!ready) return
+    setAutoplay(false)
+    setWire(value => !value)
+  }
+
+  useEffect(() => {
+    if (!ready || !inView || !autoplay) return
+    let timer
+    function schedule() {
+      clearTimeout(timer)
+      if (!document.hidden) timer = setTimeout(() => setWire(!wire), 3200)
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', schedule)
+    }
+  }, [wire, ready, inView, autoplay])
+
   return (
     <header className="mira-hero ai-hero" id="top">
       <div className="mira-hero__aura" />
       <Navigation contact={contact} />
       <FadeIn immediate y={18} className="ai-headline">
-        <h1 className="hero-heading">技术美术 <span>×</span> AIGC</h1>
+        <h1 className="hero-heading">实时渲染 <span>×</span> AIGC</h1>
       </FadeIn>
       <FadeIn immediate y={20} delay={.1} className="ai-theatre">
         <a href={section('stylized-render')} className="ai-print ai-print-left">
@@ -108,20 +133,25 @@ function Hero({ contact }) {
           <span>Web 帧率优化 <ArrowUpRight size={16} /></span>
         </a>
         <Magnet strength={12} padding={50} className="ai-actor">
-          <motion.button type="button" aria-label="角色线框" aria-pressed={wire}
-            onClick={() => setWire(value => !value)}
-            animate={reduced ? {} : { y: [0, -9, 0] }}
-            transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}>
+          <button ref={actor} type="button" aria-label="角色线框" aria-pressed={wire}
+            className={autoplay && inView ? 'is-playing' : undefined} disabled={!ready} onClick={toggleWire}>
             <img src={art.keeper} alt="3D 守灯角色模型" fetchPriority="high" />
-            <img className="ai-wire" src={art.wire} alt="" />
-          </motion.button>
+            <img className="ai-wire" src={art.wire} alt="" onLoad={() => setReady(true)} />
+          </button>
         </Magnet>
       </FadeIn>
       <div className="ai-hero-foot">
-        <div><strong>计铭一 · Technical Artist</strong><span>Godot 4.7 / NPR / WebGL 2 / AIGC</span></div>
-        <button className="ai-switch" aria-pressed={wire} onClick={() => setWire(!wire)}>
-          {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
-        </button>
+        <div><strong>计铭一 · 个人作品集</strong><span>Godot 4.7 / NPR / WebGL 2 / AIGC</span></div>
+        <span className="ai-actor-controls" role="group" aria-label="角色材质与网格">
+          <button type="button" disabled={!ready} onClick={toggleWire}>
+            {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
+          </button>
+          <button type="button" disabled={!ready} onClick={() => setAutoplay(value => !value)}
+            aria-label={autoplay ? '暂停自动切换' : '自动切换材质与线框'}
+            title={autoplay ? '暂停自动切换' : '自动切换材质与线框'}>
+            {autoplay ? <Pause size={15}/> : <Play size={15}/>}
+          </button>
+        </span>
         <ContactButton label={<>探索案例 <ArrowDown size={16} /></>} href={section('highlights')} />
       </div>
     </header>
@@ -395,7 +425,7 @@ function MoreWork({ contact }) {
           </div>
         </div>
         <div className="mira-footer__bar">
-          <span>© 2026 计铭一 · AIGC 与技术美术</span><a href={section('top')}>回到顶部 ↑</a>
+          <span>© 2026 计铭一 · 实时渲染与 AIGC</span><a href={section('top')}>回到顶部 ↑</a>
         </div>
       </footer>
     </section>

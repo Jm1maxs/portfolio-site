@@ -9,7 +9,7 @@
 .ai-page .ta-model > .ai-options [aria-pressed=true] { background-color: #1d1c24; }
 .ai-page .ai-nav, .ai-page .ai-dock { white-space: nowrap; }
 .ta-highlights {
-  display: grid; grid-template-columns: repeat(4,1fr); gap: 30px;
+  display: grid; grid-template-columns: 1fr 1.15fr 1fr 1fr; gap: 30px;
   padding-block: clamp(36px,5vw,72px);
   border-block: var(--rule);
 }
@@ -19,7 +19,7 @@
 .ta-highlights a:not(:last-child) { border-right: var(--rule); padding-right: clamp(15px,2vw,30px); }
 .ai-page #warmup, .ai-page .ai-section#workflow { scroll-margin-top: 96px; }
 .ai-page #highlights { scroll-margin-top: 52px; }
-.ta-highlights strong { font-size: clamp(34px,4.05vw,60px); font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
+.ta-highlights strong { white-space: nowrap; font-size: clamp(34px,4.05vw,54px); font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
 .ta-highlights span { display: flex; align-items: center; gap: .45em; color: var(--accent); font-size: clamp(13px,1.14vw,17px); }
 .ta-highlights svg { flex-shrink: 0; transition: transform .24s; }
 .ta-highlights a:hover svg:last-child { transform: translate(3px,-3px); }
@@ -322,7 +322,6 @@
   .ta-highlights a { gap: 7px; }
   .ta-highlights a > div { margin-bottom: 0; }
   .ta-highlights a > div svg:first-child { width: 19px; }
-  .ta-highlights strong { white-space: nowrap; }
   .ta-highlights span { font-size: .77rem; gap: 3px; }
   .ai-print span { gap: 2px; font-size: clamp(.62rem,2.64vw,.76rem); }
   .ai-print-right span svg { display: none; }
