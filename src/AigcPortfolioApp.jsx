@@ -121,7 +121,7 @@ function Hero({ contact }) {
       <div className="mira-hero__aura" />
       <Navigation contact={contact} />
       <FadeIn immediate y={18} className="ai-headline">
-        <h1 className="hero-heading">画面<span>与</span>帧率</h1>
+        <h1 className="hero-heading">一帧之间</h1>
       </FadeIn>
       <FadeIn immediate y={20} delay={.1} className="ai-theatre">
         <a href={section('stylized-render')} className="ai-print ai-print-left">
@@ -425,7 +425,7 @@ function MoreWork({ contact }) {
           </div>
         </div>
         <div className="mira-footer__bar">
-          <span>© 2026 计铭一 · 画面与帧率</span><a href={section('top')}>回到顶部 ↑</a>
+          <span>© 2026 计铭一 · 一帧之间</span><a href={section('top')}>回到顶部 ↑</a>
         </div>
       </footer>
     </section>
