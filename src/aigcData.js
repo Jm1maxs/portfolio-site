@@ -164,6 +164,151 @@ export const leyuanHardStats = [
   { value: '65', label: '引擎落地 3D 模型', sub: 'GLB 优化减面与材质规范' },
 ]
 
+export const stylizedRenderMetrics = [
+  { value: '+1', label: '全场景仅增 Draw Call', sub: '单全屏后处理四边面 · 0 反面挤出面' },
+  { value: '841', label: '运行时无损适配网格', sub: '不改源 .glb · 总开关一键回退' },
+  { value: '9 个', label: 'O(1) Global Uniform', sub: '零每帧材质遍历 · 实时昼夜插值' },
+  { value: '双端', label: 'Forward+ & WebGL2 同源', sub: 'Reverse-Z / Standard-Z 跨后端深度重构' },
+]
+
+export const stylizedRenderPairs = [
+  {
+    id: 'night-boat',
+    tab: '01 · 夜景画舫与暖光贴图',
+    badge: 'Layer 1+2 · 烘焙暖光贴图 × 1px 墨线',
+    initialPos: 48,
+    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
+    afterLabel: '渲染后 · 风格化 2D + 烘焙暖光（Stylized ON）',
+    beforeSrc: BASE + 'art/aigc/render-night-boat-before.jpg',
+    afterSrc: BASE + 'art/aigc/render-night-boat-after.jpg',
+    title: '夜景画舫与河道：暗沉 PBR 死黑木构 → 琥珀暖光溢散 + 冷月靛蓝层次 + 1px 墨线',
+    insight:
+      '未开启风格化前，标准 PBR 下多楼层画舫在夜晚大面积陷入死黑，串灯与地面之间缺乏暖色环境漫反射；开启双层风格化 2D 管线后，通过 2D 烘焙建筑暖光贴图（mainpark_warm_lightmap）在后处理中按世界高度衰减叠加琥珀暖光，零额外实时点光源开销，同时用深海墨蓝 1px 轮廓勾勒桥拱与栏杆，天灯与高光核心通过 highlight_guard 完整保护不发白。',
+    telemetry: {
+      drawCalls: '597 → 598 (+1 DC)',
+      adapted: '841 网格运行时无损适配',
+      shaders: 'stylized_toon_common.gdshaderinc + stylized_2d_post.gdshader',
+    },
+    passes: ['烘焙暖光贴图（0 额外实时光源）', '双阶冷月赛璐璐', '1px 深度外轮廓', '天空深度早退剔除'],
+  },
+  {
+    id: 'day-gate',
+    tab: '02 · 白昼园门牌楼木构',
+    badge: 'Layer 1+2 · 三阶赛璐璐 × 体素六面保真',
+    initialPos: 50,
+    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
+    afterLabel: '渲染后 · 风格化 2D 赛璐璐（Stylized ON）',
+    beforeSrc: BASE + 'art/aigc/render-day-gate-before.jpg',
+    afterSrc: BASE + 'art/aigc/render-day-gate-after.jpg',
+    title: '白昼园门牌楼：灰闷 PBR 檐底阴影 → 清透暖琥珀赛璐璐 + 0.03m 斗拱体素棱角保真',
+    insight:
+      '标准 PBR 下背光牌楼与密集斗拱显得灰暗发闷；Layer 1 统一光照内核启用三阶硬边赛璐璐（day_toon_steps = 3.0）+ 世界法线六面体素锁（Voxel Facet Lock：顶面微亮、檐底压冷、X/Z 侧立面微差）+ 暗部清透靛紫染色，配合 Layer 2 抗掠射角 1px 暖墨线，让每根立柱、灯笼与牌匾都呈现动画电影般的明快通透质感。',
+    telemetry: {
+      drawCalls: '672 → 673 (+1 DC)',
+      adapted: '829 网格运行时无损适配',
+      shaders: 'stylized_toon.gdshader + stylized_2d_post.gdshader',
+    },
+    passes: ['三阶二次元赛璐璐', '体素六面朝向保真', '抗掠射角 1px 暖墨线', '近景 90° 折角内线'],
+  },
+  {
+    id: 'day-boat',
+    tab: '03 · 河道商街与远景宝塔',
+    badge: 'Layer 2 · 远距双边色块 × 空气透视',
+    initialPos: 50,
+    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
+    afterLabel: '渲染后 · 风格化 2D 远距分层（Stylized ON）',
+    beforeSrc: BASE + 'art/aigc/render-day-boat-before.jpg',
+    afterSrc: BASE + 'art/aigc/render-day-boat-after.jpg',
+    title: '河道商街与远景宝塔：远景碎噪黑屋顶 → 双边色块简化 + 屋檐天光提亮 + 三层景深分离',
+    insight:
+      '135m 外的大雄宝殿与 212m 外的五层宝塔在常规渲染中容易糊成死黑块面；后处理管线在 58m–210m 区间自动介入深度/色彩双边平滑色块、屋檐向上法线天光反射提亮（distant_roof_sky_lift）与暗部加权天空青紫空气透视，近景游人/画舫清晰锐利，远景殿宇自动拉开动画背景级景深层次。',
+    telemetry: {
+      drawCalls: '609 → 610 (+1 DC)',
+      adapted: '829 网格运行时无损适配',
+      shaders: 'stylized_2d_post.gdshader（58m–210m 远距通道）',
+    },
+    passes: ['深度/色彩双边简化', '屋檐天光提亮', '暗部加权空气透视', '远景墨线平滑淡出'],
+  },
+  {
+    id: 'day-overview',
+    tab: '04 · 浮空宋风乐园全景',
+    badge: 'Layer 2 · 天空深度早退 × 全园统调',
+    initialPos: 50,
+    beforeLabel: '渲染前 · 标准 3D PBR（Stylized OFF）',
+    afterLabel: '渲染后 · 风格化 2D 全园统一（Stylized ON）',
+    beforeSrc: BASE + 'art/aigc/render-day-overview-before.jpg',
+    afterSrc: BASE + 'art/aigc/render-day-overview-after.jpg',
+    title: '宋风浮空乐园高空俯瞰：死黑屋瓦与灰白广场 → 青黛天光屋檐 + 粉白云海零杂边剔除',
+    insight:
+      '全景高空视角下，原版深灰屋顶与粉白云海脱节明显；开启风格化后，深色屋面依据法线朝向承接青黛天光、广场地砖呈现暖象牙日照层次；同时片元着色器对天空深度执行 GPU Early-Out（is_sky_depth），跳过 4 邻域采样与描边计算，既省下大面积屏幕算力，又保证粉白云海 100% 干净零杂边。',
+    telemetry: {
+      drawCalls: '663 → 664 (+1 DC)',
+      adapted: '829 网格运行时无损适配',
+      shaders: 'stylized_2d_post.gdshader + park_island_palette.gdshader',
+    },
+    passes: ['天空深度 GPU 早退剔除', '青黛屋檐天光反射', '16-bit RG8 烘焙正交阴影', '全园色彩清透度收尾'],
+  },
+  {
+    id: 'night-gate',
+    tab: '05 · 夜间牌楼暖灯溢散',
+    badge: 'Layer 2 · 软膝高光保护 × 暖冷中和',
+    initialPos: 50,
+    beforeLabel: '渲染前 · 标准夜间 PBR（Stylized OFF）',
+    afterLabel: '渲染后 · 风格化 2D 暖灯氛围（Stylized ON）',
+    beforeSrc: BASE + 'art/aigc/render-night-gate-before.jpg',
+    afterSrc: BASE + 'art/aigc/render-night-gate-after.jpg',
+    title: '夜间园门牌楼：冷暗死板门廊 → 暖金灯火中和冷影 + 斗拱细墨线清晰可读',
+    insight:
+      '在夜间极低照度下，单靠动态点光源不仅拖垮 WebGL2 帧率，还容易在 8-bit sRGB 帧缓冲里造成高光过曝断层；后处理暖光通道结合暖冷中和（cool_neutralize）与软膝高光压缩（Soft-Knee Roll-Off），让牌楼斗拱、红灯笼与石阶在暖金光池中层次饱满且完全兼顾浏览器端 8-bit 渲染输出。',
+    telemetry: {
+      drawCalls: '646 → 647 (+1 DC)',
+      adapted: '841 网格运行时无损适配',
+      shaders: 'stylized_2d_post.gdshader（Baked Warm Lightmap + Soft-Knee）',
+    },
+    passes: ['暖光池冷影中和', '软膝高光防过曝', '8-bit WebGL2 亮度校准', '斗拱细节 1px 墨线'],
+  },
+  {
+    id: 'weapon-comic',
+    tab: '06 · 武器漫画网点与色差描边',
+    badge: 'Weapon Pass · 45° 半调网点 × 青品色差描边',
+    initialPos: 68,
+    beforeLabel: '渲染前 · 基础体素武器模型（无漫画层）',
+    afterLabel: '渲染后 · 漫画半调网点 + 青品色差轮廓',
+    beforeSrc: BASE + 'art/aigc/render-weapon-comic-before.jpg',
+    afterSrc: BASE + 'art/aigc/render-weapon-comic-after.jpg',
+    title: '第一人称火绳枪专属漫画通道：45° 屏幕空间半调网点 + 蜘蛛宇宙风青/品双色偏移描边',
+    insight:
+      '为拉开第一人称手持武器与背景建筑的视觉层级，在武器专属材质（stylized_weapon_comic.gdshader）与手持掩码后处理（held_comic.gdshaderinc）中实现 1080p 参考像素自适应的 45° 半调印刷网点、硬边高光切块以及低开销双偏移青/品红霓虹描边，既突出动作打击感，又保持 WebGL2 零循环常数 ALU 开销。',
+    telemetry: {
+      drawCalls: '独立 Mask SubViewport 合成',
+      adapted: '6 款第一人称武器专属配色预设',
+      shaders: 'stylized_weapon_comic.gdshader + held_comic.gdshaderinc',
+    },
+    passes: ['45° 屏幕空间半调网点', '硬边漫画高光切块', '青/品双色偏移外描边', 'CanvasLayer 像素 HUD 隔离'],
+  },
+]
+
+export const stylizedRenderLayers = [
+  {
+    step: 'LAYER 01',
+    title: '材质级体素赛璐璐内核',
+    file: 'stylized_toon_common.gdshaderinc · stylized_2d_material_adapter.gd',
+    desc: '运行时非侵入适配 800+ 不透明 StandardMaterial3D（按变体缓存 Shader、零修改源 GLB），统一注入 2–3 阶赛璐璐明暗、世界法线体素六面锁与分组边缘光（建筑 0.05 / 角色 0.55 / 武器 0.45），9 个 Global Uniform 实现 O(1) 实时昼夜插值。',
+  },
+  {
+    step: 'LAYER 02',
+    title: '单四边面跨后端后处理（+1 DC）',
+    file: 'stylized_2d_post.gdshader（539 行）',
+    desc: '兼容 Forward+（Reverse-Z）与 WebGL2（Standard-Z）线性深度重建；单次全屏通道同时完成 16-bit RG8 烘焙阴影、烘焙建筑暖光贴图、58m–210m 远距双边色块/屋檐天光/空气透视，以及抗掠射角 1px 墨线与天空深度早退剔除。',
+  },
+  {
+    step: 'LAYER 03',
+    title: '武器漫画通道与像素 UI 隔离',
+    file: 'stylized_weapon_comic.gdshader · held_comic.gdshaderinc',
+    desc: '第一人称手持武器叠加 45° 屏幕空间半调网点与青/品双色偏移描边强化操作焦点；所有 CanvasLayer（layer ≥ 10）在后处理之后渲染，确保宣纸手绘 HUD、小地图与像素字体 100% 原始锐利度零污染。',
+  },
+]
+
 export const beforeAfterPairs = [
   {
     id: 'daynight',
@@ -271,10 +416,10 @@ export const pipelineStages = [
   },
   {
     num: '04',
-    stage: '引擎灯光、Shader 预热与 Web 渲染表现',
-    subtitle: '关注实机帧率、光影层次与冷启动体验',
-    desc: '负责 Godot 4.7 昼夜 180s 光照氛围、体积光与水体/材质实机表现；针对 WebGL2 导出首帧卡顿问题，编写脚本抓取主菜单与夜战路径的顶点/片元 Shader 对，剔除废弃聚光灯变体并打包二进制预热缓存，同时记录采石场灯光 CPU 性能基线。',
-    proof: ['tools/update_park_shaders.js', 'park-entry-shaders.bin', 'quarry-light-cpu-2026-12-01.json'],
+    stage: '双层风格化 2D 渲染、Shader 预热与 Web 性能表现',
+    subtitle: '仅 +1 Draw Call 落地二次元赛璐璐 × 墨线 × 烘焙暖光',
+    desc: '主导设计并落地《代号：乐园》双层风格化 2D 渲染管线（stylized_2d_renderer.gd / stylized_2d_post.gdshader / stylized_toon_common.gdshaderinc），实现体素保真三阶赛璐璐、跨后端（Forward+ / WebGL2）1px 深度墨线、烘焙暖光贴图与第一人称武器漫画半调网点；同时编写 WebGL2 着色器抓取与预热缓存脚本消除浏览器冷启动卡顿。',
+    proof: ['stylized_2d_post.gdshader (539行)', 'stylized_toon_common.gdshaderinc', 'stylized_weapon_comic.gdshader', 'tools/update_park_shaders.js'],
   },
   {
     num: '05',
@@ -286,6 +431,30 @@ export const pipelineStages = [
 ]
 
 export const aiCodeTabs = [
+  {
+    id: 'stylized-post',
+    label: '双层风格化 2D 渲染与墨线 GLSL',
+    file: 'Daihao：Leyuan/script/rendering/stylized_2d_post.gdshader',
+    tag: 'Godot 4.7 GLSL · Forward+ & WebGL2 · +1 DC',
+    summary:
+      '真实项目核心后处理着色器（539 行）：双后端线性深度重构、天空深度 GPU 早退剔除、抗掠射角 1px 外轮廓 + 近距 90° 体素折角细线，并在同一通道内叠加 16-bit 烘焙阴影、建筑暖光贴图与 58m–210m 远距空气透视。',
+    code: `// Daihao：Leyuan/script/rendering/stylized_2d_post.gdshader（真实工程摘录）
+// 1. 天空深度早退（Forward+ Reverse-Z / WebGL2 Standard-Z 双端同源）
+bool is_sky_depth(float raw_depth) {
+#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
+    return raw_depth >= 0.9999;
+#else
+    return raw_depth <= 0.0001;
+#endif
+}
+
+// 2. 抗掠射角宏观外轮廓（避免平视广场地砖产生误线）
+float sil_x = max((d_l - d_c) + (d_r - d_c), 0.0) / max(d_c, 0.5);
+float sil_y = max((d_u - d_c) + (d_d - d_c), 0.0) / max(d_c, 0.5);
+float adaptive_thresh = mix(outline_depth_threshold,
+    max(outline_depth_threshold * 0.56, 0.012), smoothstep(45.0, 175.0, d_c));
+float sil_edge = smoothstep(adaptive_thresh, adaptive_thresh * 2.0, max(sil_x, sil_y)) * sil_fade;`,
+  },
   {
     id: 'mesh-opt',
     label: 'GLB 自动减面与 8 骨骼裁剪',

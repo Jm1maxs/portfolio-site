@@ -6,9 +6,11 @@ import {
   ChevronLeft,
   ChevronRight,
   Code2,
+  Columns2,
   Copy,
   Cpu,
   Expand,
+  Eye,
   Images,
   Layers,
   Mail,
@@ -16,6 +18,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Terminal,
+  Wand2,
   X,
 } from 'lucide-react'
 import {
@@ -28,6 +31,9 @@ import {
   leyuanHardStats,
   leyuanHeroScenes,
   pipelineStages,
+  stylizedRenderLayers,
+  stylizedRenderMetrics,
+  stylizedRenderPairs,
   supportingProofs,
 } from './aigcData.js'
 import { ContactButton, FadeIn, LiveProjectButton, ScrollProgressBar } from './components/mira/Primitives.jsx'
@@ -37,10 +43,10 @@ import { ContactButton, FadeIn, LiveProjectButton, ScrollProgressBar } from './c
    ========================================================================== */
 function AigcFloatingNav({ onOpenContact }) {
   const [visible, setVisible] = useState(false)
-  const [active, setActive] = useState('compare')
+  const [active, setActive] = useState('stylized-render')
 
   useEffect(() => {
-    const sections = ['compare', 'gallery', 'pipeline', 'ai-coding', 'cases']
+    const sections = ['stylized-render', 'compare', 'gallery', 'pipeline', 'ai-coding', 'cases']
     const onScroll = () => {
       setVisible(window.scrollY > window.innerHeight * 0.55)
       const marker = window.scrollY + window.innerHeight * 0.35
@@ -70,19 +76,22 @@ function AigcFloatingNav({ onOpenContact }) {
           <a href="#top" className="mira-float-nav__brand">
             计铭一 · AIGC
           </a>
-          <a href="#compare" className={active === 'compare' ? 'is-active' : ''}>
-            审美对比
+          <a href="#stylized-render" className={active === 'stylized-render' ? 'is-active' : ''}>
+            风格化渲染
+          </a>
+          <a href="#compare" className={`aigc-float-hide-sm ${active === 'compare' ? 'is-active' : ''}`}>
+            资产对比
           </a>
           <a href="#gallery" className={active === 'gallery' ? 'is-active' : ''}>
             实机画廊
           </a>
-          <a href="#pipeline" className={active === 'pipeline' ? 'is-active' : ''}>
+          <a href="#pipeline" className={`aigc-float-hide-sm ${active === 'pipeline' ? 'is-active' : ''}`}>
             引擎管线
           </a>
           <a href="#ai-coding" className={active === 'ai-coding' ? 'is-active' : ''}>
             AI 编程
           </a>
-          <a href="#cases" className={active === 'cases' ? 'is-active' : ''}>
+          <a href="#cases" className={`aigc-float-hide-sm ${active === 'cases' ? 'is-active' : ''}`}>
             案例
           </a>
           <button type="button" className="mira-float-nav__cta" onClick={onOpenContact}>
@@ -107,7 +116,8 @@ function AigcHero({ onOpenContact }) {
 
       <FadeIn immediate delay={0} y={-18} className="mira-nav-wrap">
         <nav className="mira-nav aigc-nav" aria-label="主导航">
-          <a href="#compare">前后对比</a>
+          <a href="#stylized-render">风格化渲染</a>
+          <a href="#compare">工程对比</a>
           <a href="#gallery">实机画廊</a>
           <a href="#pipeline">美术与引擎管线</a>
           <a href="#ai-coding">AI 编程</a>
@@ -186,7 +196,7 @@ function AigcHero({ onOpenContact }) {
 
           <div className="aigc-hero__actions">
             <ContactButton label="联系我" onClick={onOpenContact} />
-            <LiveProjectButton label="拖动查看实机前后对比 ↓" href="#compare" />
+            <LiveProjectButton label="体验风格化渲染前后对比 ↓" href="#stylized-render" />
           </div>
         </FadeIn>
       </div>
@@ -195,24 +205,29 @@ function AigcHero({ onOpenContact }) {
 }
 
 /* ==========================================================================
-   2. INTERACTIVE DRAGGABLE BEFORE / AFTER COMPARISON SLIDER
+   1.5 STYLIZED 2D RENDERING SHOWCASE (RAW PBR BEFORE vs STYLIZED 2D AFTER)
    ========================================================================== */
-function BeforeAfterSlider({ pair }) {
-  const [pos, setPos] = useState(pair.initialPos ?? 50)
+function BeforeAfterSlider({ pair, pos: controlledPos, onPosChange }) {
+  const [innerPos, setInnerPos] = useState(pair.initialPos ?? 50)
+  const pos = controlledPos ?? innerPos
+  const setPos = onPosChange ?? setInnerPos
   const containerRef = useRef(null)
   const draggingRef = useRef(false)
 
-  const updateFromClientX = useCallback(clientX => {
-    const el = containerRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const pct = ((clientX - rect.left) / rect.width) * 100
-    setPos(Math.max(4, Math.min(96, pct)))
-  }, [])
+  const updateFromClientX = useCallback(
+    clientX => {
+      const el = containerRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const pct = ((clientX - rect.left) / rect.width) * 100
+      setPos(Math.max(2, Math.min(98, pct)))
+    },
+    [setPos],
+  )
 
   useEffect(() => {
     setPos(pair.initialPos ?? 50)
-  }, [pair.id, pair.initialPos])
+  }, [pair.id, pair.initialPos, setPos])
 
   const onPointerDown = e => {
     draggingRef.current = true
@@ -230,8 +245,8 @@ function BeforeAfterSlider({ pair }) {
   }
 
   const onKeyDown = e => {
-    if (e.key === 'ArrowLeft') setPos(p => Math.max(4, p - 5))
-    if (e.key === 'ArrowRight') setPos(p => Math.min(96, p + 5))
+    if (e.key === 'ArrowLeft') setPos(Math.max(2, pos - 5))
+    if (e.key === 'ArrowRight') setPos(Math.min(98, pos + 5))
   }
 
   return (
@@ -274,9 +289,9 @@ function BeforeAfterSlider({ pair }) {
         style={{ left: `${pos}%` }}
         role="slider"
         tabIndex={0}
-        aria-label="左右拖动对比前后迭代效果"
-        aria-valuemin={4}
-        aria-valuemax={96}
+        aria-label="左右拖动对比渲染前后效果"
+        aria-valuemin={2}
+        aria-valuemax={98}
         aria-valuenow={Math.round(pos)}
         onKeyDown={onKeyDown}
       >
@@ -285,6 +300,231 @@ function BeforeAfterSlider({ pair }) {
         </span>
       </div>
     </div>
+  )
+}
+
+function StylizedRenderSection() {
+  const [sceneIdx, setSceneIdx] = useState(0)
+  const [viewMode, setViewMode] = useState('split') // 'split' | 'side' | 'toggle'
+  const [splitPos, setSplitPos] = useState(stylizedRenderPairs[0].initialPos ?? 50)
+  const [shaderOn, setShaderOn] = useState(true)
+
+  const pair = stylizedRenderPairs[sceneIdx]
+
+  const selectScene = idx => {
+    setSceneIdx(idx)
+    setSplitPos(stylizedRenderPairs[idx].initialPos ?? 50)
+    setShaderOn(true)
+  }
+
+  return (
+    <section id="stylized-render" className="aigc-section aigc-render">
+      <div className="aigc-container">
+        <FadeIn delay={0} y={30} className="aigc-section__head">
+          <span className="aigc-eyebrow">
+            <Wand2 size={14} />
+            <span>GODOT 4.7 自研双层风格化 2D 渲染管线 · 渲染前 vs 渲染后</span>
+          </span>
+          <h2 className="hero-heading aigc-section__title">风格化渲染对比实验室</h2>
+          <p className="aigc-section__desc">
+            以下 6 组画面均由《代号：乐园》Godot 4.7.2 Forward+ 同机位实机直出（像素级严格对齐）：左侧为关闭风格化管线的标准 3D PBR 原始渲染，右侧为开启双层风格化 2D（体素赛璐璐 + 烘焙暖光 + 1px 墨线 + 武器漫画网点）后的最终实机画面。
+          </p>
+        </FadeIn>
+
+        {/* 4 Verified Real Rendering Telemetry Cards */}
+        <FadeIn delay={0.06} y={20} className="aigc-render__telemetry-grid">
+          {stylizedRenderMetrics.map(m => (
+            <div key={m.label} className="aigc-render__metric">
+              <strong>{m.value}</strong>
+              <span>{m.label}</span>
+              <small>{m.sub}</small>
+            </div>
+          ))}
+        </FadeIn>
+
+        {/* Scene Tabs */}
+        <FadeIn delay={0.1} y={24}>
+          <div className="aigc-compare__tabs" role="tablist" aria-label="选择风格化渲染对比场景">
+            {stylizedRenderPairs.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === sceneIdx}
+                className={`aigc-tab-pill ${idx === sceneIdx ? 'is-active' : ''}`}
+                onClick={() => selectScene(idx)}
+              >
+                {item.tab}
+              </button>
+            ))}
+          </div>
+
+          {/* Interactive Render Inspection Frame */}
+          <div className="aigc-render__card">
+            <div className="aigc-render__toolbar">
+              <div className="aigc-render__modes" role="group" aria-label="切换检视模式">
+                <button
+                  type="button"
+                  className={`aigc-render__mode-btn ${viewMode === 'split' ? 'is-active' : ''}`}
+                  onClick={() => setViewMode('split')}
+                >
+                  <MoveHorizontal size={14} />
+                  <span>拖动切分</span>
+                </button>
+                <button
+                  type="button"
+                  className={`aigc-render__mode-btn ${viewMode === 'side' ? 'is-active' : ''}`}
+                  onClick={() => setViewMode('side')}
+                >
+                  <Columns2 size={14} />
+                  <span>左右并排</span>
+                </button>
+                <button
+                  type="button"
+                  className={`aigc-render__mode-btn ${viewMode === 'toggle' ? 'is-active' : ''}`}
+                  onClick={() => setViewMode('toggle')}
+                >
+                  <Eye size={14} />
+                  <span>总开关切换</span>
+                </button>
+              </div>
+
+              {viewMode === 'split' && (
+                <div className="aigc-render__presets" aria-label="快捷切分位置">
+                  <button
+                    type="button"
+                    className={splitPos >= 92 ? 'is-active' : ''}
+                    onClick={() => setSplitPos(96)}
+                  >
+                    渲染前 PBR
+                  </button>
+                  <button
+                    type="button"
+                    className={splitPos > 40 && splitPos < 60 ? 'is-active' : ''}
+                    onClick={() => setSplitPos(50)}
+                  >
+                    50% 对切
+                  </button>
+                  <button
+                    type="button"
+                    className={splitPos <= 8 ? 'is-active' : ''}
+                    onClick={() => setSplitPos(4)}
+                  >
+                    渲染后 2D
+                  </button>
+                </div>
+              )}
+
+              {viewMode === 'toggle' && (
+                <button
+                  type="button"
+                  className={`aigc-render__switch ${shaderOn ? 'is-on' : ''}`}
+                  onClick={() => setShaderOn(v => !v)}
+                >
+                  <span className="aigc-render__switch-dot" />
+                  <code>Stylized2DRenderer.set_enabled({shaderOn ? 'true' : 'false'})</code>
+                </button>
+              )}
+
+              {viewMode === 'side' && (
+                <span className="aigc-render__hint">同机位双屏对照 · 左：标准 PBR / 右：风格化 2D</span>
+              )}
+            </div>
+
+            {viewMode === 'split' && (
+              <BeforeAfterSlider pair={pair} pos={splitPos} onPosChange={setSplitPos} />
+            )}
+
+            {viewMode === 'side' && (
+              <div className="aigc-render__side-grid">
+                <figure className="aigc-render__side-panel">
+                  <span className="aigc-compare__label aigc-compare__label--before">{pair.beforeLabel}</span>
+                  <img src={pair.beforeSrc} alt={pair.beforeLabel} draggable={false} />
+                </figure>
+                <figure className="aigc-render__side-panel">
+                  <span className="aigc-compare__label aigc-compare__label--after">{pair.afterLabel}</span>
+                  <img src={pair.afterSrc} alt={pair.afterLabel} draggable={false} />
+                </figure>
+              </div>
+            )}
+
+            {viewMode === 'toggle' && (
+              <div
+                className="aigc-render__toggle-stage"
+                role="button"
+                tabIndex={0}
+                onClick={() => setShaderOn(v => !v)}
+                onKeyDown={e => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setShaderOn(v => !v)
+                  }
+                }}
+                aria-label="点击画面一键切换渲染前与渲染后效果"
+              >
+                <img
+                  src={shaderOn ? pair.afterSrc : pair.beforeSrc}
+                  alt={shaderOn ? pair.afterLabel : pair.beforeLabel}
+                  draggable={false}
+                />
+                <span
+                  className={`aigc-compare__label ${
+                    shaderOn ? 'aigc-compare__label--after' : 'aigc-compare__label--before'
+                  }`}
+                >
+                  {shaderOn ? pair.afterLabel : pair.beforeLabel}
+                </span>
+                <span className="aigc-render__tap-tip">点击画面实时切换：渲染前 PBR ↔ 渲染后风格化 2D</span>
+              </div>
+            )}
+
+            {/* Technical Readout Below Viewport */}
+            <div className="aigc-render__meta">
+              <div className="aigc-render__meta-main">
+                <div className="aigc-compare__meta-head">
+                  <span className="aigc-chip">{pair.badge}</span>
+                  <h3>{pair.title}</h3>
+                </div>
+                <p className="aigc-compare__insight">{pair.insight}</p>
+                <div className="aigc-render__passes">
+                  {pair.passes.map(p => (
+                    <span key={p}>{p}</span>
+                  ))}
+                </div>
+              </div>
+
+              <aside className="aigc-render__stats-box" aria-label="本机位引擎性能留档">
+                <span className="aigc-render__stats-title">实机抓帧性能留档</span>
+                <div>
+                  <small>Draw Calls（关 → 开）</small>
+                  <strong>{pair.telemetry.drawCalls}</strong>
+                </div>
+                <div>
+                  <small>资产覆盖</small>
+                  <strong>{pair.telemetry.adapted}</strong>
+                </div>
+                <div>
+                  <small>核心着色器模块</small>
+                  <code>{pair.telemetry.shaders}</code>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          {/* 3-Layer Pipeline Architecture Strip */}
+          <div className="aigc-render__arch">
+            {stylizedRenderLayers.map(layer => (
+              <article key={layer.step} className="aigc-render__arch-card">
+                <span className="aigc-render__arch-step">{layer.step}</span>
+                <h4>{layer.title}</h4>
+                <code>{layer.file}</code>
+                <p>{layer.desc}</p>
+              </article>
+            ))}
+          </div>
+        </FadeIn>
+      </div>
+    </section>
   )
 }
 
@@ -799,6 +1039,7 @@ export default function AigcPortfolioApp() {
       <AigcFloatingNav onOpenContact={() => setContactOpen(true)} />
 
       <AigcHero onOpenContact={() => setContactOpen(true)} />
+      <StylizedRenderSection />
       <CompareSection />
       <LeyuanGallerySection onOpenLightbox={openLightbox} />
       <PipelineSection />
