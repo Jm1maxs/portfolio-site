@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import {
   ArrowDown, ArrowLeft, ArrowUpRight, Box, ChevronLeft, ChevronRight,
-  Expand, GraduationCap, Grid2X2, Mail, MoveHorizontal, Pause, Play, Plus, X,
+  Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
   art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies,
@@ -162,7 +162,7 @@ function Hero({ contact }) {
   )
 }
 
-function AboutStrip({ contact }) {
+function AboutStrip() {
   return (
     <section id="about" aria-label="个人介绍" className="ai-wrap ta-about">
       <div className="ta-about-id">
@@ -186,14 +186,6 @@ function AboutStrip({ contact }) {
         <p>
           本页展示的全部案例均来自真实可运行项目——并非“抽卡式”概念图，而是「<strong>设计定规 → AI 编码与写探针 → 同机位实机验收</strong>」的技术美术交付实录。
         </p>
-        <div className="ta-about-links">
-          <button type="button" className="ta-text" onClick={contact}>
-            <Mail size={16} /> <span>联系与面试交流</span>
-          </button>
-          <a href={playlog} className="ta-text">
-            <span>6,660 小时游戏经历</span> <ArrowUpRight size={16} />
-          </a>
-        </div>
       </div>
     </section>
   )
@@ -485,7 +477,7 @@ export default function AigcPortfolioApp() {
       <Hero contact={() => setContact(true)} />
       <main>
         <Highlights />
-        <AboutStrip contact={() => setContact(true)} />
+        <AboutStrip />
         <AiTaWorkflow />
         <RenderLab />
         <Performance />

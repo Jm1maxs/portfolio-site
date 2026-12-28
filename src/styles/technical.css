@@ -70,16 +70,6 @@
   color: #ffffff;
   font-weight: 600;
 }
-.ta-about-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 26px;
-  margin-top: 4px;
-}
-.ta-about-links .ta-text {
-  cursor: pointer;
-}
 
 /* 01 · AI x TA Workflow & 211 Design Student Positioning */
 .ta-edu-banner {
