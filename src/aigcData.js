@@ -73,18 +73,18 @@ export const renderPairs = [
 ]
 
 export const gallery = [
-  ['法术', '定影照', BASE + 'art/aigc/gallery-vfx-shadow.jpg', '把皮影戏的幕布变成战斗提示。金色幕框随敌人体型缩放，墨色剪影标记被定身的目标。3.5 秒内的下一击造成双倍伤害，随后剪影破碎。'],
-  ['场景', '宝塔与摩天轮', BASE + 'art/aigc/gallery-pagoda-wheel.jpg', '从园门抬头看，摩天轮的亮圈和宝塔的层檐形成两处地标。天灯沿纵深分布，让人看出两座建筑的距离。'],
-  ['法术', '陨火术', BASE + 'art/aigc/gallery-vfx-meteor.jpg', '地面的环形预警先交代落点，随后用体素拖尾指明陨火的来向。'],
-  ['场景', '皮影戏楼', art.stage, '暖色灯光集中在戏台和门口，二层木构与后方远景逐渐淡下去。'],
-  ['法术', '裂隙坍缩', BASE + 'art/aigc/gallery-vfx-rift.jpg', '用青紫色的聚拢与爆裂区分技能的两个阶段。体素碎块的运动方向跟随力的变化。'],
-  ['法术', '剪纸成兵', BASE + 'art/aigc/gallery-vfx-paper.jpg', '三名纸卒守在灯前，暖红的纸焰和折纸轮廓让它们在暗色敌群中容易辨认。'],
-  ['场景', '暮色长街', BASE + 'art/aigc/gallery-avenue.jpg', '石阶引导游客走向商铺，左侧拱桥和河岸给主路留出了视野。'],
-  ['场景', '河岸回廊', BASE + 'art/aigc/gallery-canal.jpg', '用近处的木栏、中景的商街和远处的屋顶检查河岸的空间层次。'],
-  ['场景', '重檐主殿', BASE + 'art/leyuan-hall.jpg', '沿石阶观察檐底阴影与串灯亮度，检验门廊在背光时是否清晰。'],
-  ['场景', '石拱桥', BASE + 'art/leyuan-bridge.jpg', '桥拱既连接园区两岸，也框住了玩家沿河行进时的视野。'],
-  ['场景', '日间林场', BASE + 'art/leyuan-forest.jpg', '用草阶和木栅栏围出采集区域，地表和木料采用程序化贴图。'],
-  ['场景', '林场俯瞰', BASE + 'art/aigc/gallery-forest-top.jpg', '从高处检查树群密度、林间空地和采集路线之间的关系。'],
+  ['建筑街景', '河岸画舫', BASE + 'art/aigc/gallery-dock.jpg', '从河岸高处俯瞰画舫、拱桥与游人动线，检查水体配色、建筑描边和群像可读性。'],
+  ['景观与地图', '宝塔与摩天轮', BASE + 'art/aigc/gallery-pagoda-wheel.jpg', '抬头望向摩天轮亮圈与重檐宝塔两处地标，天灯沿纵深分布拉开空间距离。'],
+  ['建筑街景', '皮影戏楼', art.stage, '暖色灯光集中在戏台和门口，二层木构与后方远景逐渐淡下去。'],
+  ['景观与地图', '浮岛俯瞰', BASE + 'art/aigc/gallery-overview.jpg', '高空斜视角检视整座浮空岛屿的河道中轴、悬崖瀑布与云海边界。'],
+  ['建筑街景', '重檐主殿', BASE + 'art/leyuan-hall.jpg', '沿石阶观察檐底阴影与串灯亮度，检验门廊在背光时是否清晰。'],
+  ['建筑街景', '商铺长廊', BASE + 'art/aigc/gallery-shop.jpg', '贴近街面观察青瓦飞檐、垂幔木架与摊主角色在实机光照下的材质统一性。'],
+  ['建筑街景', '暮色长街', BASE + 'art/aigc/gallery-avenue.jpg', '石阶引导游客走向商铺，左侧拱桥和河岸给主路留出了视野。'],
+  ['景观与地图', '采石工坊', BASE + 'art/aigc/gallery-quarry.jpg', '矿坑资源图实机：利用体积光束、铁轨矿车与晶簇点亮暗调石壁的作业动线。'],
+  ['景观与地图', '石拱桥', BASE + 'art/leyuan-bridge.jpg', '桥拱既连接两岸动线，也框住了玩家沿河行进时的视野。'],
+  ['景观与地图', '日间林场', BASE + 'art/leyuan-forest.jpg', '用草阶和木栅栏围出采集区域，地表和木料采用程序化贴图。'],
+  ['建筑街景', '河岸回廊', BASE + 'art/aigc/gallery-canal.jpg', '用近处的木栏、中景的商街和远处的屋顶检查河岸的空间层次。'],
+  ['景观与地图', '林场俯瞰', BASE + 'art/aigc/gallery-forest-top.jpg', '从高处检查树群密度、林间空地和采集路线之间的关系。'],
 ].map(([cat, title, src, caption]) => ({ cat, title, src, caption }))
 
 export const studies = [
@@ -112,11 +112,11 @@ export const studies = [
     source: 'daytime_crowd.gdshader',
   },
   {
-    title: '战斗反馈',
-    image: gallery[0].src,
-    alt: '被定影照定身的敌群与戏幕框',
-    body: '先规定哪些敌人能被定住，再让戏幕跟随实际命中结果出现。我用金色幕框标记目标，按敌人体型调节高度和宽度。光束由复用的 MultiMesh 批量绘制，无需为每束光增加动态光源。',
-    source: 'shadow_freeze_beam.gd',
+    title: '采石光束',
+    image: BASE + 'art/aigc/gallery-quarry.jpg',
+    alt: '采石工坊与斜射体积光束实机',
+    body: '矿坑空间偏暗，直接开全屏体积雾在 WebGL2 上开销过高。我用无光照加法混合的轻量化光柱着色器，按视角法线点积与高度区间做柔边衰减，既压住帧率，又给矿车和晶簇补出空气感。',
+    source: 'quarry_light_shaft.gdshader',
   },
 ]
 

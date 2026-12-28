@@ -299,11 +299,11 @@ function Viewer({ items, start, close }) {
 function Gallery() {
   const [filter, setFilter] = useState(0)
   const [open, setOpen] = useState(null)
-  const cats = ['全部', '场景', '法术']
+  const cats = ['全部', '建筑街景', '景观与地图']
   const items = filter === 0 ? gallery : gallery.filter(item => item.cat === cats[filter])
   return (
     <section id="gallery" className="ai-wrap ai-section">
-      <Chapter num="05" title="实机拾影" tag="场景光影与法术特效" />
+      <Chapter num="05" title="实机拾影" tag="场景光影与地图实机" />
       <Options label="筛选画廊" value={filter} options={cats} onChange={setFilter} />
       <div className="ai-gallery">
         {items.map((item, i) => (
