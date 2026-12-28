@@ -29,53 +29,53 @@ const CORNER_PROPS = {
 // 100% Cohesive Curated Game-World & Telemetry Marquee (Chinese Localized)
 const MARQUEE_ROW_1 = [
   { type: 'image', src: BASE + 'art/leyuan-shadowplay.jpg', title: '游园拾影 · 皮影戏楼', tag: 'Godot 4.7 · 非遗皮影实机', projectId: 'youyuan-shiying' },
-  { type: 'stat', big: '6,660', unit: '小时', sub: '累计深度游戏时长', caption: '端游主机 4,660 小时 · 移动端 2,000 小时', href: PLAYLOG_HREF },
+  { type: 'stat', big: '6,660', unit: '小时', sub: '累计游戏时长', caption: '端游主机 4,660 小时 · 移动端 2,000 小时', href: PLAYLOG_HREF },
   { type: 'image', src: BASE + 'art/campus-world-2d.jpg', title: 'My Campus L.I.F.E.', tag: 'AI 辅助 · 2D 像素叙事', projectId: 'campus-life' },
-  { type: 'image', src: BASE + 'art/leyuan-forest.jpg', title: '游园拾影 · 日间林场', tag: '三图采集 · 体素自然生态', projectId: 'youyuan-shiying' },
-  { type: 'stat', big: '92%', sub: '玩家实测好评率', caption: '《五行墨灵》300+ 玩家深度调研', projectId: 'wuxing-moling' },
+  { type: 'image', src: BASE + 'art/leyuan-forest.jpg', title: '游园拾影 · 日间林场', tag: '三图采集 · 体素场景', projectId: 'youyuan-shiying' },
+  { type: 'stat', big: '92%', sub: '玩家实测好评率', caption: '《五行墨灵》300+ 试玩反馈', projectId: 'wuxing-moling' },
   { type: 'image', src: BASE + 'art/dream-train-2d.jpg', title: '梦的末班车', tag: 'TapTap 聚光灯 · 策略模拟', projectId: 'last-train-of-dreams' },
-  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '游园拾影 · 重檐主殿', tag: '传统营造 · 暮色光影实机', projectId: 'youyuan-shiying' },
+  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '游园拾影 · 重檐主殿', tag: '传统营造 · 暮色实机', projectId: 'youyuan-shiying' },
 ]
 
 const MARQUEE_ROW_2 = [
   { type: 'image', src: BASE + 'art/wuxing-world-2d.jpg', title: '五行墨灵', tag: '腾讯游戏创作大赛 · 回合 RPG', projectId: 'wuxing-moling' },
-  { type: 'image', src: BASE + 'art/leyuan-bridge.jpg', title: '游园拾影 · 游园拱桥', tag: '河道空间动线 · 天灯暮色', projectId: 'youyuan-shiying' },
-  { type: 'stat', big: '4 + 2', sub: '可玩原型与系统策划案', caption: '4 款实机原型 + 2 份商业系统拆解', href: '#projects' },
+  { type: 'image', src: BASE + 'art/leyuan-bridge.jpg', title: '游园拾影 · 游园拱桥', tag: '河道动线 · 暮色实机', projectId: 'youyuan-shiying' },
+  { type: 'stat', big: '4 + 2', sub: '原型与策划案', caption: '4 款实机原型 + 2 份商业系统拆解', href: '#projects' },
   { type: 'image', src: BASE + 'art/yanyun-world-2d.jpg', title: '燕云十六声 · 商城系统', tag: '商业化商城 · 八大页签拆解', projectId: 'yanyun-shop' },
-  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '游园拾影 · 暮色殿宇', tag: '守园传艺 · 3D 实机场景', projectId: 'youyuan-shiying' },
-  { type: 'image', src: BASE + 'art/arena-world-2d.jpg', title: '荒野乱斗 · 角色养成', tag: '养成循环 · 数值经济拆解', projectId: 'brawl-stars' },
-  { type: 'stat', big: '全流程', sub: '引擎原型 × AI 提效', caption: '问题定义 → 结构设计 → 原型验证', href: '#services' },
+  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '游园拾影 · 暮色殿宇', tag: '3D 实机场景', projectId: 'youyuan-shiying' },
+  { type: 'image', src: BASE + 'art/arena-world-2d.jpg', title: '荒野乱斗 · 角色养成', tag: '养成循环 · 数值拆解', projectId: 'brawl-stars' },
+  { type: 'stat', big: '实机验证', sub: '引擎原型 · AI 辅助', caption: '问题梳理 → 结构设计 → 原型测试', href: '#services' },
 ]
 
 const SERVICES_LIST = [
   {
     num: '01',
     name: '系统策划与架构设计',
-    desc: '具备完整系统策划案撰写经验，能独立完成系统框架梳理、功能拆解、交互状态机流程、字段级配置表与商业化闭环设计；关注叙事与战斗融合及数值平衡。',
+    desc: '具备系统策划案撰写经验，能独立完成系统框架梳理、功能拆解、交互状态流、字段级配置表与商业化数值设计。',
     tools: ['系统框架', '功能拆解', '状态机流程', 'Excel 配置表'],
   },
   {
     num: '02',
     name: '引擎实机原型验证',
-    desc: '熟练掌握 Godot 4.7 与 Unity 引擎，能独立完成 3D/2D 场景搭建、交互逻辑、动画反馈与资源配置，把抽象策划方案快速落地为可上手实测的玩法原型。',
+    desc: '能使用 Godot 4.7 与 Unity 完成 3D/2D 场景搭建、交互逻辑、动画反馈与资源配置，把文档方案做成可上手测试的玩法原型。',
     tools: ['Godot 4.7', 'Unity', '3D 建造与交互', '双端实机导出'],
   },
   {
     num: '03',
     name: 'AI 辅助开发工作流',
-    desc: '深度运用 Codex、Claude Code 与 Gemini Gem 等 AI Agent 赋能游戏开发，覆盖代码生成与迭代、模块化像素/概念资产生成及自定义策划效率工具搭建。',
-    tools: ['Codex', 'Claude Code', 'Gemini Gem', '原型提效管线'],
+    desc: '结合 Codex、Claude Code 与 Gemini Gem 辅助日常开发，涵盖代码编写与调试、概念及像素素材整理、批处理脚本与测试工具制作。',
+    tools: ['Codex', 'Claude Code', 'Gemini Gem', '批处理脚本'],
   },
   {
     num: '04',
     name: '商业化与数值系统拆解',
-    desc: '依托 6,660 小时跨平台深度游玩经验，擅长从玩家体感出发逆向拆解商城架构、多线角色养成、边际强度曲线与付费转化逻辑，提出可执行的调优提案。',
+    desc: '结合 6,660 小时跨平台游玩积累，习惯从实际体验切入拆解商城结构、多线养成曲线与付费节奏，梳理出可讨论的调整建议。',
     tools: ['商业化商城', '养成循环', '边际强度曲线', '竞品拆解'],
   },
   {
     num: '05',
     name: '空间思维与交互表达',
-    desc: '源于中国矿业大学（211）环境设计专业背景，熟练运用 Axure、XMind、Excel、PS、Blender 与 SketchUp，以空间秩序思维推进需求分析与可视化方案汇报。',
+    desc: '中国矿业大学（211）环境设计在读，日常使用 Axure、XMind、Excel、Photoshop、Blender 与 SketchUp 完成原型草图、结构梳理与三维辅助设计。',
     tools: ['Axure', 'XMind', 'Blender', 'SketchUp / PS'],
   },
 ]
@@ -252,7 +252,7 @@ function MarqueeTile({ item, onSelectProject }) {
       type="button"
       className="mira-marquee__tile mira-marquee__tile--interactive"
       onClick={() => item.projectId && onSelectProject(item.projectId)}
-      aria-label={`查看 ${item.title} 系统蓝图`}
+      aria-label={`查看 ${item.title} 项目拆解`}
     >
       <img src={item.src} alt={item.title} loading="lazy" />
       <div className="mira-marquee__caption">
@@ -306,7 +306,7 @@ function MarqueeSection({ onInspectById }) {
     <section ref={sectionRef} className="mira-marquee" aria-label="游戏世界与系统画廊">
       <div className="mira-marquee__label">
         <Layers size={14} />
-        <span>可玩世界与数据画廊 · 点击任意卡片展开系统蓝图</span>
+        <span>作品与数据预览 · 点击任意卡片查看详细拆解</span>
       </div>
       <div className="mira-marquee__mask">
         <div className="mira-marquee__stack">
@@ -331,7 +331,7 @@ function MarqueeSection({ onInspectById }) {
    ========================================================================== */
 function AboutSection({ onOpenContact }) {
   const aboutStory =
-    '你好，我是计铭一（中国矿业大学 211 环境设计），一名专注系统框架、数值体验与可玩原型的游戏系统策划。累计 6,660 小时跨平台深度游玩，习惯用“问题—结构—验证”推进设计，并结合 Godot、Unity 与 AI Agent 把每个灵感做成可触摸的世界。让我们一起创造下一个世界！'
+    '我是计铭一，中国矿业大学（211）环境设计在读，主要方向是游戏系统策划、引擎原型与 AI 辅助开发。累计 6,660 小时跨平台游戏经历，习惯先理清问题与结构，再在 Godot 或 Unity 里搭出可运行原型做验证。'
 
   return (
     <section id="about" className="mira-about">
@@ -387,7 +387,7 @@ function AboutSection({ onOpenContact }) {
               <strong>
                 6,660<em className="mira-stat-unit">小时</em>
               </strong>
-              <span>累计深度游戏时长</span>
+              <span>累计游戏时长</span>
               <small>36 款跨平台记录 · 查看经历 ↗</small>
             </a>
             <a href="#projects" className="mira-about__stat">
@@ -504,7 +504,7 @@ function StickyProjectCard({ project, index, total, onInspect }) {
 
           <div className="mira-project-card__btns">
             <LiveProjectButton
-              label="系统蓝图"
+              label="项目拆解"
               onClick={() => onInspect(project)}
               className="mira-live-btn--subtle"
             />
@@ -590,13 +590,13 @@ function StickyProjectCard({ project, index, total, onInspect }) {
             role="button"
             tabIndex={0}
             onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && onInspect(project)}
-            aria-label={`展开 ${project.title} 完整系统蓝图`}
+            aria-label={`查看 ${project.title} 完整拆解`}
           >
             <img src={project.image} alt={project.alt} loading="lazy" />
             <div className="mira-collage-right__badge">
               <span>{project.tagline}</span>
               <span className="mira-collage-right__cta">
-                展开蓝图 <ArrowUpRight size={16} />
+                查看拆解 <ArrowUpRight size={16} />
               </span>
             </div>
           </div>
@@ -639,7 +639,7 @@ function ProjectsSection({ onInspectProject, onOpenContact }) {
         {/* Closing Contact Banner & Footer */}
         <footer id="contact" className="mira-footer">
           <FadeIn delay={0.1} y={30} className="mira-footer__cta">
-            <h2 className="hero-heading mira-footer__heading">一起创造下一个世界</h2>
+            <h2 className="hero-heading mira-footer__heading">欢迎联系交流</h2>
             <div className="mira-footer__actions">
               <ContactButton label="联系我" onClick={onOpenContact} />
               <LiveProjectButton label="6,660 小时游戏经历" href={PLAYLOG_HREF} />

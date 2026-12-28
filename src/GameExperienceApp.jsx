@@ -87,12 +87,12 @@ export default function GameExperienceApp() {
         <FadeIn immediate delay={0.1} y={24}>
           <section className="mira-log__hero">
             <div>
-              <span className="mono-label">玩家数据档案 · 36 款跨平台深度记录</span>
+              <span className="mono-label">游戏经历记录 · 36 款跨平台样本</span>
               <h1 className="hero-heading mira-log__title">6,660 小时游戏经历</h1>
             </div>
             <p className="mira-log__lead">
-              累计深度游玩 <strong>{analytics.totalGames}</strong> 款核心作品，总计{' '}
-              <strong>{analytics.totalHours.toLocaleString('zh-CN')}</strong> 小时，覆盖射击、动作角色扮演、策略卡牌、多人竞技与长线手游，将一线玩家体感持续转化为系统策划判断。
+              累计游玩 <strong>{analytics.totalGames}</strong> 款作品，共{' '}
+              <strong>{analytics.totalHours.toLocaleString('zh-CN')}</strong> 小时，覆盖射击、ARPG、策略卡牌、MOBA 与手游，作为日常分析玩法与系统设计的样本参考。
             </p>
 
             <div className="mira-log__kpis">
@@ -106,12 +106,12 @@ export default function GameExperienceApp() {
               <div className="mira-log__kpi">
                 <span className="mono-label">PC / 主机（{analytics.pcPct}%）</span>
                 <strong>{analytics.pcHours.toLocaleString('zh-CN')} 小时</strong>
-                <small>{analytics.pcCount} 款硬核端游与主机</small>
+                <small>{analytics.pcCount} 款 PC 与主机作品</small>
               </div>
               <div className="mira-log__kpi">
                 <span className="mono-label">移动端（{analytics.mobilePct}%）</span>
                 <strong>{analytics.mobileHours.toLocaleString('zh-CN')} 小时</strong>
-                <small>{analytics.mobileCount} 款长线与轻竞技手游</small>
+                <small>{analytics.mobileCount} 款移动端作品</small>
               </div>
             </div>
 
@@ -170,7 +170,7 @@ export default function GameExperienceApp() {
             </div>
 
             <div className="mira-log__panel">
-              <h2>代表性竞技与深度成就</h2>
+              <h2>代表性记录</h2>
               <div className="mira-log__milestones">
                 {topMilestones.map(m => (
                   <div key={m.game} className="mira-log__milestone">

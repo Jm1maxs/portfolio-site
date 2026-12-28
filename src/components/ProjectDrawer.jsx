@@ -94,7 +94,7 @@ export default function ProjectDrawer({
               </div>
 
               <div className="drawer-section">
-                <span className="mono-label">设计方法 · 问题 — 结构 — 验证</span>
+                <span className="mono-label">拆解记录 · 问题 / 结构 / 验证</span>
                 <div className="drawer-psv-grid">
                   <div className="drawer-psv-card">
                     <span className="mono-label">01 · 问题定义</span>
@@ -105,7 +105,7 @@ export default function ProjectDrawer({
                     <p>{project.caseStudy.structure}</p>
                   </div>
                   <div className="drawer-psv-card">
-                    <span className="mono-label">03 · 落地验证</span>
+                    <span className="mono-label">03 · 结果与验证</span>
                     <p>{project.caseStudy.verification}</p>
                   </div>
                 </div>
@@ -130,7 +130,7 @@ export default function ProjectDrawer({
               </div>
 
               <div className="drawer-section">
-                <span className="mono-label">核心亮点与工具栈</span>
+                <span className="mono-label">核心内容与标签</span>
                 <ul className="drawer-points">
                   {project.points.map(pt => (
                     <li key={pt}>{pt}</li>
@@ -185,7 +185,7 @@ export default function ProjectDrawer({
                     onClose()
                   }}
                 >
-                  完成审阅 · 返回列表
+                  返回作品列表
                 </button>
               )}
             </footer>

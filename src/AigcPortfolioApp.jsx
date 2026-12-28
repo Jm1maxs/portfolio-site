@@ -14,6 +14,7 @@ import { Chapter, Options } from './ta/UI'
 import AiTaWorkflow from './ta/AiTaWorkflow'
 import IconLab from './ta/IconLab'
 import ModelPreview from './ta/ModelPreview'
+import StylizedLab from './ta/StylizedLab'
 import WaterLab from './ta/WaterLab'
 import { Highlights, Performance } from './ta/Proof'
 import './styles/technical.css'
@@ -144,7 +145,7 @@ function Hero({ contact }) {
       <div className="ai-hero-foot">
         <div>
           <strong>计铭一 · 中国矿业大学（211）设计类在读</strong>
-          <span>设计背景 × AI 协同 TA 实践 · NPR / WebGL 2 / AIGC</span>
+          <span>环境设计 · AI 辅助 TA 实践 · Godot 4.7 / WebGL 2</span>
         </div>
         <span className="ai-actor-controls" role="group" aria-label="角色材质与网格">
           <button type="button" disabled={!ready} onClick={toggleWire}>
@@ -156,7 +157,7 @@ function Hero({ contact }) {
             {autoplay ? <Pause size={15}/> : <Play size={15}/>}
           </button>
         </span>
-        <ContactButton label={<>查看 AI 协同实践 <ArrowDown size={16} /></>} href={section('ai-ta')} />
+        <ContactButton label={<>了解工作流 <ArrowDown size={16} /></>} href={section('about')} />
       </div>
     </header>
   )
@@ -164,27 +165,27 @@ function Hero({ contact }) {
 
 function AboutStrip() {
   return (
-    <section id="about" aria-label="个人介绍" className="ai-wrap ta-about">
+    <section id="about" aria-label="个人简介" className="ai-wrap ta-about">
       <div className="ta-about-id">
-        <div className="ai-index">ABOUT <i /> 个人介绍</div>
+        <div className="ai-index">ABOUT <i /> 个人简介</div>
         <h2>计铭一</h2>
         <div className="ta-edu-pill">
           <GraduationCap size={16} />
           <span>中国矿业大学（211）· 设计类本科在读</span>
         </div>
         <div className="ta-about-tags">
-          <span>环境设计专业底盘</span>
-          <span>AI 驱动 TA 工作流</span>
-          <span>Godot 4.7 / WebGL 2</span>
-          <span>6,660h+ 游戏经历</span>
+          <span>环境设计在读</span>
+          <span>AI 辅助 TA</span>
+          <span>Godot 4.7 · WebGL 2</span>
+          <span>6,660 小时游戏经历</span>
         </div>
       </div>
       <div className="ta-about-bio">
         <p>
-          我是<strong>计铭一</strong>，<strong>中国矿业大学（211）设计类本科在读</strong>。在设计专业学习中积累了空间、光影与色彩的基础训练；在个人游戏开发实践里，我尝试借助 <strong>Codex / Claude Code、Python 与 AIGC 工具</strong>补齐工程实现，逐步完成了风格化渲染、Web 帧率排查、角色网格优化和一批辅助美术生产的脚本。
+          我是<strong>计铭一</strong>，<strong>中国矿业大学（211）设计类本科在读</strong>，专业方向为环境设计。平时的空间与视觉训练让我对画面明暗、色彩层次和构图比较敏感；在个人游戏项目中，我结合 <strong>Codex、Claude Code 与 Python 脚本</strong>处理渲染、性能排查和资产管线问题。
         </p>
         <p>
-          本页整理了这些阶段性成果，记录从视觉构想、AI 辅助编码到同机位抓帧与性能核验的实际落地过程。
+          下面的内容均取自实际运行的游戏工程，包含同机位渲染对照、WebGL 2 实测帧数据，以及可交互的 Shader 与 3D 模型预览，呈现从视觉判断到实机验证的完整过程。
         </p>
       </div>
     </section>
@@ -288,8 +289,15 @@ function RenderLab() {
   const pair = renderPairs[scene]
   return (
     <section className="ai-wrap ai-section" id="stylized-render">
-      <Chapter num="02" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）· AI 协同实现" />
-      <p className="ta-intro">结合空间明暗与色彩观察，先整理出世界空间法线分阶着色、屏幕空间烘焙暖光、深度描边与空气透视等视觉目标，再配合 AI 编写双后端 Shader 与固定机位抓帧脚本，以下六组同机位对照展示实机开关效果。</p>
+      <Chapter num="02" title="风格化渲染" tag="WebGL 2 多 Pass 实时 NPR 实验室 · Godot 4.7 项目实机对照" />
+      <p className="ta-intro">上方是浏览器实时运行的 <strong>4 套多 Pass 高阶风格化渲染实验室</strong>——基于 G-Buffer 视图法线/深度与结构张量流场，支持 360° 交互旋转、实时 A/B 分屏对比、5 路 Pass 诊断与一键导出 2K PNG；下方为 <strong>Godot 4.7</strong> 真实游戏项目内的六组同机位实机对照。</p>
+      <StylizedLab />
+      <div className="ta-subhead">
+        <div>
+          <h3>Godot 4.7 项目实机渲染对照</h3>
+          <small>世界空间法线分阶 · 屏幕空间烘焙暖光 · 深度描边与空气透视 · 固定机位 A/B 验收</small>
+        </div>
+      </div>
       <div className="ai-row">
         <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
         <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
@@ -313,13 +321,13 @@ function Pipeline() {
   return (
     <section id="pipeline" className="mira-services ai-assets">
       <div className="ai-wrap">
-        <div className="ai-index">05 <i /> glTF 2.0 · AI 辅助编写自动化减面与动作校验管线</div>
+        <div className="ai-index">05 <i /> glTF 2.0 · 蒙皮网格与骨骼动画</div>
         <h2 className="mira-services__heading">角色网格与骨架优化</h2>
         <div className="ai-split">
           <ModelPreview />
           <div className="ai-numbers">
             <h3>单网格三角形数降低 92%</h3>
-            <p>我制定 4 万面预算与 52 根骨骼单骨架规范，用 AI 辅助编写基于 meshoptimizer 的 Node.js 批处理脚本，自动合并四条动画片段并逐轨采样验证关节局部变换。</p>
+            <p>按 4 万面预算与 52 根骨骼的单骨架规范，借助 AI 编写基于 meshoptimizer 的批处理脚本完成减面与动画重映射，并逐轨采样核对关节局部变换。</p>
             <table>
               <thead><tr><th>交互角色 GLB</th><th>原始</th><th>优化后</th></tr></thead>
               <tbody>
@@ -348,7 +356,7 @@ function Engineering() {
   return (
     <section id="ai-coding" className="ai-wrap ai-section">
       <Chapter num="07" title="技术美术工具链" tag="AI 辅助开发 · Codex / Claude Code" />
-      <p className="ta-intro">在制作这些小工具时，我会先梳理美术需要调整的参数、渲染预算和检查方式，再借助 Codex 与 Claude Code 编写着色器、批处理脚本和测试，最后通过固定机位 A/B 对照和实机回放确认效果。</p>
+      <p className="ta-intro">先确定美术需要调整的参数、渲染预算和检查标准，再借助 Codex 与 Claude Code 编写着色器、批处理脚本和测试，最后通过固定机位对照与实机回放确认结果。</p>
       <div className="ai-split ai-work">
         <div>
           <Options options={studies.map(s => s.title)} label="技术案例" value={pick}
@@ -450,7 +458,7 @@ function MoreWork({ contact }) {
       </div>
       <footer id="contact" className="mira-footer">
         <div className="mira-footer__cta">
-          <h2 className="hero-heading mira-footer__heading">一起创造下一个世界</h2>
+          <h2 className="hero-heading mira-footer__heading">欢迎联系交流</h2>
           <div className="mira-footer__actions">
             <ContactButton onClick={contact} />
             <LiveProjectButton label="作品集首页" href={home} />

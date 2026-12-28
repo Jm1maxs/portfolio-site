@@ -56,13 +56,13 @@ export default function ContactModal({ open, onClose }) {
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
           >
             <div className="mira-modal__head">
-              <span className="hero-heading mira-modal__title">联系合作</span>
+              <span className="hero-heading mira-modal__title">联系我</span>
               <button type="button" className="mira-modal__close" onClick={onClose} aria-label="关闭">
                 <X size={20} />
               </button>
             </div>
             <p className="mira-modal__desc">
-              中国矿业大学（211）设计类本科在读，欢迎技术美术（TA）/ AIGC 相关面试与项目交流。
+              中国矿业大学（211）设计类本科在读，欢迎技术美术、AIGC 与游戏系统策划相关面试或交流。
             </p>
 
             <button type="button" className="mira-modal__email" onClick={copyMail}>

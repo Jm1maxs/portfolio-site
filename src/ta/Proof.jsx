@@ -23,7 +23,7 @@ export function Highlights() {
   return (
     <section id="highlights" aria-label="技术案例速览" className="ai-wrap ta-highlights">
       {[
-        ['stylized-render', renderPairs.length + ' 组', 'NPR 同机位对照 · +1 DC', Layers],
+        ['stylized-render', '4 + ' + renderPairs.length + ' 组', '实时 NPR 实验室 · 实机对照', Layers],
         ['performance', phases[0].fps + ' FPS', 'WebGL 2 · 白天均值', Gauge],
         ['warmup', '−97.7%', '粒子首绘 · 隔离测试', Timer],
         ['pipeline', '−92%', '单网格三角形数', Box],
@@ -152,8 +152,8 @@ function Optimizations() {
 export function Performance() {
   return (
     <section className="ai-wrap ai-section" id="performance">
-      <Chapter num="03" title="Web 帧率优化" tag="WebGL 2 · AI 辅助性能剖析与帧预算验收" />
-      <p className="ta-intro">为了兼顾画面表现与浏览器端流畅度，我结合 60/90 FPS 帧预算与复现场景，借助 AI 编写了无头 WebGL 2 采帧脚本、粒子预热与 16m 空间合批，并通过禁用缓存重跑数据核对各项优化前后的变化。</p>
+      <Chapter num="03" title="Web 帧率优化" tag="WebGL 2 · 帧率与加载性能分析" />
+      <p className="ta-intro">针对浏览器端帧率波动与首次特效卡顿，先明确 60/90 FPS 预算和复现路径，再借助 AI 编写无头 WebGL 2 采帧脚本、粒子预热与空间合批逻辑，并在禁用缓存的条件下复测各项前后数据。</p>
       <FrameProfile />
       <Optimizations />
     </section>
