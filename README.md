@@ -27,7 +27,7 @@ npm run build
 
 ## AIGC 与技术美术
 
-首页导航、核心能力区和《代号：乐园》项目卡均可进入 [AIGC 与技术美术](./aigc.html)。页面组件位于 `src/AigcPortfolioApp.jsx`，文案、对照图和代码节选位于 `src/aigcData.js`，专页样式位于 `src/styles/aigc.css` 和 `src/styles/technical.css`。
+首页导航、核心能力区和《游园拾影》项目卡均可进入 [AIGC 与技术美术](./aigc.html)。页面组件位于 `src/AigcPortfolioApp.jsx`，文案、对照图和代码节选位于 `src/aigcData.js`，专页样式位于 `src/styles/aigc.css` 和 `src/styles/technical.css`。
 
 - 前两章为 Godot 风格化渲染和 WebGL 2 帧时间分析。五种负载及 CSV 来自工作区 `output/perf90-20261214/current-reviewed-report.json`，使用 Edge 硬件加速时的 `frame_post_draw` 提交间隔。60 / 90 FPS 按钮切换帧预算参考线。项目历史采样与网页实时演示独立。
 - 粒子预热与资源复用来自项目 `docs/web_first_mining_2026_12_01.md` 和 `docs/web_smoothness_2026_12_01.md` 的独立浏览器对照实验。静态合批取自 `docs/web_performance.md` 中原生 Compatibility 的固定视角绘制数据。

@@ -28,21 +28,21 @@ const CORNER_PROPS = {
 
 // 100% Cohesive Curated Game-World & Telemetry Marquee (Chinese Localized)
 const MARQUEE_ROW_1 = [
-  { type: 'image', src: BASE + 'art/leyuan-shadowplay.jpg', title: '代号：乐园 · 皮影戏楼', tag: 'Godot 4.7 · 非遗皮影实机', projectId: 'daihao-leyuan' },
+  { type: 'image', src: BASE + 'art/leyuan-shadowplay.jpg', title: '游园拾影 · 皮影戏楼', tag: 'Godot 4.7 · 非遗皮影实机', projectId: 'youyuan-shiying' },
   { type: 'stat', big: '6,660', unit: '小时', sub: '累计深度游戏时长', caption: '端游主机 4,660 小时 · 移动端 2,000 小时', href: PLAYLOG_HREF },
   { type: 'image', src: BASE + 'art/campus-world-2d.jpg', title: 'My Campus L.I.F.E.', tag: 'AI 辅助 · 2D 像素叙事', projectId: 'campus-life' },
-  { type: 'image', src: BASE + 'art/leyuan-forest.jpg', title: '代号：乐园 · 日间林场', tag: '三图采集 · 体素自然生态', projectId: 'daihao-leyuan' },
+  { type: 'image', src: BASE + 'art/leyuan-forest.jpg', title: '游园拾影 · 日间林场', tag: '三图采集 · 体素自然生态', projectId: 'youyuan-shiying' },
   { type: 'stat', big: '92%', sub: '玩家实测好评率', caption: '《五行墨灵》300+ 玩家深度调研', projectId: 'wuxing-moling' },
   { type: 'image', src: BASE + 'art/dream-train-2d.jpg', title: '梦的末班车', tag: 'TapTap 聚光灯 · 策略模拟', projectId: 'last-train-of-dreams' },
-  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '代号：乐园 · 重檐主殿', tag: '传统营造 · 暮色光影实机', projectId: 'daihao-leyuan' },
+  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '游园拾影 · 重檐主殿', tag: '传统营造 · 暮色光影实机', projectId: 'youyuan-shiying' },
 ]
 
 const MARQUEE_ROW_2 = [
   { type: 'image', src: BASE + 'art/wuxing-world-2d.jpg', title: '五行墨灵', tag: '腾讯游戏创作大赛 · 回合 RPG', projectId: 'wuxing-moling' },
-  { type: 'image', src: BASE + 'art/leyuan-bridge.jpg', title: '代号：乐园 · 游园拱桥', tag: '河道空间动线 · 天灯暮色', projectId: 'daihao-leyuan' },
+  { type: 'image', src: BASE + 'art/leyuan-bridge.jpg', title: '游园拾影 · 游园拱桥', tag: '河道空间动线 · 天灯暮色', projectId: 'youyuan-shiying' },
   { type: 'stat', big: '4 + 2', sub: '可玩原型与系统策划案', caption: '4 款实机原型 + 2 份商业系统拆解', href: '#projects' },
   { type: 'image', src: BASE + 'art/yanyun-world-2d.jpg', title: '燕云十六声 · 商城系统', tag: '商业化商城 · 八大页签拆解', projectId: 'yanyun-shop' },
-  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '代号：乐园 · 暮色殿宇', tag: '守园传艺 · 3D 实机场景', projectId: 'daihao-leyuan' },
+  { type: 'image', src: BASE + 'art/leyuan-hall.jpg', title: '游园拾影 · 暮色殿宇', tag: '守园传艺 · 3D 实机场景', projectId: 'youyuan-shiying' },
   { type: 'image', src: BASE + 'art/arena-world-2d.jpg', title: '荒野乱斗 · 角色养成', tag: '养成循环 · 数值经济拆解', projectId: 'brawl-stars' },
   { type: 'stat', big: '全流程', sub: '引擎原型 × AI 提效', caption: '问题定义 → 结构设计 → 原型验证', href: '#services' },
 ]
@@ -95,7 +95,7 @@ const TOOLKIT_RIBBON = [
 ]
 
 const PROJECT_COLLAGE_IMAGES = {
-  'daihao-leyuan': [BASE + 'art/leyuan-hall.jpg', BASE + 'art/leyuan-bridge.jpg'],
+  'youyuan-shiying': [BASE + 'art/leyuan-hall.jpg', BASE + 'art/leyuan-bridge.jpg'],
 }
 
 /* ==========================================================================
@@ -508,7 +508,7 @@ function StickyProjectCard({ project, index, total, onInspect }) {
               onClick={() => onInspect(project)}
               className="mira-live-btn--subtle"
             />
-            {project.id === 'daihao-leyuan' ? (
+            {project.id === 'youyuan-shiying' ? (
               <LiveProjectButton label="Between Frames" href={AIGC_HREF} />
             ) : project.link?.href ? (
               <LiveProjectButton label={project.link.shortLabel} href={project.link.href} />
@@ -521,7 +521,7 @@ function StickyProjectCard({ project, index, total, onInspect }) {
         {/* Bottom Row: Exact 40% Left (2 Stacked) + 60% Right (1 Tall Visual) */}
         <div className="mira-project-card__collage">
           <div className="mira-collage-left">
-            {project.id === 'daihao-leyuan' && extraImgs[0] ? (
+            {project.id === 'youyuan-shiying' && extraImgs[0] ? (
               <div
                 className="mira-collage-tile mira-collage-tile--sm mira-collage-tile--clickable"
                 onClick={() => onInspect(project)}
@@ -551,7 +551,7 @@ function StickyProjectCard({ project, index, total, onInspect }) {
               </div>
             )}
 
-            {project.id === 'daihao-leyuan' && extraImgs[1] ? (
+            {project.id === 'youyuan-shiying' && extraImgs[1] ? (
               <div
                 className="mira-collage-tile mira-collage-tile--md mira-collage-tile--clickable"
                 onClick={() => onInspect(project)}

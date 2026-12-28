@@ -123,15 +123,15 @@ export const navLinks = [
 
 export const projects = [
   {
-    id: 'daihao-leyuan',
+    id: 'youyuan-shiying',
     index: '01',
     roman: 'PLATE I',
     tier: 'world',
     tierLabel: '可玩实机原型',
     worldCode: '作品 01 · 3D 建造与守园防卫 · Godot 4.7',
     slotLabel: '存档 01',
-    title: '代号：乐园',
-    shortTitle: '代号：乐园',
+    title: '游园拾影',
+    shortTitle: '游园拾影',
     subtitle: 'Godot 4.7 · 3D 昼夜守园建造 × 动作射击 × 非遗皮影叙事原型',
     category: '3D 游戏原型',
     eyebrow: '3D 承重建造 / 昼夜守灯 / 非遗叙事 / Godot 4.7',
@@ -140,7 +140,7 @@ export const projects = [
     tagline: '白天建造整备，夜战守住长明灯，在守园与传艺中活到天明。',
     note: '3D 承重建造 · 五类防御装置 · 七大系统闭环',
     image: BASE + 'art/leyuan-shadowplay.jpg',
-    alt: '《代号：乐园》皮影戏楼黄昏实机画面：非遗皮影戏台演出、飘浮天灯与传统木构建筑群',
+    alt: '《游园拾影》皮影戏楼黄昏实机画面：非遗皮影戏台演出、飘浮天灯与传统木构建筑群',
     palette: {
       accent: '#ff7d36',
       soft: 'rgba(255, 125, 54, 0.15)',
@@ -162,7 +162,7 @@ export const projects = [
       '五类防御装置（桃木桩/糯米线/落雷塔/纸傀卫/镇魂铃）+ 真实事件驱动教学',
     ],
     tags: ['Godot 4.7', '3D 承重建造', '昼夜守灯', '非遗叙事'],
-    codeSpec: `createWorld('daihao-leyuan', {\n  engine: 'Godot 4.7 (PC + Web)',\n  loop: 'Day(180s) -> Night(180s)',\n  systems: ['LoadBearing', '5Defenses', '12Quests'],\n  waves: [6, 15, 20]\n});`,
+    codeSpec: `createWorld('youyuan-shiying', {\n  engine: 'Godot 4.7 (PC + Web)',\n  loop: 'Day(180s) -> Night(180s)',\n  systems: ['LoadBearing', '5Defenses', '12Quests'],\n  waves: [6, 15, 20]\n});`,
     link: {
       label: '查看站内完整系统蓝图',
       shortLabel: '系统蓝图',
