@@ -198,7 +198,7 @@ function AigcHero({ onOpenContact }) {
    2. INTERACTIVE DRAGGABLE BEFORE / AFTER COMPARISON SLIDER
    ========================================================================== */
 function BeforeAfterSlider({ pair }) {
-  const [pos, setPos] = useState(50)
+  const [pos, setPos] = useState(pair.initialPos ?? 50)
   const containerRef = useRef(null)
   const draggingRef = useRef(false)
 
@@ -211,8 +211,8 @@ function BeforeAfterSlider({ pair }) {
   }, [])
 
   useEffect(() => {
-    setPos(50)
-  }, [pair.id])
+    setPos(pair.initialPos ?? 50)
+  }, [pair.id, pair.initialPos])
 
   const onPointerDown = e => {
     draggingRef.current = true
@@ -302,7 +302,7 @@ function CompareSection() {
           </span>
           <h2 className="hero-heading aigc-section__title">《代号：乐园》前后演进实验室</h2>
           <p className="aigc-section__desc">
-            所有对比均为工程同机位真实留档——左右拖动滑块，直观查看从白盒碰撞体、高饱和试色、空地地形到最终引擎成品的审美决策与细节落地。
+            所有对比均为工程同机位真实留档——左右拖动滑块，直观查看实时昼夜全园光影、GLSL 武器描边着色器、远距 LOD 减面保留、画舫材质配色、宣纸 UI 体系与 48 人群像程序化去重。
           </p>
         </FadeIn>
 
