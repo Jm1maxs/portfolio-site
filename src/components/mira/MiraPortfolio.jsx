@@ -440,7 +440,7 @@ function ServicesSection() {
                   <h3>{item.name}</h3>
                   <p>{item.desc}</p>
                   {item.num === '03' && (
-                    <a className="mira-ai-link" href={AIGC_HREF}>查看《Between Frames》 <ArrowUpRight size={16} /></a>
+                    <a className="mira-ai-link" href={AIGC_HREF}>查看《一帧之间》 <ArrowUpRight size={16} /></a>
                   )}
                   <div className="mira-service-row__tools">
                     {item.tools.map(t => (
@@ -509,7 +509,7 @@ function StickyProjectCard({ project, index, total, onInspect }) {
               className="mira-live-btn--subtle"
             />
             {project.id === 'youyuan-shiying' ? (
-              <LiveProjectButton label="Between Frames" href={AIGC_HREF} />
+              <LiveProjectButton label="一帧之间" href={AIGC_HREF} />
             ) : project.link?.href ? (
               <LiveProjectButton label={project.link.shortLabel} href={project.link.href} />
             ) : (

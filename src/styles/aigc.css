@@ -8,17 +8,14 @@
 .ai-dock a:first-child { display: inline-flex; align-items: center; gap: .45rem; }
 .ai-hero { min-height: 660px; height: 100svh; max-height: 1120px; }
 .ai-nav { z-index: 2; }
-.ai-headline { position: relative; text-align: center; margin-block: min(3svh, 32px) min(2svh, 24px); }
+.ai-headline { position: relative; text-align: center; margin-bottom: max(-1.3svh, -15px); }
 .ai-headline h1 {
-  font-family: "Arial Black", Kanit, Arial, sans-serif;
-  font-size: min(8.3vw, 13.5svh, 150px);
+  font-size: min(15vw, 20svh, 224px);
   font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: .023em;
-  text-indent: .023em;
-  text-transform: uppercase;
-  transform: scaleY(1.28);
-  padding: .14em 0;
+  line-height: 1.15;
+  letter-spacing: .055em;
+  text-indent: .055em;
+  padding: .1em 0;
   white-space: nowrap;
 }
 .ai-theatre {

@@ -134,7 +134,7 @@ function Hero({ contact }) {
       <Navigation contact={contact} />
       <motion.div className="ai-headline" style={{ y: headlineY, opacity: headlineOpacity }}>
         <FadeIn immediate y={22} duration={0.8}>
-          <h1 className="hero-heading" lang="en">Between Frames</h1>
+          <h1 className="hero-heading">一帧之间</h1>
         </FadeIn>
       </motion.div>
       <div className="ai-theatre">
@@ -502,7 +502,7 @@ function MoreWork({ contact }) {
           </p>
         </div>
         <div className="mira-footer__bar">
-          <span>© 2026 计铭一 · 中国矿业大学（211）设计类在读 · Between Frames</span>
+          <span>© 2026 计铭一 · 中国矿业大学（211）设计类在读 · 一帧之间</span>
           <div className="ta-footer-links">
             <a href={stylizedLab} className="ta-lab-entry">独立渲染实验室 ↗</a>
             <a href={section('top')}>回到顶部 ↑</a>
