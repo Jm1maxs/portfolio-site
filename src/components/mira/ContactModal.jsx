@@ -62,7 +62,7 @@ export default function ContactModal({ open, onClose }) {
               </button>
             </div>
             <p className="mira-modal__desc">
-              中国矿业大学（211）设计类在读 · 专注用设计审美与 AI 驱动技术美术（TA）工作流落地，欢迎面试与项目交流。
+              中国矿业大学（211）设计类本科在读，欢迎技术美术（TA）/ AIGC 相关面试与项目交流。
             </p>
 
             <button type="button" className="mira-modal__email" onClick={copyMail}>

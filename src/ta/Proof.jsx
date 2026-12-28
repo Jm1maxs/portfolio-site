@@ -153,7 +153,7 @@ export function Performance() {
   return (
     <section className="ai-wrap ai-section" id="performance">
       <Chapter num="03" title="Web 帧率优化" tag="WebGL 2 · AI 辅助性能剖析与帧预算验收" />
-      <p className="ta-intro">设计目标与运行流畅必须同时成立：我定出 60/90 FPS 帧预算与卡顿复现场景，让 AI 编写无头 WebGL 2 采帧脚本、粒子预热与 16m 空间合批逻辑，再通过禁用缓存重跑数据逐项验证降幅。</p>
+      <p className="ta-intro">为了兼顾画面表现与浏览器端流畅度，我结合 60/90 FPS 帧预算与复现场景，借助 AI 编写了无头 WebGL 2 采帧脚本、粒子预热与 16m 空间合批，并通过禁用缓存重跑数据核对各项优化前后的变化。</p>
       <FrameProfile />
       <Optimizations />
     </section>

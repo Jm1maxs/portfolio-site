@@ -144,7 +144,7 @@ function Hero({ contact }) {
       <div className="ai-hero-foot">
         <div>
           <strong>计铭一 · 中国矿业大学（211）设计类在读</strong>
-          <span>设计审美 × AI 驱动 TA · NPR / WebGL 2 / AIGC</span>
+          <span>设计背景 × AI 协同 TA 实践 · NPR / WebGL 2 / AIGC</span>
         </div>
         <span className="ai-actor-controls" role="group" aria-label="角色材质与网格">
           <button type="button" disabled={!ready} onClick={toggleWire}>
@@ -156,7 +156,7 @@ function Hero({ contact }) {
             {autoplay ? <Pause size={15}/> : <Play size={15}/>}
           </button>
         </span>
-        <ContactButton label={<>AI × TA 方法论 <ArrowDown size={16} /></>} href={section('ai-ta')} />
+        <ContactButton label={<>查看 AI 协同实践 <ArrowDown size={16} /></>} href={section('ai-ta')} />
       </div>
     </header>
   )
@@ -181,10 +181,10 @@ function AboutStrip() {
       </div>
       <div className="ta-about-bio">
         <p>
-          我是<strong>计铭一</strong>，<strong>中国矿业大学（211）设计类本科在读</strong>。设计专业的空间尺度、光影层次与色彩秩序训练，让我擅长站在美术与玩家视角定义画面标准；在真实引擎落地里，我把 <strong>Codex / Claude Code / Python / AIGC</strong> 当作工程杠杆，将视觉想法转译为量化约束，独立完成风格化渲染、Web 性能优化、角色减面与自动化美术工具。
+          我是<strong>计铭一</strong>，<strong>中国矿业大学（211）设计类本科在读</strong>。在设计专业学习中积累了空间、光影与色彩的基础训练；在个人游戏开发实践里，我尝试借助 <strong>Codex / Claude Code、Python 与 AIGC 工具</strong>补齐工程实现，逐步完成了风格化渲染、Web 帧率排查、角色网格优化和一批辅助美术生产的脚本。
         </p>
         <p>
-          本页展示的全部案例均来自真实可运行项目——并非“抽卡式”概念图，而是「<strong>设计定规 → AI 编码与写探针 → 同机位实机验收</strong>」的技术美术交付实录。
+          本页整理了这些阶段性成果，记录从视觉构想、AI 辅助编码到同机位抓帧与性能核验的实际落地过程。
         </p>
       </div>
     </section>
@@ -289,7 +289,7 @@ function RenderLab() {
   return (
     <section className="ai-wrap ai-section" id="stylized-render">
       <Chapter num="02" title="风格化渲染" tag="Godot 4.7 · 非真实感渲染（NPR）· AI 协同实现" />
-      <p className="ta-intro">我基于设计专业的光影与色彩判断定出视觉规则——世界空间法线分阶着色、屏幕空间烘焙暖光、深度描边与空气透视——再拆解交由 AI 编写双后端 Shader 与固定机位抓帧脚本，以下六组实机对照均为验收后的落地结果。</p>
+      <p className="ta-intro">结合空间明暗与色彩观察，先整理出世界空间法线分阶着色、屏幕空间烘焙暖光、深度描边与空气透视等视觉目标，再配合 AI 编写双后端 Shader 与固定机位抓帧脚本，以下六组同机位对照展示实机开关效果。</p>
       <div className="ai-row">
         <Options options={renderPairs.map(item => item.title)} label="选择对比场景" value={scene} onChange={setScene} />
         <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
@@ -348,7 +348,7 @@ function Engineering() {
   return (
     <section id="ai-coding" className="ai-wrap ai-section">
       <Chapter num="07" title="技术美术工具链" tag="AI 辅助开发 · Codex / Claude Code" />
-      <p className="ta-intro">作为设计类在读生，我不盲目让 AI “一把梭”，而是先定义材质参数范围、渲染预算与视觉验收标准，再用 Codex 和 Claude Code 编写 Shader、资产批处理脚本与回归测试，最后用固定机位 A/B 对照和实机回放验收。</p>
+      <p className="ta-intro">在制作这些小工具时，我会先梳理美术需要调整的参数、渲染预算和检查方式，再借助 Codex 与 Claude Code 编写着色器、批处理脚本和测试，最后通过固定机位 A/B 对照和实机回放确认效果。</p>
       <div className="ai-split ai-work">
         <div>
           <Options options={studies.map(s => s.title)} label="技术案例" value={pick}
