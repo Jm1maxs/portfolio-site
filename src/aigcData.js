@@ -55,7 +55,7 @@ export const renderPairs = [
     before: BASE + 'art/aigc/render-bridge-before.jpg',
     after: BASE + 'art/aigc/render-bridge-after.jpg',
     heading: '高光保护与桥洞暖色反光',
-    text: '原始渲染中，逆光下的木护栏与桥拱阴影发黑，背景杂景干扰主体。开启风格化渲染与暮色后处理后，桥身栏杆恢复温润木色，高光保护遮罩避免串灯过曝截断，柔焦与空气透视突出前景石桥剪影。',
+    text: '原始渲染中，逆光下的木护栏与桥拱阴影发黑，画面层次偏沉。开启风格化渲染与暮色后处理后，桥身栏杆恢复温润木色，高光保护遮罩避免串灯过曝截断，空气透视与深度描边突出前景石桥层次。',
     tech: 'Highlight Mask · Warm Bounce · Sky-Safe Outline',
   },
   {
@@ -71,36 +71,44 @@ export const renderPairs = [
 
 export const uiPairs = [
   {
+    title: '对话气泡',
+    before: BASE + 'art/aigc/ui-dialogue-before.jpg',
+    after: BASE + 'art/aigc/ui-dialogue-after.jpg',
+    heading: '从暗色字幕条到青瓷描边波浪气泡',
+    tech: '手绘变宽青瓷描边 (#8FB9A8) · 波浪云朵气泡 · 描边名牌与选项卡',
+    text: '老款依靠底部渐变黑遮罩和暗灰胶囊选项条；新款采用自定义贝塞尔手剪波浪轮廓，并叠加青瓷绿（#8FB9A8）变宽手绘描边、豆青名牌与带物品图标的选项纸卡。',
+  },
+  {
+    title: '局内 HUD',
+    before: BASE + 'art/aigc/ui-hud-before.jpg',
+    after: BASE + 'art/aigc/ui-hud-after.jpg',
+    heading: '从硬边金框条到青瓷描边纸片控件',
+    tech: 'PaperOrganicStyleBox 变宽描边 · 血条与梦髓卡 · 独立 Q/Z 法术栏',
+    text: '老款由细金菱形血条、渐变蓝银票条和底栏组成；新款统一收束为奶油底配青瓷绿变宽描边的手剪纸片，并拆出独立的 Q/Z 法术快捷栏，轻盈且在明暗场景下都清晰可读。',
+  },
+  {
+    title: '物品栏',
+    before: BASE + 'art/aigc/ui-inventory-before.jpg',
+    after: BASE + 'art/aigc/ui-inventory-after.jpg',
+    heading: '从单一 32 格方框到分类手账物品栏',
+    tech: '手剪波浪大纸页 · 五类标签筛选 · 右侧物品详情卡',
+    text: '老款为深棕金边固定 32 格方框，缺少分类与物品说明；新款改用波浪边缘暖纸底板，补齐全部/材料/武器/丹药/法术五档筛选、右侧详情面板与底部快捷栏联动。',
+  },
+  {
     title: '许愿牌',
     before: BASE + 'art/aigc/ui-quest-before.jpg',
     after: BASE + 'art/aigc/ui-quest-after.jpg',
-    heading: '从暗底线框清单到暖纸卡片',
-    tech: '浅米叶纹底纸 · 状态筛选药丸 · 像素道具图标',
-    text: '老款用纯黑底配细灰线框，单字汉字占位且缺少状态筛选；新款改用奶油叶纹纸底、手剪圆角卡片、顶部状态筛选栏和真实道具图标，委托进度和奖励一眼可辨。',
-  },
-  {
-    title: '码头升级',
-    before: BASE + 'art/aigc/ui-dock-before.jpg',
-    after: BASE + 'art/aigc/ui-dock-after.jpg',
-    heading: '从纯文本列表到图标化手账面板',
-    tech: '手剪有机边缘 · 双栏物资对比 · 鹅黄主按钮',
-    text: '老款是深褐直角框加纯文字参数罗列，阅读层级平；新款换为手剪奶油纸卡，配齐帆船、梦髓和四类物资像素图标，把航次、库存与下阶增量拆成清晰双栏。',
+    heading: '从暗底线框清单到绿边手绘卡片',
+    tech: '浅米叶纹底纸 · 青绿手绘卡框 · 状态筛选药丸与像素图标',
+    text: '老款用纯黑底配细灰线框，单字汉字占位且缺少状态筛选；新款改用奶油叶纹纸底、带青绿手绘描边的圆角任务卡、顶部状态筛选栏和真实道具图标，委托进度一目了然。',
   },
   {
     title: '游园设置',
     before: BASE + 'art/aigc/ui-settings-before.jpg',
     after: BASE + 'art/aigc/ui-settings-after.jpg',
     heading: '从硬边工具框到柔和纸面控件',
-    tech: '森林绿圆滑滑杆 · 鹅黄药丸按钮 · 音频与灵敏度细分',
+    tech: '手剪奶油纸卡 · 森林绿圆滑滑杆 · 鹅黄药丸按钮',
     text: '老款沿用深蓝灰半透明矩形和细金直角描边，偏暗黑工具感；新款统一为奶油手剪纸卡、森林绿进度条与圆角药丸按钮，并拆细音乐、音效与视角灵敏度。',
-  },
-  {
-    title: '对话气泡',
-    before: BASE + 'art/aigc/ui-dialogue-before.jpg',
-    after: BASE + 'art/aigc/ui-dialogue-after.jpg',
-    heading: '从暗色字幕条到动森风波浪气泡',
-    tech: '波浪云朵对话框 · 豆沙粉名牌 · 图标前缀选项卡',
-    text: '老款依靠底部渐变黑遮罩和暗灰胶囊选项条；新款改为奶白波浪云朵对话框、豆沙粉角色名牌和带图标前缀的手账选项纸卡，视觉基调更轻快柔和。',
   },
 ]
 
