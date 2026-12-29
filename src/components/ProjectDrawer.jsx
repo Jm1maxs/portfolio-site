@@ -1,7 +1,98 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Film, Play } from 'lucide-react'
 import { projects } from '../data.js'
 import { playUiTone } from '../utils/sound.js'
+
+function DrawerShowreel({ projectId, videos, soundEnabled }) {
+  const [pick, setPick] = useState(0)
+  const [started, setStarted] = useState(false)
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    setPick(0)
+    setStarted(false)
+  }, [projectId])
+
+  const active = videos[pick] || videos[0]
+
+  function handleSelect(index) {
+    if (index === pick) return
+    playUiTone('switch', soundEnabled)
+    setPick(index)
+    setStarted(false)
+  }
+
+  function handleStart() {
+    setStarted(true)
+    const el = videoRef.current
+    if (!el) return
+    const p = el.play()
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => setStarted(false))
+    }
+  }
+
+  return (
+    <div className="drawer-showreel" aria-label="项目实机视频播放">
+      <div className="drawer-showreel__head">
+        <span className="mono-label">
+          <Film size={12} aria-hidden="true" />
+          实机演示 · {videos.length} 支视频可切换
+        </span>
+        <span className="drawer-showreel__specs">{active.specs}</span>
+      </div>
+
+      <div className="drawer-showreel__stage">
+        <video
+          key={`${projectId}-${active.id}`}
+          ref={videoRef}
+          className="drawer-showreel__video"
+          src={active.src}
+          poster={active.poster}
+          controls
+          playsInline
+          preload="metadata"
+          onPlay={() => setStarted(true)}
+          onEnded={() => setStarted(false)}
+        />
+        {!started && (
+          <button
+            type="button"
+            className="drawer-showreel__cover"
+            onClick={handleStart}
+            aria-label={`播放 ${active.title}（${active.duration}）`}
+          >
+            <span className="drawer-showreel__play" aria-hidden="true">
+              <Play size={22} fill="currentColor" />
+            </span>
+            <span className="drawer-showreel__cover-caption">
+              <strong>{active.title}</strong>
+              <span>{active.duration}</span>
+            </span>
+          </button>
+        )}
+      </div>
+
+      <div className="drawer-showreel__tabs" role="group" aria-label="选择播放片段">
+        {videos.map((clip, i) => (
+          <button
+            key={clip.id}
+            type="button"
+            className={`drawer-showreel__tab${i === pick ? ' is-active' : ''}`}
+            aria-pressed={i === pick}
+            onClick={() => handleSelect(i)}
+          >
+            <span>{clip.index} {clip.tab}</span>
+            <small>{clip.duration}</small>
+          </button>
+        ))}
+      </div>
+
+      <p className="drawer-showreel__desc">{active.summary}</p>
+    </div>
+  )
+}
 
 export default function ProjectDrawer({
   project,
@@ -68,13 +159,21 @@ export default function ProjectDrawer({
             </header>
 
             <div className="drawer-scroll">
-              <div className="drawer-visual">
-                <img src={project.image} alt={project.alt} />
-                <div className="drawer-visual__caption">
-                  <span>{project.tagline}</span>
-                  <span className="mono-label">{project.role}</span>
+              {project.videos?.length ? (
+                <DrawerShowreel
+                  projectId={project.id}
+                  videos={project.videos}
+                  soundEnabled={soundEnabled}
+                />
+              ) : (
+                <div className="drawer-visual">
+                  <img src={project.image} alt={project.alt} />
+                  <div className="drawer-visual__caption">
+                    <span>{project.tagline}</span>
+                    <span className="mono-label">{project.role}</span>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {project.metrics && (
                 <div className="drawer-metrics">

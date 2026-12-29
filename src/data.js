@@ -1,4 +1,5 @@
 import { duskArt } from './duskArt.js'
+import { showreelVideos } from './showreelData.js'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -143,6 +144,7 @@ export const projects = [
     note: '3D 承重建造 · 五类防御装置 · 七大联动系统',
     image: duskArt.shadowplay,
     alt: '《游园拾影》皮影戏楼黄昏实机画面：非遗皮影戏台演出、飘浮天灯与传统木构建筑群',
+    videos: showreelVideos,
     palette: {
       accent: '#ff7d36',
       soft: 'rgba(255, 125, 54, 0.15)',

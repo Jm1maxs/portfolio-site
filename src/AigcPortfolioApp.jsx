@@ -12,6 +12,7 @@ import { FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.
 
 import { Chapter, Options } from './ta/UI'
 import AiTaWorkflow from './ta/AiTaWorkflow'
+import Showreel from './ta/Showreel'
 import IconLab from './ta/IconLab'
 import ModelPreview from './ta/ModelPreview'
 import WaterLab from './ta/WaterLab'
@@ -19,7 +20,7 @@ import { Highlights, Performance } from './ta/Proof'
 import './styles/technical.css'
 
 const chapters = [
-  ['ai-ta', 'AI × TA'], ['stylized-render', '风格化渲染'], ['performance', 'Web 性能'],
+  ['showreel', '实机演示'], ['ai-ta', 'AI × TA'], ['stylized-render', '风格化渲染'], ['performance', 'Web 性能'],
   ['shader', '水面 Shader'], ['pipeline', '3D 资产'], ['workflow', 'AI 工作流'],
   ['ai-coding', '工具开发'], ['ui-compare', 'UI 对比'], ['gallery', '实机画廊'],
 ]
@@ -57,7 +58,7 @@ function Navigation({ contact }) {
   const [active, setActive] = useState('')
   useEffect(() => {
     const update = () => {
-      const visible = chapters.filter(([id]) => document.getElementById(id).getBoundingClientRect().top < innerHeight * .38)
+      const visible = chapters.filter(([id]) => document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .38)
       setActive(visible.at(-1)?.[0] || '')
     }
     update()
@@ -125,6 +126,7 @@ function Hero({ contact }) {
   const bubbleTimer = useRef(null)
   const pulseTimer = useRef(null)
   const [pairIndex, setPairIndex] = useState(0)
+  const [rotateCount, setRotateCount] = useState(0)
   const [cardPaused, setCardPaused] = useState(false)
   const [greetCount, setGreetCount] = useState(0)
   const [bubbleOpen, setBubbleOpen] = useState(false)
@@ -157,7 +159,8 @@ function Hero({ contact }) {
       if (!document.hidden) {
         timer = setTimeout(() => {
           setPairIndex(i => (i + 1) % heroScenePairs.length)
-        }, 2800)
+          setRotateCount(c => c + 1)
+        }, 3200)
       }
     }
     schedule()
@@ -217,38 +220,6 @@ function Hero({ contact }) {
         </FadeIn>
       </motion.div>
       <div className="ai-theatre">
-        <div className="ai-stage-floor" aria-hidden="true">
-          <span className="ai-stage-ring is-a" />
-          <span className="ai-stage-ring is-b" />
-          <span className="ai-stage-ring is-c" />
-          {!reduced && (
-            <motion.span
-              key={'scene-wave-' + pairIndex}
-              className="ai-stage-burst is-scene"
-              initial={{ opacity: 0.58, scale: 0.42 }}
-              animate={{ opacity: 0, scale: 1.85 }}
-              transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
-            />
-          )}
-          {hopKey > 0 && !reduced && (
-            <>
-              <motion.span
-                key={'floor-burst-1-' + hopKey}
-                className="ai-stage-burst is-click"
-                initial={{ opacity: 0.9, scale: 0.32 }}
-                animate={{ opacity: 0, scale: 2.35 }}
-                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              />
-              <motion.span
-                key={'floor-burst-2-' + hopKey}
-                className="ai-stage-burst is-click is-delayed"
-                initial={{ opacity: 0.65, scale: 0.25 }}
-                animate={{ opacity: 0, scale: 2.0 }}
-                transition={{ duration: 0.85, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-              />
-            </>
-          )}
-        </div>
         {!reduced && (
           <div className="ai-stage-motes" aria-hidden="true">
             <i /><i /><i /><i /><i /><i />
@@ -273,14 +244,38 @@ function Hero({ contact }) {
                 src={pair.left.src}
                 alt={pair.left.alt}
                 fetchPriority="high"
-                initial={reduced ? false : { opacity: 0, scale: 1.035 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduced ? undefined : { opacity: 0 }}
-                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                initial={reduced ? false : { opacity: 0, scale: 1.07, filter: 'blur(4px) brightness(1.08)' }}
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' }}
+                exit={reduced ? undefined : { opacity: 0, scale: 0.985, filter: 'blur(3px) brightness(0.92)' }}
+                transition={{ duration: 0.92, ease: [0.22, 1, 0.36, 1] }}
               />
             </AnimatePresence>
+            {rotateCount > 0 && !reduced && (
+              <motion.i
+                key={'wipe-l-' + rotateCount}
+                className="ai-print-wipe is-left"
+                aria-hidden="true"
+                initial={{ x: '-115%', opacity: 0 }}
+                animate={{ x: '115%', opacity: [0, 0.92, 0.72, 0] }}
+                transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              />
+            )}
+            <i className="ai-print-scrim" aria-hidden="true" />
             <i className="ai-print-sheen" aria-hidden="true" />
-            <span>{pair.left.label} <ArrowUpRight size={16} /></span>
+            <span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.em
+                  key={pair.left.label}
+                  className="ai-print-label"
+                  initial={reduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, y: -5 }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {pair.left.label} <ArrowUpRight size={16} />
+                </motion.em>
+              </AnimatePresence>
+            </span>
           </div>
         </motion.a>
         <motion.a
@@ -302,14 +297,38 @@ function Hero({ contact }) {
                 src={pair.right.src}
                 alt={pair.right.alt}
                 fetchPriority="high"
-                initial={reduced ? false : { opacity: 0, scale: 1.035 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={reduced ? undefined : { opacity: 0 }}
-                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                initial={reduced ? false : { opacity: 0, scale: 1.07, filter: 'blur(4px) brightness(1.08)' }}
+                animate={{ opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' }}
+                exit={reduced ? undefined : { opacity: 0, scale: 0.985, filter: 'blur(3px) brightness(0.92)' }}
+                transition={{ duration: 0.92, ease: [0.22, 1, 0.36, 1] }}
               />
             </AnimatePresence>
+            {rotateCount > 0 && !reduced && (
+              <motion.i
+                key={'wipe-r-' + rotateCount}
+                className="ai-print-wipe is-right"
+                aria-hidden="true"
+                initial={{ x: '115%', opacity: 0 }}
+                animate={{ x: '-115%', opacity: [0, 0.92, 0.72, 0] }}
+                transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+              />
+            )}
+            <i className="ai-print-scrim" aria-hidden="true" />
             <i className="ai-print-sheen" aria-hidden="true" />
-            <span>{pair.right.label} <ArrowUpRight size={16} /></span>
+            <span>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.em
+                  key={pair.right.label}
+                  className="ai-print-label"
+                  initial={reduced ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, y: -5 }}
+                  transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {pair.right.label} <ArrowUpRight size={16} />
+                </motion.em>
+              </AnimatePresence>
+            </span>
           </div>
         </motion.a>
         <motion.div
@@ -336,16 +355,6 @@ function Hero({ contact }) {
               </motion.div>
             )}
           </AnimatePresence>
-          {hopKey > 0 && !reduced && (
-            <motion.span
-              key={'ring-' + hopKey}
-              className="ai-keeper-ripple"
-              aria-hidden="true"
-              initial={{ opacity: 0.72, scale: 0.55 }}
-              animate={{ opacity: 0, scale: 1.55 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            />
-          )}
           <Magnet strength={12} padding={50} className="ai-actor-magnet">
             <motion.button
               type="button"
@@ -698,6 +707,7 @@ export default function AigcPortfolioApp() {
       <main>
         <Highlights />
         <AboutStrip />
+        <Showreel />
         <AiTaWorkflow />
         <RenderLab />
         <Performance />
