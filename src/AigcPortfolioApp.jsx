@@ -328,7 +328,7 @@ function Pipeline() {
                   <tr key={name}><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}
               </tbody>
             </table>
-            <p className="ai-note">表中体积为游戏 GLB。网页预览在 Blender 中按头、衣领、衣袖、腰带、下裳、四肢与发片分部位重拓扑为 6,278 个纯四边面（保留眼口环形线与关节三环结构），经 Meshopt 压缩与 1024 × 1024 WebP 贴图导出，体积为 0.80 MB。预览补偿根骨骼的前后位移，跳跃片段缩小显示比例，保留原始 52 骨权重与 4 段动画轨道。</p>
+            <p className="ai-note">表中体积为游戏 GLB。网页预览采用 Meshopt 压缩和 768 × 768 WebP 贴图，体积为 1.24 MB。预览补偿根骨骼的前后位移，跳跃片段缩小显示比例，保留原始动画轨道。</p>
             <details className="ta-audit">
               <summary>动画轨道采样与四元数误差校验 <Plus size={17}/></summary>
               <p>对每条动画轨道在起点、四分之一、半程、四分之三和终点取样。比较旋转前先统一四元数符号，避免把等价的旋转当成误差。游戏资产报告记录的最大分量差为 0.00000276。采样用于筛查偏移，动作之间的穿插仍需回放检查。</p>
