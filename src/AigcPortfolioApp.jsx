@@ -5,7 +5,7 @@ import {
   Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
-  art, documentary, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
+  art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
 } from './aigcData.js'
 import ContactModal from './components/mira/ContactModal.jsx'
 import { FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
@@ -217,53 +217,6 @@ function AboutStrip() {
   )
 }
 
-function DocumentaryStrip() {
-  const [playing, setPlaying] = useState(false)
-  return (
-    <section id="documentary" aria-label="项目创作纪实" className="ai-wrap ta-doc">
-      <FadeIn className="ta-doc-stage" y={20} duration={0.65}>
-        {playing ? (
-          <iframe
-            src={documentary.embed}
-            title={documentary.title + ' · Bilibili'}
-            allowFullScreen
-            referrerPolicy="no-referrer"
-            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
-          />
-        ) : (
-          <button
-            type="button"
-            className="ta-doc-poster"
-            onClick={() => setPlaying(true)}
-            aria-label={'站内播放' + documentary.title}
-          >
-            <img src={documentary.poster} alt={documentary.title + '视频封面'} loading="lazy" />
-            <span className="ta-doc-badge">Bilibili · {documentary.bvid}</span>
-            <span className="ta-doc-play">
-              <Play size={18} fill="currentColor" aria-hidden="true" />
-              <span>播放创作纪实</span>
-            </span>
-          </button>
-        )}
-      </FadeIn>
-      <FadeIn className="ta-doc-copy" y={24} delay={0.1} duration={0.68}>
-        <div className="ai-index">FILM <i /> 创作纪实</div>
-        <h2>{documentary.title}</h2>
-        <p>记录《游园拾影》从最初的可玩原型、美术与光影推演，到风格化渲染、UI 重构与 Web 端移植的完整制作过程。</p>
-        <p>下方各章节按实机对照、性能数据与工具脚本拆开展示其中具体的技术细节。</p>
-        <div className="ta-doc-actions">
-          <button type="button" className="ta-doc-btn" onClick={() => setPlaying(v => !v)}>
-            {playing ? <><X size={15} aria-hidden="true" /> 收起播放器</> : <><Play size={15} fill="currentColor" aria-hidden="true" /> 站内播放</>}
-          </button>
-          <a className="ta-link" href={documentary.href} target="_blank" rel="noreferrer">
-            前往 Bilibili 观看 <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-      </FadeIn>
-    </section>
-  )
-}
-
 function UiShowcase() {
   const [pick, setPick] = useState(0)
   const [mode, setMode] = useState(0)
@@ -375,7 +328,7 @@ function Pipeline() {
                   <tr key={name}><th scope="row">{name}</th><td>{a}</td><td>{b}</td></tr>)}
               </tbody>
             </table>
-            <p className="ai-note">表中体积为游戏 GLB。网页预览采用 Meshopt 压缩和 768 × 768 WebP 贴图，体积为 1.24 MB。预览补偿根骨骼的前后位移，跳跃片段缩小显示比例，保留原始动画轨道。</p>
+            <p className="ai-note">表中体积为游戏 GLB。网页预览在 Blender 中按头、衣领、衣袖、腰带、下裳、四肢与发片分部位重拓扑为 6,278 个纯四边面（保留眼口环形线与关节三环结构），经 Meshopt 压缩与 1024 × 1024 WebP 贴图导出，体积为 0.80 MB。预览补偿根骨骼的前后位移，跳跃片段缩小显示比例，保留原始 52 骨权重与 4 段动画轨道。</p>
             <details className="ta-audit">
               <summary>动画轨道采样与四元数误差校验 <Plus size={17}/></summary>
               <p>对每条动画轨道在起点、四分之一、半程、四分之三和终点取样。比较旋转前先统一四元数符号，避免把等价的旋转当成误差。游戏资产报告记录的最大分量差为 0.00000276。采样用于筛查偏移，动作之间的穿插仍需回放检查。</p>
@@ -569,7 +522,6 @@ export default function AigcPortfolioApp() {
       <main>
         <Highlights />
         <AboutStrip />
-        <DocumentaryStrip />
         <AiTaWorkflow />
         <RenderLab />
         <Performance />

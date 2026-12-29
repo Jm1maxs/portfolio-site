@@ -8,23 +8,15 @@ export const playlog = SINGLE ? '#/playlog' : './game-experience.html'
 export const stylizedLab = SINGLE ? '#/stylized-lab' : './stylized-lab.html'
 export const section = id => SINGLE ? '#/aigc/' + id : '#' + id
 
-export const documentary = {
-  bvid: 'BV1RfSFziE7T',
-  href: 'https://www.bilibili.com/video/BV1RfSFziE7T/',
-  embed: 'https://player.bilibili.com/player.html?bvid=BV1RfSFziE7T&page=1&high_quality=1&danmaku=0&autoplay=1',
-  title: '《游园拾影》创作纪实',
-  poster: duskArt.shadowplay,
-}
-
 export const art = {
-  keeper: BASE + 'art/aigc/keeper.webp?v=wave3',
-  wire: BASE + 'art/aigc/keeper-wire.webp?v=wave3',
+  keeper: BASE + 'art/aigc/keeper.webp?v=part1',
+  wire: BASE + 'art/aigc/keeper-wire.webp?v=part1',
   lantern: BASE + 'art/aigc/lantern.webp',
   wide: BASE + 'art/aigc/wide.webp',
   portrait: BASE + 'art/aigc/portrait.webp',
   source: BASE + 'art/aigc/mesh-source.webp',
-  reduced: BASE + 'art/aigc/mesh-reduced.webp?v=quad2',
-  textured: BASE + 'art/aigc/mesh-color.webp?v=quad2',
+  reduced: BASE + 'art/aigc/mesh-reduced.webp?v=part1',
+  textured: BASE + 'art/aigc/mesh-color.webp?v=part1',
   icons: BASE + 'art/aigc/icons.webp',
   crowdBefore: BASE + 'art/aigc/actors-before.webp',
   crowdAfter: BASE + 'art/aigc/actors-after.webp',
