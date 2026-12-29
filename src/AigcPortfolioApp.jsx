@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
-  ArrowLeft, ArrowUpRight, Box, ChevronLeft, ChevronRight,
-  Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
+  ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight,
+  Expand, GraduationCap, MoveHorizontal, Plus, Sparkles, X,
 } from 'lucide-react'
 import {
   art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
@@ -89,14 +89,47 @@ function Navigation({ contact }) {
   )
 }
 
+const heroScenePairs = [
+  {
+    label: '暮色地标',
+    mood: 'dusk',
+    left: { src: renderPairs[0].after, alt: '重檐主殿的风格化着色与暮色暖光', label: '风格化渲染', href: 'stylized-render' },
+    right: { src: art.stage, alt: '暮色中的皮影戏楼', label: '性能与 Web 移植', href: 'performance' },
+  },
+  {
+    label: '水岸街市',
+    mood: 'canal',
+    left: { src: renderPairs[3].after, alt: '暮色石拱桥与河岸倒影', label: '像素水面 Shader', href: 'shader' },
+    right: { src: renderPairs[2].after, alt: '日间商铺长廊与青瓦飞檐', label: 'UI 风格迭代', href: 'ui-compare' },
+  },
+  {
+    label: '日间浮岛',
+    mood: 'day',
+    left: { src: renderPairs[4].after, alt: '日间林场与远山空气透视', label: '日间空气透视', href: 'stylized-render' },
+    right: { src: gallery[0].src, alt: '河岸画舫与游人动线实机', label: '实机场景画廊', href: 'gallery' },
+  },
+]
+
+const keeperLines = [
+  '欢迎来游园！点下面可以切换三组实机景别。',
+  '开完整套风格化渲染，全场景只多 1 次绘制调用。',
+  '往下滑有可拖动调参的水面 Shader 和实时 3D 预览。',
+  '暮色暖光和青瓷描边，都是按同机位对照慢慢调出来的。',
+  '再戳我一下？好吧，我继续守灯啦。',
+]
+
 function Hero({ contact }) {
-  const [wire, setWire] = useState(false)
   const reduced = useReducedMotion()
   const heroRef = useRef(null)
-  const actor = useRef(null)
-  const inView = useInView(actor)
-  const [autoplay, setAutoplay] = useState(!reduced)
-  const [ready, setReady] = useState(false)
+  const bubbleTimer = useRef(null)
+  const [pairIndex, setPairIndex] = useState(0)
+  const [greetCount, setGreetCount] = useState(0)
+  const [bubbleOpen, setBubbleOpen] = useState(false)
+  const [hopKey, setHopKey] = useState(0)
+
+  const pair = heroScenePairs[pairIndex]
+  const currentLine = keeperLines[(Math.max(1, greetCount) - 1) % keeperLines.length]
+
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -107,30 +140,47 @@ function Hero({ contact }) {
   const rightX = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 48])
   const actorY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 32])
 
-  function toggleWire() {
-    if (!ready) return
-    setAutoplay(false)
-    setWire(value => !value)
+  useEffect(() => () => clearTimeout(bubbleTimer.current), [])
+
+  function triggerGreet() {
+    setGreetCount(n => n + 1)
+    setHopKey(k => k + 1)
+    setBubbleOpen(true)
+    clearTimeout(bubbleTimer.current)
+    bubbleTimer.current = setTimeout(() => setBubbleOpen(false), 4000)
   }
 
-  useEffect(() => {
-    if (!ready || !inView || !autoplay) return
-    let timer
-    function schedule() {
-      clearTimeout(timer)
-      if (!document.hidden) timer = setTimeout(() => setWire(!wire), 3200)
-    }
-    schedule()
-    document.addEventListener('visibilitychange', schedule)
-    return () => {
-      clearTimeout(timer)
-      document.removeEventListener('visibilitychange', schedule)
-    }
-  }, [wire, ready, inView, autoplay])
+  function handlePointerMove(e) {
+    if (reduced || e.pointerType === 'touch' || !heroRef.current) return
+    const rect = heroRef.current.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+    const nx = (x / rect.width) * 2 - 1
+    const ny = (y / rect.height) * 2 - 1
+    heroRef.current.style.setProperty('--mx', `${x.toFixed(1)}px`)
+    heroRef.current.style.setProperty('--my', `${y.toFixed(1)}px`)
+    heroRef.current.style.setProperty('--tx', nx.toFixed(3))
+    heroRef.current.style.setProperty('--ty', ny.toFixed(3))
+    heroRef.current.style.setProperty('--spot-op', '1')
+  }
+
+  function handlePointerLeave() {
+    if (!heroRef.current) return
+    heroRef.current.style.setProperty('--tx', '0')
+    heroRef.current.style.setProperty('--ty', '0')
+    heroRef.current.style.setProperty('--spot-op', '0')
+  }
 
   return (
-    <header ref={heroRef} className="mira-hero ai-hero" id="top">
+    <header
+      ref={heroRef}
+      className={`mira-hero ai-hero is-mood-${pair.mood}`}
+      id="top"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
       <div className="mira-hero__aura" />
+      <div className="ai-lantern-glow" aria-hidden="true" />
       <Navigation contact={contact} />
       <motion.div className="ai-headline" style={{ y: headlineY, opacity: headlineOpacity }}>
         <FadeIn immediate y={22} duration={0.8}>
@@ -139,26 +189,54 @@ function Hero({ contact }) {
       </motion.div>
       <div className="ai-theatre">
         <motion.a
-          href={section('stylized-render')}
+          href={section(pair.left.href)}
           className="ai-print ai-print-left"
           style={{ x: leftX }}
           initial={reduced ? false : { opacity: 0, x: -36, scale: 0.94 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img src={renderPairs[0].after} alt="重檐主殿的风格化着色与暮色暖光" fetchPriority="high" />
-          <span>风格化渲染 <ArrowUpRight size={16} /></span>
+          <div className="ai-print-tilt">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={pair.left.src}
+                src={pair.left.src}
+                alt={pair.left.alt}
+                fetchPriority="high"
+                initial={reduced ? false : { opacity: 0.25, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduced ? undefined : { opacity: 0.2, scale: 0.99 }}
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </AnimatePresence>
+            <i className="ai-print-sheen" aria-hidden="true" />
+            <span>{pair.left.label} <ArrowUpRight size={16} /></span>
+          </div>
         </motion.a>
         <motion.a
-          href={section('performance')}
+          href={section(pair.right.href)}
           className="ai-print ai-print-right"
           style={{ x: rightX }}
           initial={reduced ? false : { opacity: 0, x: 36, scale: 0.94 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <img src={art.stage} alt="暮色中的皮影戏楼" fetchPriority="high" />
-          <span>性能与 Web 移植 <ArrowUpRight size={16} /></span>
+          <div className="ai-print-tilt">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={pair.right.src}
+                src={pair.right.src}
+                alt={pair.right.alt}
+                fetchPriority="high"
+                initial={reduced ? false : { opacity: 0.25, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduced ? undefined : { opacity: 0.2, scale: 0.99 }}
+                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              />
+            </AnimatePresence>
+            <i className="ai-print-sheen" aria-hidden="true" />
+            <span>{pair.right.label} <ArrowUpRight size={16} /></span>
+          </div>
         </motion.a>
         <motion.div
           className="ai-actor"
@@ -167,27 +245,71 @@ function Hero({ contact }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
+          <AnimatePresence>
+            {bubbleOpen && (
+              <motion.div
+                key={greetCount}
+                className="ai-keeper-bubble"
+                role="status"
+                aria-live="polite"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.92 }}
+                animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.95 }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <span className="ai-keeper-bubble__tag">小光</span>
+                <p>{currentLine}</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          {hopKey > 0 && !reduced && (
+            <motion.span
+              key={'ring-' + hopKey}
+              className="ai-keeper-ripple"
+              aria-hidden="true"
+              initial={{ opacity: 0.72, scale: 0.55 }}
+              animate={{ opacity: 0, scale: 1.55 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            />
+          )}
           <Magnet strength={12} padding={50} className="ai-actor-magnet">
-            <button ref={actor} type="button" aria-label="角色线框" aria-pressed={wire}
-              className={autoplay && inView ? 'is-playing' : undefined} disabled={!ready} onClick={toggleWire}>
-              <img src={art.keeper} alt="3D 守灯角色模型" fetchPriority="high" />
-              <img className="ai-wire" src={art.wire} alt="" onLoad={() => setReady(true)} />
-              <span className="ai-scanline" aria-hidden="true" />
-            </button>
+            <motion.button
+              type="button"
+              className="ai-keeper-btn is-playing"
+              aria-label="点击与守灯角色小光互动"
+              onClick={triggerGreet}
+              key={'hop-' + hopKey}
+              animate={hopKey > 0 && !reduced ? {
+                y: [0, -18, 3, -6, 0],
+                scale: [1, 1.07, 0.96, 1.02, 1],
+                rotate: [0, -4, 3, -1.5, 0],
+              } : undefined}
+              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img src={art.keeper} alt="3D 守灯角色小光" fetchPriority="high" />
+            </motion.button>
           </Magnet>
         </motion.div>
       </div>
       <FadeIn immediate y={16} delay={0.28} className="ai-hero-foot">
-        <span className="ai-actor-controls" role="group" aria-label="角色材质与网格">
-          <button type="button" disabled={!ready} onClick={toggleWire}>
-            {wire ? <Box size={17} /> : <Grid2X2 size={17} />} {wire ? '查看材质' : '查看线框'}
+        <div className="ai-hero-dock" role="group" aria-label="首屏实机画框与角色互动">
+          <div className="ai-hero-scenes" role="group" aria-label="切换实机画框">
+            {heroScenePairs.map((item, idx) => (
+              <button
+                key={item.label}
+                type="button"
+                aria-pressed={pairIndex === idx}
+                onClick={() => setPairIndex(idx)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <span className="ai-hero-sep" aria-hidden="true" />
+          <button type="button" className="ai-hero-greet" onClick={triggerGreet}>
+            <Sparkles size={15} aria-hidden="true" /> 打个招呼
           </button>
-          <button type="button" disabled={!ready} onClick={() => setAutoplay(value => !value)}
-            aria-label={autoplay ? '暂停自动切换' : '自动切换材质与线框'}
-            title={autoplay ? '暂停自动切换' : '自动切换材质与线框'}>
-            {autoplay ? <Pause size={15}/> : <Play size={15}/>}
-          </button>
-        </span>
+        </div>
       </FadeIn>
     </header>
   )
