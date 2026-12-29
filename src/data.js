@@ -166,9 +166,9 @@ export const projects = [
     tags: ['Godot 4.7', '3D 承重建造', '昼夜守灯', '非遗题材'],
     codeSpec: `createWorld('youyuan-shiying', {\n  engine: 'Godot 4.7 (PC + Web)',\n  loop: 'Day(180s) -> Night(180s)',\n  systems: ['LoadBearing', '5Defenses', '12Quests'],\n  waves: [6, 15, 20]\n});`,
     link: {
-      label: '查看站内完整项目拆解',
-      shortLabel: '项目拆解',
-      href: null,
+      label: '观看 Bilibili 创作纪实',
+      shortLabel: '创作纪实',
+      href: 'https://www.bilibili.com/video/BV1RfSFziE7T/',
     },
     caseStudy: {
       problem:

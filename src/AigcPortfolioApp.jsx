@@ -5,7 +5,7 @@ import {
   Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
-  art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
+  art, documentary, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
 } from './aigcData.js'
 import ContactModal from './components/mira/ContactModal.jsx'
 import { FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
@@ -212,6 +212,53 @@ function AboutStrip() {
           <div><dt>开发环境</dt><dd><span>Godot 4.7</span><span>WebGL 2</span><span>Python</span></dd></div>
           <div><dt>AI 协作</dt><dd><span>Codex</span><span>Claude Code</span><span>Antigravity</span></dd></div>
         </dl>
+      </FadeIn>
+    </section>
+  )
+}
+
+function DocumentaryStrip() {
+  const [playing, setPlaying] = useState(false)
+  return (
+    <section id="documentary" aria-label="项目创作纪实" className="ai-wrap ta-doc">
+      <FadeIn className="ta-doc-stage" y={20} duration={0.65}>
+        {playing ? (
+          <iframe
+            src={documentary.embed}
+            title={documentary.title + ' · Bilibili'}
+            allowFullScreen
+            referrerPolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+          />
+        ) : (
+          <button
+            type="button"
+            className="ta-doc-poster"
+            onClick={() => setPlaying(true)}
+            aria-label={'站内播放' + documentary.title}
+          >
+            <img src={documentary.poster} alt={documentary.title + '视频封面'} loading="lazy" />
+            <span className="ta-doc-badge">Bilibili · {documentary.bvid}</span>
+            <span className="ta-doc-play">
+              <Play size={18} fill="currentColor" aria-hidden="true" />
+              <span>播放创作纪实</span>
+            </span>
+          </button>
+        )}
+      </FadeIn>
+      <FadeIn className="ta-doc-copy" y={24} delay={0.1} duration={0.68}>
+        <div className="ai-index">FILM <i /> 创作纪实</div>
+        <h2>{documentary.title}</h2>
+        <p>记录《游园拾影》从最初的可玩原型、美术与光影推演，到风格化渲染、UI 重构与 Web 端移植的完整制作过程。</p>
+        <p>下方各章节按实机对照、性能数据与工具脚本拆开展示其中具体的技术细节。</p>
+        <div className="ta-doc-actions">
+          <button type="button" className="ta-doc-btn" onClick={() => setPlaying(v => !v)}>
+            {playing ? <><X size={15} aria-hidden="true" /> 收起播放器</> : <><Play size={15} fill="currentColor" aria-hidden="true" /> 站内播放</>}
+          </button>
+          <a className="ta-link" href={documentary.href} target="_blank" rel="noreferrer">
+            前往 Bilibili 观看 <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </FadeIn>
     </section>
   )
@@ -522,6 +569,7 @@ export default function AigcPortfolioApp() {
       <main>
         <Highlights />
         <AboutStrip />
+        <DocumentaryStrip />
         <AiTaWorkflow />
         <RenderLab />
         <Performance />

@@ -511,7 +511,10 @@ function StickyProjectCard({ project, index, total, onInspect }) {
               className="mira-live-btn--subtle"
             />
             {project.id === 'youyuan-shiying' ? (
-              <LiveProjectButton label="一帧之间" href={AIGC_HREF} />
+              <>
+                <LiveProjectButton label="创作纪实" href={project.link.href} className="mira-live-btn--subtle" />
+                <LiveProjectButton label="一帧之间" href={AIGC_HREF} />
+              </>
             ) : project.link?.href ? (
               <LiveProjectButton label={project.link.shortLabel} href={project.link.href} />
             ) : (
