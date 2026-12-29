@@ -64,8 +64,8 @@ const SERVICES_LIST = [
   {
     num: '03',
     name: 'AI 辅助开发工作流',
-    desc: '结合 Codex、Claude Code 与 Gemini Gem 辅助日常开发，涵盖代码编写与调试、概念及像素素材整理、批处理脚本与测试工具制作。',
-    tools: ['Codex', 'Claude Code', 'Gemini Gem', '批处理脚本'],
+    desc: '我先在引擎里验证可玩原型，再用 AI 辅助调试代码、整理像素素材、编写批处理和测试脚本，最后回到实机复测。',
+    tools: ['Codex', 'Claude Code', 'Antigravity', 'Gemini Gem'],
   },
   {
     num: '04',
@@ -86,6 +86,7 @@ const TOOLKIT_RIBBON = [
   'Unity',
   'Codex',
   'Claude Code',
+  'Antigravity',
   'Gemini Gem',
   'Axure',
   'XMind',

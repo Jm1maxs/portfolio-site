@@ -19,92 +19,75 @@
 .ta-highlights a:not(:last-child) { border-right: var(--rule); padding-right: clamp(15px,2vw,30px); }
 .ai-page #warmup, .ai-page .ai-section#workflow, .ai-page .ai-section#ai-ta { scroll-margin-top: 96px; }
 
-/* Compact Personal Intro Strip between Highlights and Chapter 01 */
-.ta-about {
+/* Personal introduction */
+.ai-page .ta-about {
   display: grid;
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.45fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: start;
-  padding-block: clamp(44px, 5.5vw, 76px);
+  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding-block: clamp(42px, 5vw, 76px);
   border-bottom: var(--rule);
-}
-.ta-about-id {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  scroll-margin-top: 68px;
 }
 .ta-about-id h2 {
-  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-size: clamp(2.55rem, 4.5vw, 4rem);
   font-weight: 900;
-  line-height: 1.15;
-  margin: 0;
-  color: #f4f6ff;
-  letter-spacing: -.01em;
+  line-height: 1.12;
+  margin: 18px 0 22px;
+  letter-spacing: .025em;
 }
-.ta-about-tags {
+.ta-about-school {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 4px;
-}
-.ta-about-tags span {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: #171822;
-  border: 1px solid #e3d9ff1f;
-  color: #cfd6eb;
-  font-size: .8rem;
-}
-.ta-about-bio {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.ta-about-bio p {
-  margin: 0;
-  color: #d7dceb;
-  font-size: clamp(.98rem, 1.18vw, 1.08rem);
-  line-height: 1.85;
-}
-.ta-about-bio strong {
-  color: #ffffff;
+  align-items: start;
+  gap: 10px;
+  font-size: 1.04rem;
   font-weight: 600;
+  line-height: 1.5;
 }
-
-/* 01 · AI x TA Workflow & 211 Design Student Positioning */
-.ta-edu-banner {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: clamp(20px, 2.6vw, 30px) clamp(20px, 3vw, 34px);
-  border-radius: 24px;
-  border: 1px solid #d6a4ff36;
-  background: linear-gradient(125deg, #1b1729 0%, #14151e 55%, #191722 100%);
-  margin-bottom: clamp(24px, 3vw, 36px);
-}
-.ta-edu-pill {
+.ta-about-school svg { color: var(--accent); margin-top: 2px; }
+.ta-about-school span { display: block; margin-top: 3px; color: var(--text-2); font-size: .93rem; font-weight: 400; }
+.ta-about-id a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #d6a4ff1c;
-  border: 1px solid #d6a4ff55;
-  color: #ebd2ff;
-  font-size: .84rem;
-  font-weight: 600;
-  letter-spacing: .02em;
+  gap: 6px;
+  margin-top: 18px;
+  color: var(--accent);
+  font-size: .91rem;
 }
-.ta-edu-banner p {
-  margin: 0;
-  color: #e0e3f2;
-  font-size: clamp(.96rem, 1.18vw, 1.08rem);
-  line-height: 1.85;
+.ta-about-id a:hover, .ta-about-id a:focus-visible { text-decoration: underline; text-underline-offset: 5px; }
+.ta-about-bio { border-left: var(--rule); padding-left: clamp(32px, 5vw, 80px); }
+.ta-about-bio h3 { text-wrap: balance; }
+.ta-about-bio p { margin: 0; text-wrap: pretty; }
+.ta-about-tools {
+  display: grid;
+  gap: 13px;
+  margin: 22px 0 0;
+  padding-top: 20px;
+  border-top: var(--rule);
+  font-size: clamp(.9rem, 1.15vw, 1rem);
 }
-.ta-edu-banner strong {
-  color: #ffffff;
-  font-weight: 600;
+.ta-about-tools > div { display: flex; gap: 24px; align-items: baseline; }
+.ta-about-tools dt { flex: 0 0 4.2em; font-size: .9em; color: var(--accent); }
+.ta-about-tools dd { display: flex; align-items: center; flex-wrap: wrap; margin: 0; gap: 12px; }
+.ta-about-tools dd span { white-space: nowrap; }
+.ta-about-tools dd span + span::before { content: '/'; margin-right: 12px; color: #827a91; }
+@media (max-width: 880px) {
+  .ai-page .ta-about { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .ta-about-bio { padding: 0; border: none; }
+  .ta-about-id { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px 28px; }
+  .ta-about-id h2, .ta-about-id a { margin: 0; }
+  .ta-about-id .ai-index, .ta-about-id a { grid-column: 1 / -1; }
+}
+@media (max-width: 530px) {
+  .ta-about-id { column-gap: 16px; }
+  .ta-about-id h2 { font-size: clamp(1.95rem, 8.6vw, 2.55rem); }
+  .ta-about-school { padding-left: 16px; border-left: var(--rule); font-size: .91rem; }
+  .ta-about-school svg { display: none; }
+  .ta-about-school span { font-size: .82rem; }
+  .ta-about-tools { gap: 16px; }
+  .ta-about-tools > div { display: grid; gap: 6px; }
+  .ta-about-tools dd { gap: 8px; }
+  .ta-about-tools dd span + span::before { margin-right: 8px; }
 }
 .ta-loop-grid {
   display: grid;
@@ -404,17 +387,6 @@
 .ta-port-card strong {
   color: #e9ecf8;
   font-weight: 600;
-}
-/* Keep UI comparison corner badges clear of top-left modal titles */
-#ui-compare .ai-side > div span {
-  top: auto;
-  left: auto;
-  bottom: 12px;
-  right: 14px;
-}
-#ui-compare .ai-compare > span {
-  top: auto;
-  bottom: 14px;
 }
 /* Upgraded Dual-Device Illustration & Safe-Zone Stage */
 .ta-art-stage {
@@ -1030,7 +1002,7 @@
   .ta-menu a:hover, .ta-menu a.is-active { background-color: #e8d4ff20; }
 }
 @media (max-width: 980px) {
-  .ta-water, .ta-perf, .ta-roles-grid, .ta-about, .ta-slab-deck, .ta-port-grid { grid-template-columns: 1fr; }
+  .ta-water, .ta-perf, .ta-roles-grid, .ta-slab-deck, .ta-port-grid { grid-template-columns: 1fr; }
   .ta-loop-grid { grid-template-columns: 1fr 1fr; }
   .ta-highlights { grid-template-columns: 1fr 1fr; }
   .ta-highlights a:nth-child(2) { border: 0; padding: 0; }
@@ -1042,7 +1014,6 @@
   .ai-page .ai-nav, .ai-page .ai-dock { gap: 3px; }
   .ai-page .ai-nav > a:nth-child(5), .ai-page .ai-dock > a:nth-child(5) { display: none; }
   .ta-loop-grid { grid-template-columns: 1fr; gap: 10px; }
-  .ta-edu-banner { padding: 18px 16px; border-radius: 18px; }
   .ta-matrix { padding: 18px 15px; border-radius: 18px; }
   .ta-matrix-head { align-items: flex-start; }
   .ta-role-card { padding: 15px 15px 16px; }

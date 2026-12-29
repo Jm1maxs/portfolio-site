@@ -6,6 +6,6 @@ export default defineConfig({
   base: './',
   build: {
     outDir: 'docs',
-    rollupOptions: { input: ['index.html', 'game-experience.html', 'aigc.html'] },
+    rollupOptions: { input: ['index.html', 'game-experience.html', 'aigc.html', 'stylized-lab.html'] },
   },
 })

@@ -68,7 +68,7 @@ export const profile = {
   education: '中国矿业大学（211） · 环境设计 · 2025.09—2029.06',
   schoolShort: '中国矿业大学（211）',
   majorShort: '环境设计 · 2025—2029',
-  tools: 'Unity / Godot · Axure / XMind · Codex / Claude Code',
+  tools: 'Unity / Godot · Axure / XMind · Codex / Claude Code / Antigravity',
   headlineLead: '从系统设计，',
   headlineAccent: '到可玩原型。',
   manifestoLead: '理清结构，',
@@ -105,7 +105,7 @@ export const profile = {
     '数值配置',
     '功能拆解',
     'Unity / Godot',
-    'Codex / Claude Code',
+    'Codex / Claude Code / Antigravity',
     'Axure / XMind',
   ],
   rpgStats: [
@@ -517,9 +517,9 @@ export const strengths = [
     color: '#a369ff',
     title: 'AI 工作流',
     icon: 'ai',
-    tools: ['Codex', 'Claude Code', 'Gemini Gem', '效率工具'],
+    tools: ['Codex', 'Claude Code', 'Antigravity', 'Gemini Gem'],
     description:
-      '熟练运用 Codex、Claude Code 等 AI Agent 辅助游戏制作，覆盖代码生成与修改、功能原型开发、策划工具制作与开发流程辅助。',
+      '先完成可运行原型并验证核心玩法，再用 Codex、Claude Code 和 Antigravity 辅助代码优化、问题修复和工具开发。',
   },
   {
     index: '04',

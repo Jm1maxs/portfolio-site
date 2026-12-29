@@ -5,7 +5,7 @@ import {
   Expand, GraduationCap, Grid2X2, MoveHorizontal, Pause, Play, Plus, X,
 } from 'lucide-react'
 import {
-  art, gallery, home, moreWork, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
+  art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
 } from './aigcData.js'
 import ContactModal from './components/mira/ContactModal.jsx'
 import { FadeIn, Magnet, ScrollProgressBar } from './components/mira/Primitives.jsx'
@@ -199,24 +199,19 @@ function AboutStrip() {
       <FadeIn className="ta-about-id" y={20} duration={0.65}>
         <div className="ai-index">ABOUT <i /> 个人简介</div>
         <h2>计铭一</h2>
-        <div className="ta-edu-pill">
-          <GraduationCap size={16} />
-          <span>中国矿业大学（211）· 设计类本科在读</span>
+        <div className="ta-about-school">
+          <GraduationCap size={21} aria-hidden="true" />
+          <div>中国矿业大学（211）<span>环境设计 · 本科在读</span></div>
         </div>
-        <div className="ta-about-tags">
-          <span>环境设计在读</span>
-          <span>AI 辅助 TA</span>
-          <span>Godot 4.7 · WebGL 2</span>
-          <span>6,660 小时游戏经历</span>
-        </div>
+        <a href={playlog}>6,660 小时游戏经历 <ArrowUpRight size={16} aria-hidden="true" /></a>
       </FadeIn>
       <FadeIn className="ta-about-bio" y={24} delay={0.12} duration={0.68}>
-        <p>
-          我是<strong>计铭一</strong>，<strong>中国矿业大学（211）设计类本科在读</strong>，专业方向为环境设计。平时的空间与视觉训练让我对画面明暗、色彩层次和构图比较敏感；在个人游戏项目中，我结合 <strong>Codex、Claude Code 与 Python 脚本</strong>处理渲染、性能排查和资产管线问题。
-        </p>
-        <p>
-          下面的内容均取自实际运行的游戏工程，包含同机位渲染对照、WebGL 2 实测帧数据，以及可交互的 Shader 与 3D 模型预览，呈现从视觉判断到实机验证的完整过程。
-        </p>
+        <h3>风格化渲染与 Web 性能优化</h3>
+        <p>环境设计让我习惯从玩家的视角看空间。在《游园拾影》里，我先用原型验证构图和光影，再借助 AI 排查渲染问题，用同机位截图和帧时间数据复核每次调整。</p>
+        <dl className="ta-about-tools">
+          <div><dt>开发环境</dt><dd><span>Godot 4.7</span><span>WebGL 2</span><span>Python</span></dd></div>
+          <div><dt>AI 协作</dt><dd><span>Codex</span><span>Claude Code</span><span>Antigravity</span></dd></div>
+        </dl>
       </FadeIn>
     </section>
   )
@@ -228,18 +223,19 @@ function UiShowcase() {
   const pair = uiPairs[pick]
   return (
     <section className="ai-wrap ai-section" id="ui-compare">
-      <Chapter num="08" title="UI 风格迭代对照" tag="老款暗黑硬边 → 新款动森暖纸风" />
+      <Chapter num="08" title="UI 风格迭代对照" tag="深色硬边 → 青瓷描边" />
       <div className="ai-row">
         <Options options={uiPairs.map(item => item.title)} label="选择对比界面" value={pick} onChange={setPick} />
-        <Options options={['拖动', '并排', '开关']} label="对比方式" value={mode} onChange={setMode} />
+        <Options options={['新版', '旧版', '拖动', '并排']} label="对比方式" value={mode} onChange={setMode} />
       </div>
-      <Comparison
-        key={pair.title}
-        pair={pair}
-        mode={mode}
-        labels={['老款 UI', '动森风新款']}
-        ariaLabel="拖动查看老款与动森风新款 UI 对比"
-      />
+      {mode < 2 ? (
+        <button type="button" className="ai-toggle" onClick={() => setMode(1 - mode)}
+          aria-label={mode === 0 ? '切换到旧版 UI' : '切换到新版 UI'}>
+          <img src={mode === 0 ? pair.after : pair.before} alt={pair.title + (mode === 0 ? ' · 新版' : ' · 旧版')} loading="lazy" />
+        </button>
+      ) : (
+        <Comparison key={pair.title} pair={pair} mode={mode - 2} labels={['旧版', '新版']} ariaLabel="拖动对比新旧版 UI" />
+      )}
       <div className="ai-insight" aria-live="polite">
         <div><h3>{pair.heading}</h3><small>{pair.tech}</small></div>
         <p>{pair.text}</p>

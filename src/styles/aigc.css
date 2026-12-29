@@ -290,6 +290,19 @@
   box-shadow: 0 3px 18px #0c0c0c88;
 }
 .ai-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* Keep comparison labels clear of the HUD at both top corners. */
+#ui-compare .ai-side > div, #ui-compare .ai-compare { overflow: visible; margin-top: 30px; }
+#ui-compare :is(.ai-side, .ai-compare) img, #ui-compare .ai-cut { border-radius: inherit; }
+#ui-compare :is(.ai-side, .ai-compare) span {
+  left: 0;
+  top: auto;
+  bottom: calc(100% + 8px);
+  background: none;
+  padding: 0;
+  color: var(--text-2);
+}
+#ui-compare .ai-compare .ai-after { left: auto; right: 0; }
+#ui-compare .ai-handle { clip-path: inset(0 -22px); }
 .ai-insight { grid-template-columns: 1fr 1.18fr; align-items: start; margin-top: 28px; }
 .ai-wrap small, .ai-wrap code { font-size: .92rem; color: var(--accent); overflow-wrap: anywhere; }
 .ai-assets.mira-services, .ai-last.mira-projects { padding-inline: 0; }
@@ -423,6 +436,10 @@
   .ai-work .ai-options { display: grid; grid-template-columns: repeat(4,1fr); }
   .ai-work .ai-options button { padding-inline: 2px; }
   #stylized-render .ai-options:first-child { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; }
+  #ui-compare .ai-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  #ui-compare .ai-options:first-child { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #ui-compare .ai-options:first-child button { grid-column: span 2; padding-inline: 2px; }
+  #ui-compare .ai-options:first-child button:nth-child(n+4) { grid-column: span 3; }
 }
 @media (max-width: 365px) {
   .ai-actor { max-height: 67vw; }
