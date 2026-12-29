@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight,
-  Expand, GraduationCap, MoveHorizontal, Plus, Sparkles, X,
+  Expand, GraduationCap, MoveHorizontal, Plus, X,
 } from 'lucide-react'
 import {
   art, gallery, home, moreWork, playlog, renderPairs, section, snippets, studies, stylizedLab, uiPairs,
@@ -111,7 +111,7 @@ const heroScenePairs = [
 ]
 
 const keeperLines = [
-  '欢迎来游园！点下面可以切换三组实机景别。',
+  '欢迎来游园！两边画框会自动轮换展示实机景别。',
   '开完整套风格化渲染，全场景只多 1 次绘制调用。',
   '往下滑有可拖动调参的水面 Shader 和实时 3D 预览。',
   '暮色暖光和青瓷描边，都是按同机位对照慢慢调出来的。',
@@ -121,8 +121,10 @@ const keeperLines = [
 function Hero({ contact }) {
   const reduced = useReducedMotion()
   const heroRef = useRef(null)
+  const inView = useInView(heroRef)
   const bubbleTimer = useRef(null)
   const [pairIndex, setPairIndex] = useState(0)
+  const [cardPaused, setCardPaused] = useState(false)
   const [greetCount, setGreetCount] = useState(0)
   const [bubbleOpen, setBubbleOpen] = useState(false)
   const [hopKey, setHopKey] = useState(0)
@@ -141,6 +143,25 @@ function Hero({ contact }) {
   const actorY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 32])
 
   useEffect(() => () => clearTimeout(bubbleTimer.current), [])
+
+  useEffect(() => {
+    if (reduced || !inView || cardPaused) return
+    let timer
+    function schedule() {
+      clearTimeout(timer)
+      if (!document.hidden) {
+        timer = setTimeout(() => {
+          setPairIndex(i => (i + 1) % heroScenePairs.length)
+        }, 4200)
+      }
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', schedule)
+    }
+  }, [pairIndex, reduced, inView, cardPaused])
 
   function triggerGreet() {
     setGreetCount(n => n + 1)
@@ -192,6 +213,10 @@ function Hero({ contact }) {
           href={section(pair.left.href)}
           className="ai-print ai-print-left"
           style={{ x: leftX }}
+          onMouseEnter={() => setCardPaused(true)}
+          onMouseLeave={() => setCardPaused(false)}
+          onFocus={() => setCardPaused(true)}
+          onBlur={() => setCardPaused(false)}
           initial={reduced ? false : { opacity: 0, x: -36, scale: 0.94 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
@@ -203,10 +228,10 @@ function Hero({ contact }) {
                 src={pair.left.src}
                 alt={pair.left.alt}
                 fetchPriority="high"
-                initial={reduced ? false : { opacity: 0.25, scale: 1.04 }}
+                initial={reduced ? false : { opacity: 0.2, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={reduced ? undefined : { opacity: 0.2, scale: 0.99 }}
-                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduced ? undefined : { opacity: 0.18, scale: 0.99 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               />
             </AnimatePresence>
             <i className="ai-print-sheen" aria-hidden="true" />
@@ -217,6 +242,10 @@ function Hero({ contact }) {
           href={section(pair.right.href)}
           className="ai-print ai-print-right"
           style={{ x: rightX }}
+          onMouseEnter={() => setCardPaused(true)}
+          onMouseLeave={() => setCardPaused(false)}
+          onFocus={() => setCardPaused(true)}
+          onBlur={() => setCardPaused(false)}
           initial={reduced ? false : { opacity: 0, x: 36, scale: 0.94 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -228,10 +257,10 @@ function Hero({ contact }) {
                 src={pair.right.src}
                 alt={pair.right.alt}
                 fetchPriority="high"
-                initial={reduced ? false : { opacity: 0.25, scale: 1.04 }}
+                initial={reduced ? false : { opacity: 0.2, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={reduced ? undefined : { opacity: 0.2, scale: 0.99 }}
-                transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduced ? undefined : { opacity: 0.18, scale: 0.99 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               />
             </AnimatePresence>
             <i className="ai-print-sheen" aria-hidden="true" />
@@ -291,26 +320,6 @@ function Hero({ contact }) {
           </Magnet>
         </motion.div>
       </div>
-      <FadeIn immediate y={16} delay={0.28} className="ai-hero-foot">
-        <div className="ai-hero-dock" role="group" aria-label="首屏实机画框与角色互动">
-          <div className="ai-hero-scenes" role="group" aria-label="切换实机画框">
-            {heroScenePairs.map((item, idx) => (
-              <button
-                key={item.label}
-                type="button"
-                aria-pressed={pairIndex === idx}
-                onClick={() => setPairIndex(idx)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-          <span className="ai-hero-sep" aria-hidden="true" />
-          <button type="button" className="ai-hero-greet" onClick={triggerGreet}>
-            <Sparkles size={15} aria-hidden="true" /> 打个招呼
-          </button>
-        </div>
-      </FadeIn>
     </header>
   )
 }
