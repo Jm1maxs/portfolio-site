@@ -156,7 +156,7 @@
   border: 1px solid #ffffff26;
   backdrop-filter: blur(10px);
   color: #e4e8f7;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: .75rem;
   letter-spacing: .03em;
 }
@@ -242,7 +242,7 @@
   gap: 8px;
 }
 .ta-loop-card span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: .8rem;
   color: #d6a4ff;
   font-weight: 600;
@@ -502,7 +502,7 @@
   margin-bottom: 2px;
 }
 .ta-port-head span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: .82rem;
   color: #d6a4ff;
   font-weight: 600;
@@ -839,7 +839,7 @@
   background: #171525;
   border: 1px solid #d6a4ff3d;
   color: #e2c2ff;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: .75rem;
   letter-spacing: .04em;
 }
@@ -847,7 +847,7 @@
   padding-top: 28px;
 }
 .ta-standalone-hero h1 {
-  font-family: Kanit, 'Noto Sans SC', sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(2.1rem, 4.4vw, 3.6rem);
   font-weight: 800;
   letter-spacing: -.015em;
@@ -910,7 +910,7 @@
   background: #1b132bcc;
 }
 .ta-slab-pill.is-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   color: #a1e6d9;
 }
 .ai-page .ta-slab-chip {
@@ -1059,7 +1059,7 @@
   margin: 0;
 }
 .ta-slab-title-row span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: .84rem;
   color: #a9b1cc;
 }

@@ -16,6 +16,8 @@
   --accent-2: #b022c4;
   --accent-fg: #0c0c0c;
   --accent-soft: rgba(184, 199, 214, 0.14);
+  --font-sans: 'Kanit', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 *,
@@ -31,9 +33,15 @@ body,
 #root {
   background: #0c0c0c;
   color: #e3e8f7;
-  font-family: 'Kanit', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Microsoft YaHei', sans-serif;
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
 }
 
 img {
