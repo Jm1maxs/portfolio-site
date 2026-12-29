@@ -1,4 +1,4 @@
-import{d as Q,H as le,D as F,e as Fe,P as _,G as Ee,f as Te,g as M,h as z,B as Ge,i as A,V as Ue,j as H,k as We,l as Oe,m as De,b as Ie,n as ke,W as _e,N as He,o as Ve,S as we,p as Ze,a as Ke,O as Ye,q as qe,r as be,s as je,t as Xe,R as $e,L as Se,u as Je,v as Qe,U as et,w as Ce,x as tt,y as ie}from"./OrbitControls-CiS-Rb6u.js";import{S as ze}from"./stylized-lab-in5jOG7X.js";import{a as bt}from"./stylized-lab-in5jOG7X.js";import"./proxy-8vlZzLHv.js";import"./technical-Cibr26Or.js";import"./sparkles-emLL8vyf.js";const J=`
+import{d as Q,H as le,D as F,e as Fe,P as _,G as Ee,f as Te,g as M,h as z,B as Ge,i as A,V as Ue,j as H,k as We,l as Oe,m as De,b as Ie,n as ke,W as _e,N as He,o as Ve,S as we,p as Ze,a as Ke,O as Ye,q as qe,r as be,s as je,t as Xe,R as $e,L as Se,u as Je,v as Qe,U as et,w as Ce,x as tt,y as ie}from"./OrbitControls-CiS-Rb6u.js";import{S as ze}from"./stylized-lab-J2xqgz96.js";import{a as bt}from"./stylized-lab-J2xqgz96.js";import"./proxy-8vlZzLHv.js";import"./technical-BnSWg6ih.js";import"./sparkles-emLL8vyf.js";const J=`
 out vec2 vUv;
 void main() {
   vUv = uv;

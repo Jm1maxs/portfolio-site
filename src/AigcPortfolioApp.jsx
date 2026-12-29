@@ -123,11 +123,13 @@ function Hero({ contact }) {
   const heroRef = useRef(null)
   const inView = useInView(heroRef)
   const bubbleTimer = useRef(null)
+  const pulseTimer = useRef(null)
   const [pairIndex, setPairIndex] = useState(0)
   const [cardPaused, setCardPaused] = useState(false)
   const [greetCount, setGreetCount] = useState(0)
   const [bubbleOpen, setBubbleOpen] = useState(false)
   const [hopKey, setHopKey] = useState(0)
+  const [envPulse, setEnvPulse] = useState(false)
 
   const pair = heroScenePairs[pairIndex]
   const currentLine = keeperLines[(Math.max(1, greetCount) - 1) % keeperLines.length]
@@ -142,7 +144,10 @@ function Hero({ contact }) {
   const rightX = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 48])
   const actorY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 32])
 
-  useEffect(() => () => clearTimeout(bubbleTimer.current), [])
+  useEffect(() => () => {
+    clearTimeout(bubbleTimer.current)
+    clearTimeout(pulseTimer.current)
+  }, [])
 
   useEffect(() => {
     if (reduced || !inView || cardPaused) return
@@ -152,7 +157,7 @@ function Hero({ contact }) {
       if (!document.hidden) {
         timer = setTimeout(() => {
           setPairIndex(i => (i + 1) % heroScenePairs.length)
-        }, 4200)
+        }, 2800)
       }
     }
     schedule()
@@ -167,8 +172,11 @@ function Hero({ contact }) {
     setGreetCount(n => n + 1)
     setHopKey(k => k + 1)
     setBubbleOpen(true)
+    setEnvPulse(true)
     clearTimeout(bubbleTimer.current)
-    bubbleTimer.current = setTimeout(() => setBubbleOpen(false), 4000)
+    clearTimeout(pulseTimer.current)
+    bubbleTimer.current = setTimeout(() => setBubbleOpen(false), 3800)
+    pulseTimer.current = setTimeout(() => setEnvPulse(false), 780)
   }
 
   function handlePointerMove(e) {
@@ -195,7 +203,7 @@ function Hero({ contact }) {
   return (
     <header
       ref={heroRef}
-      className={`mira-hero ai-hero is-mood-${pair.mood}`}
+      className={`mira-hero ai-hero is-mood-${pair.mood}${envPulse ? ' is-env-pulsing' : ''}`}
       id="top"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
@@ -209,6 +217,43 @@ function Hero({ contact }) {
         </FadeIn>
       </motion.div>
       <div className="ai-theatre">
+        <div className="ai-stage-floor" aria-hidden="true">
+          <span className="ai-stage-ring is-a" />
+          <span className="ai-stage-ring is-b" />
+          <span className="ai-stage-ring is-c" />
+          {!reduced && (
+            <motion.span
+              key={'scene-wave-' + pairIndex}
+              className="ai-stage-burst is-scene"
+              initial={{ opacity: 0.58, scale: 0.42 }}
+              animate={{ opacity: 0, scale: 1.85 }}
+              transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+            />
+          )}
+          {hopKey > 0 && !reduced && (
+            <>
+              <motion.span
+                key={'floor-burst-1-' + hopKey}
+                className="ai-stage-burst is-click"
+                initial={{ opacity: 0.9, scale: 0.32 }}
+                animate={{ opacity: 0, scale: 2.35 }}
+                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              />
+              <motion.span
+                key={'floor-burst-2-' + hopKey}
+                className="ai-stage-burst is-click is-delayed"
+                initial={{ opacity: 0.65, scale: 0.25 }}
+                animate={{ opacity: 0, scale: 2.0 }}
+                transition={{ duration: 0.85, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+              />
+            </>
+          )}
+        </div>
+        {!reduced && (
+          <div className="ai-stage-motes" aria-hidden="true">
+            <i /><i /><i /><i /><i /><i />
+          </div>
+        )}
         <motion.a
           href={section(pair.left.href)}
           className="ai-print ai-print-left"
@@ -222,16 +267,16 @@ function Hero({ contact }) {
           transition={{ duration: 0.75, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="ai-print-tilt">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false}>
               <motion.img
                 key={pair.left.src}
                 src={pair.left.src}
                 alt={pair.left.alt}
                 fetchPriority="high"
-                initial={reduced ? false : { opacity: 0.2, scale: 1.04 }}
+                initial={reduced ? false : { opacity: 0, scale: 1.035 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={reduced ? undefined : { opacity: 0.18, scale: 0.99 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduced ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
               />
             </AnimatePresence>
             <i className="ai-print-sheen" aria-hidden="true" />
@@ -251,16 +296,16 @@ function Hero({ contact }) {
           transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="ai-print-tilt">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false}>
               <motion.img
                 key={pair.right.src}
                 src={pair.right.src}
                 alt={pair.right.alt}
                 fetchPriority="high"
-                initial={reduced ? false : { opacity: 0.2, scale: 1.04 }}
+                initial={reduced ? false : { opacity: 0, scale: 1.035 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={reduced ? undefined : { opacity: 0.18, scale: 0.99 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                exit={reduced ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
               />
             </AnimatePresence>
             <i className="ai-print-sheen" aria-hidden="true" />

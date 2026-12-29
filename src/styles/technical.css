@@ -209,23 +209,32 @@
   margin-top: 0;
 }
 
-/* Hero interactive lantern spotlight, 3D scene tilt, keeper greeting & scene dock */
+/* Hero interactive lantern spotlight, 3D scene tilt, keeper-environment ripples & light sync */
 .ai-hero {
   --mx: 50%;
   --my: 50%;
   --tx: 0;
   --ty: 0;
   --spot-op: 0;
-  --mood-spot: rgba(255, 198, 134, 0.20);
+  --mood-spot: rgba(255, 198, 134, 0.22);
   --mood-aura: #873aa948;
+  --mood-ripple: rgba(255, 206, 142, 0.52);
+  --mood-ripple-soft: rgba(214, 164, 255, 0.26);
+  --mood-rim: rgba(255, 198, 134, 0.30);
 }
 .ai-hero.is-mood-canal {
-  --mood-spot: rgba(154, 224, 206, 0.19);
+  --mood-spot: rgba(154, 224, 206, 0.22);
   --mood-aura: #5852a84a;
+  --mood-ripple: rgba(143, 214, 196, 0.56);
+  --mood-ripple-soft: rgba(130, 185, 232, 0.28);
+  --mood-rim: rgba(154, 224, 206, 0.34);
 }
 .ai-hero.is-mood-day {
-  --mood-spot: rgba(158, 214, 240, 0.20);
+  --mood-spot: rgba(158, 214, 240, 0.22);
   --mood-aura: #456ca848;
+  --mood-ripple: rgba(152, 220, 246, 0.56);
+  --mood-ripple-soft: rgba(168, 230, 190, 0.28);
+  --mood-rim: rgba(165, 222, 248, 0.32);
 }
 .ai-hero .ai-theatre::before {
   background: radial-gradient(ellipse closest-side, var(--mood-aura), transparent 91%);
@@ -242,6 +251,104 @@
     radial-gradient(460px circle at var(--mx) var(--my), var(--mood-spot), transparent 68%),
     radial-gradient(190px circle at var(--mx) var(--my), rgba(255, 232, 188, 0.12), transparent 62%);
 }
+
+/* Perspective water/light ripples radiating from beneath the keeper across the stage */
+.ai-stage-floor {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 4.2svh, 52px);
+  width: min(56vw, 760px);
+  aspect-ratio: 3.6 / 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  display: grid;
+  place-items: center;
+}
+.ai-stage-floor::before {
+  content: '';
+  position: absolute;
+  width: 34%;
+  height: 52%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--mood-rim), transparent 72%);
+  filter: blur(10px);
+  transform: translateX(calc(var(--tx) * -12px));
+  transition: background .45s ease, transform .25s ease-out;
+}
+.ai-stage-ring {
+  position: absolute;
+  width: 34%;
+  height: 62%;
+  border-radius: 50%;
+  border: 1.5px solid var(--mood-ripple);
+  box-shadow: 0 0 18px var(--mood-ripple-soft), inset 0 0 14px var(--mood-ripple-soft);
+  opacity: 0;
+  transition: border-color .45s ease, box-shadow .45s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ai-stage-ring {
+    animation: ai-stage-ripple-wave 4.2s cubic-bezier(.18, .62, .32, 1) infinite;
+  }
+  .ai-stage-ring.is-b { animation-delay: 1.4s; }
+  .ai-stage-ring.is-c { animation-delay: 2.8s; }
+}
+@keyframes ai-stage-ripple-wave {
+  0% { transform: scale(0.42); opacity: 0; }
+  16% { opacity: 0.76; }
+  100% { transform: scale(2.45); opacity: 0; }
+}
+.ai-stage-burst {
+  position: absolute;
+  width: 40%;
+  height: 70%;
+  border-radius: 50%;
+  border: 2px solid var(--mood-ripple);
+  box-shadow: 0 0 26px var(--mood-ripple), inset 0 0 16px var(--mood-ripple-soft);
+  will-change: transform, opacity;
+}
+.ai-stage-burst.is-scene {
+  border-width: 1.5px;
+  box-shadow: 0 0 22px var(--mood-ripple-soft);
+}
+.ai-stage-burst.is-click.is-delayed {
+  border-color: #9be0cecc;
+  box-shadow: 0 0 22px rgba(155, 224, 206, 0.45);
+}
+
+/* Soft drifting ambient lantern motes around the keeper & scene frames */
+.ai-stage-motes {
+  position: absolute;
+  inset: 6% 12% 10%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+.ai-stage-motes i {
+  position: absolute;
+  bottom: 12%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mood-ripple);
+  box-shadow: 0 0 12px 2px var(--mood-ripple);
+  opacity: 0;
+  animation: ai-mote-rise 5.8s ease-in-out infinite;
+  transition: background .45s ease, box-shadow .45s ease;
+}
+.ai-stage-motes i:nth-child(1) { left: 26%; animation-delay: 0s; animation-duration: 5.2s; }
+.ai-stage-motes i:nth-child(2) { left: 38%; animation-delay: 1.4s; animation-duration: 6.1s; width: 4px; height: 4px; }
+.ai-stage-motes i:nth-child(3) { left: 48%; animation-delay: 2.6s; animation-duration: 5.4s; }
+.ai-stage-motes i:nth-child(4) { left: 56%; animation-delay: 0.7s; animation-duration: 6.4s; width: 4px; height: 4px; }
+.ai-stage-motes i:nth-child(5) { left: 66%; animation-delay: 3.1s; animation-duration: 5.7s; }
+.ai-stage-motes i:nth-child(6) { left: 74%; animation-delay: 1.9s; animation-duration: 6.0s; width: 3.5px; height: 3.5px; }
+@keyframes ai-mote-rise {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  22% { opacity: 0.75; }
+  75% { opacity: 0.45; }
+  100% { transform: translate3d(14px, -150px, 0) scale(1.1); opacity: 0; }
+}
+
 .ai-hero .ai-print {
   overflow: visible;
   border: 0;
@@ -261,14 +368,35 @@
   border: 1px solid #eae6ff69;
   border-radius: clamp(15px, 2vw, 34px);
   box-shadow: 0 30px 60px -20px #000c;
-  transition: transform .22s ease-out, border-color .35s ease, box-shadow .35s ease;
+  transition: transform .28s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
   will-change: transform;
+}
+.ai-print-tilt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-print-tilt span {
+  z-index: 2;
 }
 .ai-hero .ai-print-left .ai-print-tilt {
   transform: perspective(1000px) rotateY(calc(var(--tx) * 7deg)) rotateX(calc(var(--ty) * -5.5deg)) translate3d(calc(var(--tx) * -8px), calc(var(--ty) * -6px), 0);
 }
 .ai-hero .ai-print-right .ai-print-tilt {
   transform: perspective(1000px) rotateY(calc(var(--tx) * 7deg)) rotateX(calc(var(--ty) * -5.5deg)) translate3d(calc(var(--tx) * 8px), calc(var(--ty) * -6px), 0);
+}
+/* Surrounding cards react to the keeper's click ripple with soft rim glow & micro-breath */
+.ai-hero.is-env-pulsing .ai-print-left .ai-print-tilt {
+  transform: perspective(1000px) rotateY(calc(var(--tx) * 7deg + 2.2deg)) rotateX(calc(var(--ty) * -5.5deg)) translate3d(calc(var(--tx) * -8px - 7px), calc(var(--ty) * -6px - 3px), 0) scale(1.018);
+  border-color: var(--mood-ripple);
+  box-shadow: 0 32px 66px -18px #000e, 0 0 34px -6px var(--mood-ripple);
+}
+.ai-hero.is-env-pulsing .ai-print-right .ai-print-tilt {
+  transform: perspective(1000px) rotateY(calc(var(--tx) * 7deg - 2.2deg)) rotateX(calc(var(--ty) * -5.5deg)) translate3d(calc(var(--tx) * 8px + 7px), calc(var(--ty) * -6px - 3px), 0) scale(1.018);
+  border-color: var(--mood-ripple);
+  box-shadow: 0 32px 66px -18px #000e, 0 0 34px -6px var(--mood-ripple);
 }
 .ai-hero .ai-print:hover .ai-print-tilt,
 .ai-hero .ai-print:focus-visible .ai-print-tilt {
@@ -289,14 +417,22 @@
   );
   transition: opacity .35s ease;
 }
+.ai-hero.is-env-pulsing .ai-print-sheen {
+  opacity: 0.92;
+}
+/* Keeper silhouette dynamically catches scene color bounce + cursor lantern rim light */
 .ai-hero .ai-keeper-btn {
   cursor: pointer;
   border-radius: 24px;
-  filter: drop-shadow(0 18px 28px #100d1bbf) drop-shadow(0 0 22px rgba(255, 198, 134, 0.16));
-  transition: filter .25s ease;
+  filter:
+    drop-shadow(calc(var(--tx) * -10px) 18px 26px #100d1bc8)
+    drop-shadow(calc(var(--tx) * 8px) calc(var(--ty) * 6px) 24px var(--mood-rim));
+  transition: filter .35s ease;
 }
 .ai-hero .ai-keeper-btn:hover {
-  filter: drop-shadow(0 20px 30px #100d1bcc) drop-shadow(0 0 28px rgba(255, 210, 148, 0.30));
+  filter:
+    drop-shadow(calc(var(--tx) * -10px) 20px 30px #100d1bd4)
+    drop-shadow(calc(var(--tx) * 10px) calc(var(--ty) * 6px) 32px var(--mood-ripple));
 }
 .ai-keeper-ripple {
   position: absolute;
